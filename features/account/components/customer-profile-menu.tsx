@@ -40,12 +40,15 @@ import {
 } from "@/features/auth/auth.api"
 
 type CustomerProfileMenuProps = {
-  variant: "sidebar" | "navbar"
+  /** Show only the avatar when true. Show avatar, name and email when false. */
+  compact?: boolean
+  showDropdown?: boolean
   onNavigate?: () => void
 }
 
 export function CustomerProfileMenu({
-  variant,
+  compact = false,
+  showDropdown = true,
   onNavigate,
 }: CustomerProfileMenuProps) {
   const router = useRouter()
@@ -77,142 +80,148 @@ export function CustomerProfileMenu({
     }
   }
 
+  const profileTrigger = (
+    <Button
+      type="button"
+      variant="ghost"
+      className={
+        compact
+          ? "size-9 shrink-0 rounded-full p-0"
+          : "flex h-auto w-full min-w-0 justify-start gap-2.5 rounded-none px-2 py-2 text-left"
+      }
+      aria-label="Open profile menu"
+    >
+      <Avatar className="size-8 lg:size-9 shrink-0">
+        <AvatarImage
+          src={customer?.avatarUrl ?? undefined}
+          alt={customer?.name ?? "Customer"}
+        />
+        <AvatarFallback className="text-[10px]">
+          {customer ? initials : <UserRound className="size-4" />}
+        </AvatarFallback>
+      </Avatar>
+
+      {!compact && (
+        <>
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-sm font-semibold">
+              {customer?.name ?? "My account"}
+            </span>
+            <span className="block truncate text-[14px] text-muted-foreground">
+              {customer?.email ?? "Sign in to your account"}
+            </span>
+          </span>
+          {showDropdown && (
+            <ChevronsDownUp className="size-3.5 shrink-0 text-muted-foreground" />
+          )}
+        </>
+      )}
+    </Button>
+  )
+
+  const profileContent = (
+    <>
+      {customer ? (
+        <>
+          <DropdownMenuLabel className="px-3 py-3 font-normal">
+            <div className="flex items-center gap-3">
+              <Avatar className="size-10">
+                <AvatarImage
+                  src={customer.avatarUrl ?? undefined}
+                  alt={customer.name}
+                />
+                <AvatarFallback className="text-xs font-medium">
+                  {initials}
+                </AvatarFallback>
+              </Avatar>
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-sm font-semibold text-foreground">
+                  {customer.name}
+                </p>
+                <p className="truncate text-xs text-muted-foreground">
+                  {customer.email}
+                </p>
+              </div>
+            </div>
+          </DropdownMenuLabel>
+          <DropdownMenuSeparator className="mx-1 my-1" />
+          <div className="space-y-0.5">
+            <DropdownMenuItem
+              asChild
+              className="gap-3 rounded-none px-3 py-2.5"
+            >
+              <Link href="/account" onClick={onNavigate}>
+                <UserRound className="size-4 text-muted-foreground" />
+                <span>My account</span>
+              </Link>
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              asChild
+              className="gap-3 rounded-none px-3 py-2.5"
+            >
+              <Link href="/account/orders" onClick={onNavigate}>
+                <Package className="size-4 text-muted-foreground" />
+                <span>My orders</span>
+              </Link>
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              asChild
+              className="gap-3 rounded-none px-3 py-2.5"
+            >
+              <Link href="/account/settings" onClick={onNavigate}>
+                <Settings className="size-4 text-muted-foreground" />
+                <span>Account settings</span>
+              </Link>
+            </DropdownMenuItem>
+          </div>
+          <DropdownMenuSeparator className="mx-1 my-1" />
+          <DropdownMenuItem
+            variant="destructive"
+            disabled={logoutMutation.isPending}
+            onSelect={() => setLogoutConfirmOpen(true)}
+            className="gap-3 rounded-none px-3 py-2.5"
+          >
+            <LogOut className="size-4" />
+            <span>
+              {logoutMutation.isPending ? "Signing out..." : "Sign out"}
+            </span>
+          </DropdownMenuItem>
+        </>
+      ) : (
+        <div className="space-y-0.5">
+          <DropdownMenuItem asChild className="rounded-none px-3 py-2.5">
+            <Link href="/login" onClick={onNavigate}>
+              Sign in
+            </Link>
+          </DropdownMenuItem>
+          <DropdownMenuItem asChild className="rounded-none px-3 py-2.5">
+            <Link href="/register" onClick={onNavigate}>
+              Create account
+            </Link>
+          </DropdownMenuItem>
+        </div>
+      )}
+    </>
+  )
+
   return (
     <>
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          {variant !== "navbar" ? (
-            <button
-              type="button"
-              className="flex w-full min-w-0 items-center gap-3 rounded-none p-1 text-left transition-colors hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-              aria-label="Open profile menu"
-            >
-              <Avatar className="size-11">
-                <AvatarImage
-                  src={customer?.avatarUrl ?? undefined}
-                  alt={customer?.name ?? "Customer"}
-                />
-                <AvatarFallback>
-                  {customer ? initials : <UserRound className="size-4" />}
-                </AvatarFallback>
-              </Avatar>
-              <span className="min-w-0 flex-1">
-                <span className="block truncate text-sm font-semibold">
-                  {customer?.name ?? "My account"}
-                </span>
-                <span className="block truncate text-xs text-muted-foreground">
-                  {customer?.email ?? "Sign in to your account"}
-                </span>
-              </span>
-              <ChevronsDownUp className="size-4 shrink-0 text-muted-foreground" />
-            </button>
-          ) : (
-            <Button
-              type="button"
-              variant="ghost"
-              className="hidden size-10 shrink-0 items-center justify-center rounded-none p-0 text-foreground/80 transition-colors hover:bg-muted hover:text-primary sm:inline-flex"
-              aria-label="Account menu"
-            >
-              <Avatar className="size-8">
-                <AvatarImage
-                  src={customer?.avatarUrl ?? undefined}
-                  alt={customer?.name ?? "Account"}
-                />
-                <AvatarFallback className="text-[10px]">
-                  {customer ? initials : <UserRound className="size-4" />}
-                </AvatarFallback>
-              </Avatar>
-            </Button>
-          )}
-        </DropdownMenuTrigger>
-
-        <DropdownMenuContent
-          align={variant === "navbar" ? "end" : "start"}
-          sideOffset={10}
-          className="w-64 rounded-none border border-border/70 bg-popover p-1.5 shadow-lg"
-        >
-          {customer ? (
-            <>
-              <DropdownMenuLabel className="px-3 py-3 font-normal">
-                <div className="flex items-center gap-3">
-                  <Avatar className="size-10">
-                    <AvatarImage
-                      src={customer.avatarUrl ?? undefined}
-                      alt={customer.name}
-                    />
-                    <AvatarFallback className="text-xs font-medium">
-                      {initials}
-                    </AvatarFallback>
-                  </Avatar>
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-semibold text-foreground">
-                      {customer.name}
-                    </p>
-                    <p className="truncate text-xs text-muted-foreground">
-                      {customer.email}
-                    </p>
-                  </div>
-                </div>
-              </DropdownMenuLabel>
-              <DropdownMenuSeparator className="mx-1 my-1" />
-              <div className="space-y-0.5">
-                <DropdownMenuItem
-                  asChild
-                  className="gap-3 rounded-none px-3 py-2.5"
-                >
-                  <Link href="/account">
-                    <UserRound className="size-4 text-muted-foreground" />
-                    <span>My account</span>
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  asChild
-                  className="gap-3 rounded-none px-3 py-2.5"
-                >
-                  <Link href="/account/orders" onClick={onNavigate}>
-                    <Package className="size-4 text-muted-foreground" />
-                    <span>My orders</span>
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  asChild
-                  className="gap-3 rounded-none px-3 py-2.5"
-                >
-                  <Link href="/account/settings" onClick={onNavigate}>
-                    <Settings className="size-4 text-muted-foreground" />
-                    <span>Account settings</span>
-                  </Link>
-                </DropdownMenuItem>
-              </div>
-              <DropdownMenuSeparator className="mx-1 my-1" />
-              <DropdownMenuItem
-                variant="destructive"
-                disabled={logoutMutation.isPending}
-                onSelect={() => setLogoutConfirmOpen(true)}
-                className="gap-3 rounded-none px-3 py-2.5"
-              >
-                <LogOut className="size-4" />
-                <span>
-                  {logoutMutation.isPending ? "Signing out..." : "Sign out"}
-                </span>
-              </DropdownMenuItem>
-            </>
-          ) : (
-            <div className="space-y-0.5">
-              <DropdownMenuItem asChild className="rounded-none px-3 py-2.5">
-                <Link href="/login" onClick={onNavigate}>
-                  Sign in
-                </Link>
-              </DropdownMenuItem>
-              <DropdownMenuItem asChild className="rounded-none px-3 py-2.5">
-                <Link href="/register" onClick={onNavigate}>
-                  Create account
-                </Link>
-              </DropdownMenuItem>
-            </div>
-          )}
-        </DropdownMenuContent>
-      </DropdownMenu>
+      {showDropdown ? (
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>{profileTrigger}</DropdownMenuTrigger>
+          <DropdownMenuContent
+            align={compact ? "end" : "start"}
+            sideOffset={10}
+            className="w-64 rounded-none border border-border/70 bg-popover p-1.5 shadow-lg"
+          >
+            {profileContent}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      ) : (
+        <div className={compact ? "inline-flex" : "min-w-0"}>
+          {profileTrigger}
+        </div>
+      )}
 
       <AlertDialog open={logoutConfirmOpen} onOpenChange={setLogoutConfirmOpen}>
         <AlertDialogContent>

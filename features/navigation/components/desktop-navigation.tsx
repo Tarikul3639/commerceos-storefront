@@ -3,6 +3,14 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
+import {
+  Heart,
+  LayoutGrid,
+  PackageSearch,
+  UserRound,
+  type LucideIcon,
+} from "lucide-react"
+
 import { Badge } from "@/components/ui/badge"
 import {
   NavigationMenu,
@@ -16,10 +24,20 @@ import {
 import { Separator } from "@/components/ui/separator"
 import type { NavigationCategory } from "@/features/navigation/api/navigation.api"
 
-const navigationItems = [
-  { href: "/products", label: "Shop all" },
-  { href: "/brands", label: "Brands" },
-  { href: "/about", label: "Our story" },
+type NavigationItem = {
+  href: string
+  label: string
+  icon: LucideIcon
+}
+
+const navigationItems: NavigationItem[] = [
+  { href: "/products", label: "Shop all", icon: LayoutGrid },
+  { href: "/brands", label: "Brands", icon: Heart },
+  { href: "/about", label: "Our story", icon: UserRound },
+  { href: "/contact", label: "Contact", icon: PackageSearch },
+  { href: "/track-order", label: "Track order", icon: PackageSearch },
+  { href: "/account/wishlist", label: "Wishlist", icon: Heart },
+  { href: "/account", label: "Account", icon: UserRound },
 ]
 
 export function DesktopNavigation({

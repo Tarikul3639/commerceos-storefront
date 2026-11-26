@@ -1,9 +1,11 @@
 "use client"
 
-import { useState } from "react"
 import { useRouter } from "next/navigation"
+import { useForm } from "react-hook-form"
 import { ArrowRight, PackageSearch } from "lucide-react"
 
+import { zodResolver } from "@/features/auth/utils/zod-resolver"
+import { trackOrderSchema, type TrackOrderFormValues } from "../schema/track-order.schema"
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -17,14 +19,17 @@ import { Label } from "@/components/ui/label"
 
 export function TrackOrderSearchPage() {
   const router = useRouter()
-  const [orderId, setOrderId] = useState("")
+  const form = useForm<TrackOrderFormValues>({
+    resolver: zodResolver(trackOrderSchema),
+    defaultValues: { orderNumber: "" },
+    mode: "onTouched",
+  })
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const value = orderId.trim()
-    if (!value) return
-    router.push(`/track-order/${encodeURIComponent(value)}`)
+  function handleSubmit(values: TrackOrderFormValues) {
+    router.push(`/track-order/${encodeURIComponent(values.orderNumber.trim())}`)
   }
+
+  const { register, handleSubmit: submit, formState: { errors, isValid } } = form
 
   return (
     <section className="mx-auto flex w-full max-w-3xl items-center px-4 py-12 sm:px-6 sm:py-16">
@@ -34,33 +39,26 @@ export function TrackOrderSearchPage() {
             <PackageSearch className="size-5" />
           </div>
           <div className="space-y-1">
-            <CardTitle className="text-lg font-semibold">
-              Track your order
-            </CardTitle>
+            <CardTitle className="text-lg font-semibold">Track your order</CardTitle>
             <CardDescription>
-              Enter the order ID you received after placing your order to see
-              its latest status.
+              Enter the order ID you received after placing your order to see its latest status.
             </CardDescription>
           </div>
         </CardHeader>
         <CardContent className="px-5 py-5 sm:px-6 sm:py-6">
-          <form onSubmit={handleSubmit} className="space-y-3">
+          <form onSubmit={submit(handleSubmit)} className="space-y-3" noValidate>
             <div className="space-y-2">
               <Label htmlFor="tracking-order-id">Order ID</Label>
               <Input
                 id="tracking-order-id"
-                value={orderId}
-                onChange={(event) => setOrderId(event.target.value)}
-                placeholder="Paste your order ID"
+                {...register("orderNumber")}
+                placeholder="e.g. ORD-20261127-000001"
                 autoComplete="off"
-                required
+                aria-invalid={!!errors.orderNumber}
               />
+              {errors.orderNumber && <p className="text-xs text-destructive">{errors.orderNumber.message}</p>}
             </div>
-            <Button
-              type="submit"
-              className="w-full sm:w-auto"
-              disabled={!orderId.trim()}
-            >
+            <Button type="submit" className="w-full sm:w-auto" disabled={!isValid}>
               Track order <ArrowRight className="ml-2 size-4" />
             </Button>
           </form>

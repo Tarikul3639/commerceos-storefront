@@ -66,7 +66,7 @@ export function OrderDetailsPage({ orderId }: { orderId: string }) {
         <div className="min-w-0 space-y-1">
           <p className="text-xs text-muted-foreground">Order number</p>
           <h1 className="text-xl font-semibold tracking-tight break-all">
-            {order.invoiceNo}
+            {order.orderNumber}
           </h1>
           <p className="flex items-center gap-2 text-sm text-muted-foreground">
             <CalendarDays className="size-4" />

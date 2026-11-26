@@ -1,14 +1,17 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { useForm, useWatch } from "react-hook-form"
 import { Loader2 } from "lucide-react"
 import { toast } from "sonner"
 
+import { zodResolver } from "@/features/auth/utils/zod-resolver"
+import { profileSchema, type ProfileFormValues } from "../schema/profile.schema"
 import {
   customerQueryKeys,
   useCurrentCustomerQuery,
 } from "@/features/auth/auth.api"
+import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { uploadCustomerAvatar, updateCustomerProfile } from "../api/profile.api"
 
 import { ProfileDetailsForm } from "./profile-details-form"
@@ -16,20 +19,24 @@ import { ProfileDetailsForm } from "./profile-details-form"
 export function ProfilePage() {
   const queryClient = useQueryClient()
   const { data: customer, isLoading, isError } = useCurrentCustomerQuery()
-  const [name, setName] = useState("")
-  const [phone, setPhone] = useState("")
-  const [avatarUrl, setAvatarUrl] = useState<string | null>(null)
-  const [publicId, setPublicId] = useState<string | null>(null)
   const [isUploading, setIsUploading] = useState(false)
   const [uploadProgress, setUploadProgress] = useState(0)
 
+  const form = useForm<ProfileFormValues>({
+    resolver: zodResolver(profileSchema),
+    defaultValues: { name: "", phone: "", avatarUrl: null, publicId: null },
+    mode: "onTouched",
+  })
+
   useEffect(() => {
     if (!customer) return
-    setName(customer.name ?? "")
-    setPhone(customer.phone ?? "")
-    setAvatarUrl(customer.avatarUrl ?? null)
-    setPublicId(customer.publicId ?? null)
-  }, [customer])
+    form.reset({
+      name: customer.name ?? "",
+      phone: customer.phone ?? "",
+      avatarUrl: customer.avatarUrl ?? null,
+      publicId: customer.publicId ?? null,
+    })
+  }, [customer, form])
 
   const mutation = useMutation({
     mutationFn: updateCustomerProfile,
@@ -38,19 +45,15 @@ export function ProfilePage() {
       await queryClient.invalidateQueries({ queryKey: customerQueryKeys.me })
       toast.success("Your profile has been updated.")
     },
-    onError: (error) => {
-      toast.error(error.message || "Could not update your profile.")
-    },
+    onError: (error) =>
+      toast.error(error.message || "Could not update your profile."),
   })
 
-  const normalizedPhone = phone.trim()
-  const isDirty =
-    !!customer &&
-    (name.trim() !== customer.name ||
-      (normalizedPhone || null) !== (customer.phone || null) ||
-      avatarUrl !== (customer.avatarUrl || null) ||
-      publicId !== (customer.publicId || null))
-  const isValid = name.trim().length >= 2 && name.trim().length <= 100
+  const phoneValue = useWatch({ control: form.control, name: "phone" })
+  const normalizedPhone = phoneValue.trim()
+  const avatarUrl = useWatch({ control: form.control, name: "avatarUrl" })
+  const publicId = useWatch({ control: form.control, name: "publicId" })
+  const isDirty = form.formState.isDirty
 
   async function handleAvatarUpload(
     event: React.ChangeEvent<HTMLInputElement>
@@ -64,7 +67,6 @@ export function ProfilePage() {
       toast.error("Only JPG, PNG, and WebP images are allowed.")
       return
     }
-
     if (file.size > 1 * 1024 * 1024) {
       toast.error("Avatar must be smaller than 1MB.")
       return
@@ -87,8 +89,11 @@ export function ProfilePage() {
     setUploadProgress(0)
     try {
       const result = await uploadCustomerAvatar(file, setUploadProgress)
-      setAvatarUrl(result.secure_url)
-      setPublicId(result.public_id)
+      form.setValue("avatarUrl", result.secure_url, {
+        shouldDirty: true,
+        shouldValidate: true,
+      })
+      form.setValue("publicId", result.public_id, { shouldDirty: true })
       toast.success("Profile picture uploaded. Save changes to apply it.")
     } catch (error) {
       toast.error(
@@ -101,11 +106,16 @@ export function ProfilePage() {
     }
   }
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    if (!isValid || !isDirty || mutation.isPending || isUploading) return
+  function handleSubmit(values: ProfileFormValues) {
+    if (
+      !form.formState.isValid ||
+      !isDirty ||
+      mutation.isPending ||
+      isUploading
+    )
+      return
     mutation.mutate({
-      name: name.trim(),
+      name: values.name.trim(),
       phone: normalizedPhone || null,
       avatarUrl,
       publicId,
@@ -113,8 +123,8 @@ export function ProfilePage() {
   }
 
   function handleAvatarRemove() {
-    setAvatarUrl(null)
-    setPublicId(null)
+    form.setValue("avatarUrl", null, { shouldDirty: true })
+    form.setValue("publicId", null, { shouldDirty: true })
   }
 
   if (isLoading) {
@@ -156,21 +166,17 @@ export function ProfilePage() {
   return (
     <section className="mx-auto w-full max-w-5xl space-y-6">
       <ProfileDetailsForm
-        name={name}
-        phone={phone}
+        form={form}
         email={customer.email}
         avatarUrl={avatarUrl}
         isUploading={isUploading}
         isSaving={mutation.isPending}
         uploadProgress={uploadProgress}
-        isValid={isValid}
         isDirty={isDirty}
         createdAt={customer.createdAt}
-        onNameChange={setName}
-        onPhoneChange={setPhone}
         onAvatarUpload={handleAvatarUpload}
         onAvatarRemove={handleAvatarRemove}
-        onSubmit={handleSubmit}
+        onSubmit={form.handleSubmit(handleSubmit)}
       />
     </section>
   )

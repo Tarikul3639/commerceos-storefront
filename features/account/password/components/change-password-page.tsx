@@ -3,9 +3,12 @@
 import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { useForm } from "react-hook-form"
 import { Loader2, LockKeyhole } from "lucide-react"
 import { toast } from "sonner"
 
+import { zodResolver } from "@/features/auth/utils/zod-resolver"
+import { changePasswordSchema, type ChangePasswordFormValues } from "../schema/change-password.schema"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -21,10 +24,13 @@ import { changeCustomerPassword } from "../api/password.api"
 export function ChangePasswordPage() {
   const router = useRouter()
   const queryClient = useQueryClient()
-  const [currentPassword, setCurrentPassword] = useState("")
-  const [newPassword, setNewPassword] = useState("")
-  const [confirmPassword, setConfirmPassword] = useState("")
   const [showPasswords, setShowPasswords] = useState(false)
+
+  const form = useForm<ChangePasswordFormValues>({
+    resolver: zodResolver(changePasswordSchema),
+    defaultValues: { currentPassword: "", newPassword: "", confirmPassword: "" },
+    mode: "onTouched",
+  })
 
   const mutation = useMutation({
     mutationFn: changeCustomerPassword,
@@ -33,22 +39,17 @@ export function ChangePasswordPage() {
       await queryClient.clear()
       router.replace("/login")
     },
-    onError: (error) =>
-      toast.error(error.message || "Could not change your password."),
+    onError: (error) => toast.error(error.message || "Could not change your password."),
   })
 
-  const passwordsMatch = newPassword === confirmPassword
-  const valid =
-    currentPassword.length > 0 &&
-    newPassword.length >= 8 &&
-    passwordsMatch &&
-    newPassword !== currentPassword
-
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    if (!valid || mutation.isPending) return
-    mutation.mutate({ currentPassword, newPassword })
+  function handleSubmit(values: ChangePasswordFormValues) {
+    mutation.mutate({
+      currentPassword: values.currentPassword,
+      newPassword: values.newPassword,
+    })
   }
+
+  const { register, handleSubmit: submit, formState: { errors, isValid } } = form
 
   return (
     <section className="mx-auto w-full max-w-5xl space-y-6">
@@ -58,17 +59,14 @@ export function ChangePasswordPage() {
             <LockKeyhole className="size-5" />
           </div>
           <div className="min-w-0 space-y-1">
-            <CardTitle className="text-base font-medium">
-              Change your password
-            </CardTitle>
+            <CardTitle className="text-base font-medium">Change your password</CardTitle>
             <CardDescription className="text-sm leading-relaxed wrap-break-word">
-              For your security, enter your current password first. You will be
-              signed out from all devices after this change.
+              For your security, enter your current password first. You will be signed out from all devices after this change.
             </CardDescription>
           </div>
         </CardHeader>
         <CardContent className="px-6 py-5">
-          <form onSubmit={handleSubmit} className="space-y-5">
+          <form onSubmit={submit(handleSubmit)} className="space-y-5" noValidate>
             <div className="space-y-2">
               <Label htmlFor="current-password">Current password</Label>
               <Input
@@ -76,11 +74,12 @@ export function ChangePasswordPage() {
                 type={showPasswords ? "text" : "password"}
                 placeholder="Enter your current password"
                 autoComplete="current-password"
-                value={currentPassword}
-                onChange={(event) => setCurrentPassword(event.target.value)}
-                required
+                {...register("currentPassword")}
+                aria-invalid={!!errors.currentPassword}
               />
+              {errors.currentPassword && <p className="text-xs text-destructive">{errors.currentPassword.message}</p>}
             </div>
+
             <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
               <div className="space-y-2">
                 <Label htmlFor="new-password">New password</Label>
@@ -89,14 +88,14 @@ export function ChangePasswordPage() {
                   type={showPasswords ? "text" : "password"}
                   placeholder="At least 8 characters"
                   autoComplete="new-password"
-                  value={newPassword}
-                  onChange={(event) => setNewPassword(event.target.value)}
-                  minLength={8}
-                  required
+                  {...register("newPassword")}
+                  aria-invalid={!!errors.newPassword}
                 />
-                <p className="text-xs text-muted-foreground">
-                  Use at least 8 characters.
-                </p>
+                {errors.newPassword ? (
+                  <p className="text-xs text-destructive">{errors.newPassword.message}</p>
+                ) : (
+                  <p className="text-xs text-muted-foreground">Use at least 8 characters.</p>
+                )}
               </div>
               <div className="space-y-2">
                 <Label htmlFor="confirm-password">Confirm new password</Label>
@@ -105,18 +104,13 @@ export function ChangePasswordPage() {
                   type={showPasswords ? "text" : "password"}
                   placeholder="Re-enter your new password"
                   autoComplete="new-password"
-                  value={confirmPassword}
-                  onChange={(event) => setConfirmPassword(event.target.value)}
-                  required
-                  aria-invalid={confirmPassword.length > 0 && !passwordsMatch}
+                  {...register("confirmPassword")}
+                  aria-invalid={!!errors.confirmPassword}
                 />
-                {confirmPassword.length > 0 && !passwordsMatch && (
-                  <p className="text-xs text-destructive">
-                    Passwords do not match.
-                  </p>
-                )}
+                {errors.confirmPassword && <p className="text-xs text-destructive">{errors.confirmPassword.message}</p>}
               </div>
             </div>
+
             <label className="flex cursor-pointer items-center gap-2 text-xs text-muted-foreground">
               <input
                 type="checkbox"
@@ -126,16 +120,10 @@ export function ChangePasswordPage() {
               />
               Show passwords
             </label>
-            {newPassword.length > 0 && newPassword === currentPassword && (
-              <p className="text-xs text-destructive">
-                New password must be different from the current password.
-              </p>
-            )}
+
             <div className="flex justify-end border-t pt-4">
-              <Button type="submit" disabled={!valid || mutation.isPending}>
-                {mutation.isPending && (
-                  <Loader2 className="mr-2 size-4 animate-spin" />
-                )}
+              <Button type="submit" disabled={!isValid || mutation.isPending}>
+                {mutation.isPending && <Loader2 className="mr-2 size-4 animate-spin" />}
                 Update password
               </Button>
             </div>

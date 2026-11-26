@@ -17,7 +17,9 @@ export function OrderCard({ order }: { order: CustomerOrder }) {
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0 space-y-1">
             <p className="text-xs text-muted-foreground">Order number</p>
-            <p className="text-sm font-semibold break-all">{order.invoiceNo}</p>
+            <p className="text-sm font-semibold break-all">
+              {order.orderNumber}
+            </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <OrderStatusBadge status={order.status} />

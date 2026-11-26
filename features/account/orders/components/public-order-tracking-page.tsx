@@ -42,13 +42,17 @@ const stepDescriptions: Record<OrderStatus, string> = {
 
 const stepIcons = [Clock3, Check, Package, Truck, PackageCheck]
 
-export function PublicOrderTrackingPage({ orderId }: { orderId: string }) {
+export function PublicOrderTrackingPage({
+  orderNumber,
+}: {
+  orderNumber: string
+}) {
   const {
     data: order,
     isLoading,
     isError,
     refetch,
-  } = usePublicOrderTracking(orderId)
+  } = usePublicOrderTracking(orderNumber)
 
   if (isLoading) {
     return (
@@ -71,11 +75,11 @@ export function PublicOrderTrackingPage({ orderId }: { orderId: string }) {
             <PackageSearchIcon />
             <h1 className="text-lg font-semibold">Order not found</h1>
             <p className="text-sm text-muted-foreground">
-              We couldn’t find an order with that ID. Check the ID and try
+              We couldn’t find an order with that number. Check it and try
               again.
             </p>
             <Button asChild size="sm" variant="outline">
-              <Link href="/track-order">Try another order ID</Link>
+              <Link href="/track-order">Try another order number</Link>
             </Button>
             <Button size="sm" variant="ghost" onClick={() => void refetch()}>
               Retry
@@ -101,7 +105,7 @@ export function PublicOrderTrackingPage({ orderId }: { orderId: string }) {
         <div className="min-w-0 space-y-1">
           <p className="text-xs text-muted-foreground">Order number</p>
           <h1 className="text-xl font-semibold tracking-tight break-all sm:text-2xl">
-            {order.invoiceNo}
+            {order.orderNumber}
           </h1>
           <p className="text-sm text-muted-foreground">
             Placed on {formatOrderDate(order.createdAt)}

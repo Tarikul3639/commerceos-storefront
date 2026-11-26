@@ -93,7 +93,9 @@ export function StoreHeader({
             </div>
 
             <div className="flex items-center gap-0.5 justify-self-end sm:gap-1">
-              <CustomerProfileMenu variant="navbar" />
+              <div className="hidden md:block">
+                <CustomerProfileMenu compact showDropdown />
+              </div>
 
               <Button
                 asChild

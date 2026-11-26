@@ -1,8 +1,7 @@
 import type { OrderStatus, PaymentStatus } from "./order.types"
 
 export interface PublicOrderTracking {
-  id: string
-  invoiceNo: string
+  orderNumber: string
   status: OrderStatus
   paymentStatus: PaymentStatus
   total: string

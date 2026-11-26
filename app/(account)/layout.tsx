@@ -30,7 +30,7 @@ export default async function AccountLayout({
           <div className="mb-24" />
         )}
 
-        <div className="mt-6 grid gap-6 md:grid-cols-[320px_minmax(0,1fr)]">
+        <div className="mt-6 grid gap-4 md:grid-cols-[280px_minmax(0,1fr)] md:gap-6">
           <AccountSidebar />
           <section className="min-w-0">{children}</section>
         </div>

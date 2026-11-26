@@ -6,5 +6,5 @@ export default async function PublicOrderTrackingRoute({
   params: Promise<{ id: string }>
 }) {
   const { id } = await params
-  return <PublicOrderTrackingPage orderId={id} />
+  return <PublicOrderTrackingPage orderNumber={id} />
 }

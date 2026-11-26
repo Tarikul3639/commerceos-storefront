@@ -1,5 +1,7 @@
 "use client"
 
+import type { UseFormReturn } from "react-hook-form"
+
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -11,43 +13,38 @@ import {
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 
+import type { ProfileFormValues } from "../schema/profile.schema"
 import { ProfileAvatarField } from "./profile-avatar-field"
 
 type ProfileDetailsFormProps = {
-  name: string
-  phone: string
+  form: UseFormReturn<ProfileFormValues>
   email: string
   avatarUrl: string | null
   isUploading: boolean
   isSaving: boolean
   uploadProgress: number
-  isValid: boolean
   isDirty: boolean
   createdAt: string | Date
-  onNameChange: (value: string) => void
-  onPhoneChange: (value: string) => void
   onAvatarUpload: (event: React.ChangeEvent<HTMLInputElement>) => void
   onAvatarRemove: () => void
   onSubmit: (event: React.FormEvent<HTMLFormElement>) => void
 }
 
 export function ProfileDetailsForm({
-  name,
-  phone,
+  form,
   email,
   avatarUrl,
   isUploading,
   isSaving,
   uploadProgress,
-  isValid,
   isDirty,
   createdAt,
-  onNameChange,
-  onPhoneChange,
   onAvatarUpload,
   onAvatarRemove,
   onSubmit,
 }: ProfileDetailsFormProps) {
+  const { register, formState: { errors, isValid } } = form
+
   return (
     <Card className="gap-0 py-0">
       <CardHeader className="border-b px-6 py-5">
@@ -58,7 +55,7 @@ export function ProfileDetailsForm({
       </CardHeader>
 
       <CardContent className="px-6 py-5">
-        <form onSubmit={onSubmit} className="space-y-5">
+        <form onSubmit={onSubmit} className="space-y-5" noValidate>
           <ProfileAvatarField
             avatarUrl={avatarUrl}
             isUploading={isUploading}
@@ -73,19 +70,13 @@ export function ProfileDetailsForm({
               <Label htmlFor="profile-name">Full name</Label>
               <Input
                 id="profile-name"
-                value={name}
-                onChange={(event) => onNameChange(event.target.value)}
+                {...register("name")}
                 placeholder="Enter your full name"
                 autoComplete="name"
-                minLength={2}
                 maxLength={100}
-                required
+                aria-invalid={!!errors.name}
               />
-              {name.trim().length > 0 && name.trim().length < 2 && (
-                <p className="text-xs text-destructive">
-                  Name must be at least 2 characters.
-                </p>
-              )}
+              {errors.name && <p className="text-xs text-destructive">{errors.name.message}</p>}
             </div>
 
             <div className="space-y-2">
@@ -101,14 +92,18 @@ export function ProfileDetailsForm({
               <Input
                 id="profile-phone"
                 type="tel"
-                value={phone}
-                onChange={(event) => onPhoneChange(event.target.value)}
+                {...register("phone")}
                 placeholder="+8801XXXXXXXXX"
                 autoComplete="tel"
+                aria-invalid={!!errors.phone}
               />
-              <p className="text-xs text-muted-foreground">
-                Use a valid Bangladesh phone number with country code.
-              </p>
+              {errors.phone ? (
+                <p className="text-xs text-destructive">{errors.phone.message}</p>
+              ) : (
+                <p className="text-xs text-muted-foreground">
+                  Use a valid Bangladesh phone number with country code.
+                </p>
+              )}
             </div>
           </div>
 
@@ -120,13 +115,8 @@ export function ProfileDetailsForm({
                 year: "numeric",
               }).format(new Date(createdAt))}
             </p>
-            <Button
-              type="submit"
-              disabled={!isValid || !isDirty || isSaving || isUploading}
-            >
-              {isSaving && (
-                <span className="mr-2 size-4 animate-spin rounded-full border-2 border-current border-r-transparent" />
-              )}
+            <Button type="submit" disabled={!isValid || !isDirty || isSaving || isUploading}>
+              {isSaving && <span className="mr-2 size-4 animate-spin rounded-full border-2 border-current border-r-transparent" />}
               Save changes
             </Button>
           </div>

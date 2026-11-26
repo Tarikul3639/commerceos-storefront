@@ -1,6 +1,8 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useState } from "react"
+import { useForm } from "react-hook-form"
+import { zodResolver } from "@/features/auth/utils/zod-resolver"
 import { Loader2, Plus } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -23,16 +25,14 @@ import {
   useCustomerAddressMutations,
   useCustomerAddressesQuery,
 } from "../hooks/use-customer-addresses"
-import type {
-  CustomerAddress,
-  CustomerAddressInput,
-} from "../api/addresses.api"
+import type { CustomerAddress } from "../api/addresses.api"
+import { addressSchema, type AddressFormValues } from "../schema/address.schema"
 
 import { AddressCard } from "./address-card"
 import { AddressForm } from "./address-form"
 import { AddressesEmptyState } from "./addresses-empty-state"
 
-const emptyForm: CustomerAddressInput = {
+const emptyForm: AddressFormValues = {
   label: "HOME",
   recipientName: "",
   phone: "",
@@ -53,31 +53,26 @@ export function AddressesPage() {
   } = useCustomerAddressesQuery()
   const mutations = useCustomerAddressMutations()
   const [formOpen, setFormOpen] = useState(false)
-  const [editingAddress, setEditingAddress] = useState<CustomerAddress | null>(
-    null
-  )
-  const [form, setForm] = useState<CustomerAddressInput>(emptyForm)
-  const [addressToRemove, setAddressToRemove] =
-    useState<CustomerAddress | null>(null)
+  const [editingAddress, setEditingAddress] = useState<CustomerAddress | null>(null)
+  const [addressToRemove, setAddressToRemove] = useState<CustomerAddress | null>(null)
+
+  const form = useForm<AddressFormValues>({
+    resolver: zodResolver(addressSchema),
+    defaultValues: emptyForm,
+    mode: "onTouched",
+  })
 
   const isSaving = mutations.create.isPending || mutations.update.isPending
 
-  useEffect(() => {
-    if (!formOpen) {
-      setEditingAddress(null)
-      setForm(emptyForm)
-    }
-  }, [formOpen])
-
   function openCreate() {
     setEditingAddress(null)
-    setForm({ ...emptyForm, isDefault: addresses.length === 0 })
+    form.reset({ ...emptyForm, isDefault: addresses.length === 0 })
     setFormOpen(true)
   }
 
   function openEdit(address: CustomerAddress) {
     setEditingAddress(address)
-    setForm({
+    form.reset({
       label: address.label,
       recipientName: address.recipientName,
       phone: address.phone,
@@ -91,36 +86,31 @@ export function AddressesPage() {
     setFormOpen(true)
   }
 
-  function updateField<K extends keyof CustomerAddressInput>(
-    key: K,
-    value: CustomerAddressInput[K]
-  ) {
-    setForm((current) => ({ ...current, [key]: value }))
+  function closeForm() {
+    setFormOpen(false)
+    setEditingAddress(null)
+    form.reset(emptyForm)
   }
 
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault()
+  async function handleSubmit(values: AddressFormValues) {
     const payload = {
-      ...form,
-      recipientName: form.recipientName.trim(),
-      phone: form.phone.trim(),
-      addressLine: form.addressLine.trim(),
-      area: form.area?.trim() || null,
-      districtCity: form.districtCity.trim(),
-      postalCode: form.postalCode?.trim() || null,
-      country: form.country.trim() || "Bangladesh",
+      ...values,
+      recipientName: values.recipientName.trim(),
+      phone: values.phone.trim(),
+      addressLine: values.addressLine.trim(),
+      area: values.area?.trim() || null,
+      districtCity: values.districtCity.trim(),
+      postalCode: values.postalCode?.trim() || null,
+      country: values.country.trim(),
     }
 
     try {
       if (editingAddress) {
-        await mutations.update.mutateAsync({
-          id: editingAddress.id,
-          body: payload,
-        })
+        await mutations.update.mutateAsync({ id: editingAddress.id, body: payload })
       } else {
         await mutations.create.mutateAsync(payload)
       }
-      setFormOpen(false)
+      closeForm()
     } catch {
       // Mutation handlers display the relevant error toast.
     }
@@ -152,7 +142,10 @@ export function AddressesPage() {
       <Dialog
         open={formOpen}
         onOpenChange={(open) => {
-          if (!isSaving) setFormOpen(open)
+          if (!isSaving) {
+            if (open) setFormOpen(true)
+            else closeForm()
+          }
         }}
       >
         <DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto">
@@ -160,9 +153,8 @@ export function AddressesPage() {
             form={form}
             isEditing={!!editingAddress}
             isSaving={isSaving}
-            onChange={updateField}
-            onSubmit={handleSubmit}
-            onCancel={() => setFormOpen(false)}
+            onSubmit={form.handleSubmit(handleSubmit)}
+            onCancel={closeForm}
           />
         </DialogContent>
       </Dialog>
@@ -174,14 +166,9 @@ export function AddressesPage() {
       ) : isError ? (
         <div className="py-10 text-center">
           <p className="text-sm text-muted-foreground">
-            We couldn't load your saved addresses.
+            We could not load your saved addresses.
           </p>
-          <Button
-            variant="outline"
-            size="sm"
-            className="mt-3"
-            onClick={() => void refetch()}
-          >
+          <Button variant="outline" size="sm" className="mt-3" onClick={() => void refetch()}>
             Try again
           </Button>
         </div>
@@ -197,11 +184,7 @@ export function AddressesPage() {
               isRemoving={mutations.remove.isPending}
               onEdit={openEdit}
               onSetDefault={(id) => mutations.setDefault.mutate(id)}
-              onRemove={(id) =>
-                setAddressToRemove(
-                  addresses.find((address) => address.id === id) ?? null
-                )
-              }
+              onRemove={(id) => setAddressToRemove(addresses.find((item) => item.id === id) ?? null)}
             />
           ))}
         </div>
@@ -217,16 +200,11 @@ export function AddressesPage() {
           <AlertDialogHeader>
             <AlertDialogTitle>Remove saved address?</AlertDialogTitle>
             <AlertDialogDescription>
-              Are you sure you want to remove this address? This action cannot
-              be undone.
+              Are you sure you want to remove this address? This action cannot be undone.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel
-              variant="outline"
-              size="default"
-              disabled={mutations.remove.isPending}
-            >
+            <AlertDialogCancel variant="outline" size="default" disabled={mutations.remove.isPending}>
               Cancel
             </AlertDialogCancel>
             <AlertDialogAction
@@ -238,9 +216,7 @@ export function AddressesPage() {
                 handleRemove()
               }}
             >
-              {mutations.remove.isPending && (
-                <Loader2 className="mr-2 size-4 animate-spin" />
-              )}
+              {mutations.remove.isPending && <Loader2 className="mr-2 size-4 animate-spin" />}
               Remove address
             </AlertDialogAction>
           </AlertDialogFooter>

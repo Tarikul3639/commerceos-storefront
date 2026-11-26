@@ -21,7 +21,7 @@ export interface CustomerOrderItem {
 
 export interface CustomerOrder {
   id: string
-  invoiceNo: string
+  orderNumber: string
   subtotal: string
   discount: string
   tax: string
