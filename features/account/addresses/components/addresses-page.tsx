@@ -6,10 +6,7 @@ import { zodResolver } from "@/features/auth/utils/zod-resolver"
 import { Loader2, Plus } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
-import {
-  Dialog,
-  DialogContent,
-} from "@/components/ui/dialog"
+import { Dialog, DialogContent } from "@/components/ui/dialog"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -53,8 +50,11 @@ export function AddressesPage() {
   } = useCustomerAddressesQuery()
   const mutations = useCustomerAddressMutations()
   const [formOpen, setFormOpen] = useState(false)
-  const [editingAddress, setEditingAddress] = useState<CustomerAddress | null>(null)
-  const [addressToRemove, setAddressToRemove] = useState<CustomerAddress | null>(null)
+  const [editingAddress, setEditingAddress] = useState<CustomerAddress | null>(
+    null
+  )
+  const [addressToRemove, setAddressToRemove] =
+    useState<CustomerAddress | null>(null)
 
   const form = useForm<AddressFormValues>({
     resolver: zodResolver(addressSchema),
@@ -106,7 +106,10 @@ export function AddressesPage() {
 
     try {
       if (editingAddress) {
-        await mutations.update.mutateAsync({ id: editingAddress.id, body: payload })
+        await mutations.update.mutateAsync({
+          id: editingAddress.id,
+          body: payload,
+        })
       } else {
         await mutations.create.mutateAsync(payload)
       }
@@ -168,7 +171,12 @@ export function AddressesPage() {
           <p className="text-sm text-muted-foreground">
             We could not load your saved addresses.
           </p>
-          <Button variant="outline" size="sm" className="mt-3" onClick={() => void refetch()}>
+          <Button
+            variant="outline"
+            size="sm"
+            className="mt-3"
+            onClick={() => void refetch()}
+          >
             Try again
           </Button>
         </div>
@@ -184,7 +192,11 @@ export function AddressesPage() {
               isRemoving={mutations.remove.isPending}
               onEdit={openEdit}
               onSetDefault={(id) => mutations.setDefault.mutate(id)}
-              onRemove={(id) => setAddressToRemove(addresses.find((item) => item.id === id) ?? null)}
+              onRemove={(id) =>
+                setAddressToRemove(
+                  addresses.find((item) => item.id === id) ?? null
+                )
+              }
             />
           ))}
         </div>
@@ -200,11 +212,16 @@ export function AddressesPage() {
           <AlertDialogHeader>
             <AlertDialogTitle>Remove saved address?</AlertDialogTitle>
             <AlertDialogDescription>
-              Are you sure you want to remove this address? This action cannot be undone.
+              Are you sure you want to remove this address? This action cannot
+              be undone.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel variant="outline" size="default" disabled={mutations.remove.isPending}>
+            <AlertDialogCancel
+              variant="outline"
+              size="default"
+              disabled={mutations.remove.isPending}
+            >
               Cancel
             </AlertDialogCancel>
             <AlertDialogAction
@@ -216,7 +233,9 @@ export function AddressesPage() {
                 handleRemove()
               }}
             >
-              {mutations.remove.isPending && <Loader2 className="mr-2 size-4 animate-spin" />}
+              {mutations.remove.isPending && (
+                <Loader2 className="mr-2 size-4 animate-spin" />
+              )}
               Remove address
             </AlertDialogAction>
           </AlertDialogFooter>

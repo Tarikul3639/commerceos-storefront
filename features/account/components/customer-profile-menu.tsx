@@ -91,7 +91,7 @@ export function CustomerProfileMenu({
       }
       aria-label="Open profile menu"
     >
-      <Avatar className="size-8 lg:size-9 shrink-0">
+      <Avatar className="size-8 shrink-0 lg:size-9">
         <AvatarImage
           src={customer?.avatarUrl ?? undefined}
           alt={customer?.name ?? "Customer"}

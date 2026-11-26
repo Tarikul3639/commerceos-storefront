@@ -8,7 +8,10 @@ import { Loader2, LockKeyhole } from "lucide-react"
 import { toast } from "sonner"
 
 import { zodResolver } from "@/features/auth/utils/zod-resolver"
-import { changePasswordSchema, type ChangePasswordFormValues } from "../schema/change-password.schema"
+import {
+  changePasswordSchema,
+  type ChangePasswordFormValues,
+} from "../schema/change-password.schema"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -28,7 +31,11 @@ export function ChangePasswordPage() {
 
   const form = useForm<ChangePasswordFormValues>({
     resolver: zodResolver(changePasswordSchema),
-    defaultValues: { currentPassword: "", newPassword: "", confirmPassword: "" },
+    defaultValues: {
+      currentPassword: "",
+      newPassword: "",
+      confirmPassword: "",
+    },
     mode: "onTouched",
   })
 
@@ -39,7 +46,8 @@ export function ChangePasswordPage() {
       await queryClient.clear()
       router.replace("/login")
     },
-    onError: (error) => toast.error(error.message || "Could not change your password."),
+    onError: (error) =>
+      toast.error(error.message || "Could not change your password."),
   })
 
   function handleSubmit(values: ChangePasswordFormValues) {
@@ -49,7 +57,11 @@ export function ChangePasswordPage() {
     })
   }
 
-  const { register, handleSubmit: submit, formState: { errors, isValid } } = form
+  const {
+    register,
+    handleSubmit: submit,
+    formState: { errors, isValid },
+  } = form
 
   return (
     <section className="mx-auto w-full max-w-5xl space-y-6">
@@ -59,14 +71,21 @@ export function ChangePasswordPage() {
             <LockKeyhole className="size-5" />
           </div>
           <div className="min-w-0 space-y-1">
-            <CardTitle className="text-base font-medium">Change your password</CardTitle>
+            <CardTitle className="text-base font-medium">
+              Change your password
+            </CardTitle>
             <CardDescription className="text-sm leading-relaxed wrap-break-word">
-              For your security, enter your current password first. You will be signed out from all devices after this change.
+              For your security, enter your current password first. You will be
+              signed out from all devices after this change.
             </CardDescription>
           </div>
         </CardHeader>
         <CardContent className="px-6 py-5">
-          <form onSubmit={submit(handleSubmit)} className="space-y-5" noValidate>
+          <form
+            onSubmit={submit(handleSubmit)}
+            className="space-y-5"
+            noValidate
+          >
             <div className="space-y-2">
               <Label htmlFor="current-password">Current password</Label>
               <Input
@@ -77,7 +96,11 @@ export function ChangePasswordPage() {
                 {...register("currentPassword")}
                 aria-invalid={!!errors.currentPassword}
               />
-              {errors.currentPassword && <p className="text-xs text-destructive">{errors.currentPassword.message}</p>}
+              {errors.currentPassword && (
+                <p className="text-xs text-destructive">
+                  {errors.currentPassword.message}
+                </p>
+              )}
             </div>
 
             <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
@@ -92,9 +115,13 @@ export function ChangePasswordPage() {
                   aria-invalid={!!errors.newPassword}
                 />
                 {errors.newPassword ? (
-                  <p className="text-xs text-destructive">{errors.newPassword.message}</p>
+                  <p className="text-xs text-destructive">
+                    {errors.newPassword.message}
+                  </p>
                 ) : (
-                  <p className="text-xs text-muted-foreground">Use at least 8 characters.</p>
+                  <p className="text-xs text-muted-foreground">
+                    Use at least 8 characters.
+                  </p>
                 )}
               </div>
               <div className="space-y-2">
@@ -107,7 +134,11 @@ export function ChangePasswordPage() {
                   {...register("confirmPassword")}
                   aria-invalid={!!errors.confirmPassword}
                 />
-                {errors.confirmPassword && <p className="text-xs text-destructive">{errors.confirmPassword.message}</p>}
+                {errors.confirmPassword && (
+                  <p className="text-xs text-destructive">
+                    {errors.confirmPassword.message}
+                  </p>
+                )}
               </div>
             </div>
 
@@ -123,7 +154,9 @@ export function ChangePasswordPage() {
 
             <div className="flex justify-end border-t pt-4">
               <Button type="submit" disabled={!isValid || mutation.isPending}>
-                {mutation.isPending && <Loader2 className="mr-2 size-4 animate-spin" />}
+                {mutation.isPending && (
+                  <Loader2 className="mr-2 size-4 animate-spin" />
+                )}
                 Update password
               </Button>
             </div>

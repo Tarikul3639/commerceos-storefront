@@ -43,7 +43,10 @@ export function ProfileDetailsForm({
   onAvatarRemove,
   onSubmit,
 }: ProfileDetailsFormProps) {
-  const { register, formState: { errors, isValid } } = form
+  const {
+    register,
+    formState: { errors, isValid },
+  } = form
 
   return (
     <Card className="gap-0 py-0">
@@ -76,7 +79,11 @@ export function ProfileDetailsForm({
                 maxLength={100}
                 aria-invalid={!!errors.name}
               />
-              {errors.name && <p className="text-xs text-destructive">{errors.name.message}</p>}
+              {errors.name && (
+                <p className="text-xs text-destructive">
+                  {errors.name.message}
+                </p>
+              )}
             </div>
 
             <div className="space-y-2">
@@ -98,7 +105,9 @@ export function ProfileDetailsForm({
                 aria-invalid={!!errors.phone}
               />
               {errors.phone ? (
-                <p className="text-xs text-destructive">{errors.phone.message}</p>
+                <p className="text-xs text-destructive">
+                  {errors.phone.message}
+                </p>
               ) : (
                 <p className="text-xs text-muted-foreground">
                   Use a valid Bangladesh phone number with country code.
@@ -115,8 +124,13 @@ export function ProfileDetailsForm({
                 year: "numeric",
               }).format(new Date(createdAt))}
             </p>
-            <Button type="submit" disabled={!isValid || !isDirty || isSaving || isUploading}>
-              {isSaving && <span className="mr-2 size-4 animate-spin rounded-full border-2 border-current border-r-transparent" />}
+            <Button
+              type="submit"
+              disabled={!isValid || !isDirty || isSaving || isUploading}
+            >
+              {isSaving && (
+                <span className="mr-2 size-4 animate-spin rounded-full border-2 border-current border-r-transparent" />
+              )}
               Save changes
             </Button>
           </div>

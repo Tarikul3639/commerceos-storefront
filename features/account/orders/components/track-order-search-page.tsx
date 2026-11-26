@@ -5,7 +5,10 @@ import { useForm } from "react-hook-form"
 import { ArrowRight, PackageSearch } from "lucide-react"
 
 import { zodResolver } from "@/features/auth/utils/zod-resolver"
-import { trackOrderSchema, type TrackOrderFormValues } from "../schema/track-order.schema"
+import {
+  trackOrderSchema,
+  type TrackOrderFormValues,
+} from "../schema/track-order.schema"
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -29,7 +32,11 @@ export function TrackOrderSearchPage() {
     router.push(`/track-order/${encodeURIComponent(values.orderNumber.trim())}`)
   }
 
-  const { register, handleSubmit: submit, formState: { errors, isValid } } = form
+  const {
+    register,
+    handleSubmit: submit,
+    formState: { errors, isValid },
+  } = form
 
   return (
     <section className="mx-auto flex w-full max-w-3xl items-center px-4 py-12 sm:px-6 sm:py-16">
@@ -39,14 +46,21 @@ export function TrackOrderSearchPage() {
             <PackageSearch className="size-5" />
           </div>
           <div className="space-y-1">
-            <CardTitle className="text-lg font-semibold">Track your order</CardTitle>
+            <CardTitle className="text-lg font-semibold">
+              Track your order
+            </CardTitle>
             <CardDescription>
-              Enter the order ID you received after placing your order to see its latest status.
+              Enter the order ID you received after placing your order to see
+              its latest status.
             </CardDescription>
           </div>
         </CardHeader>
         <CardContent className="px-5 py-5 sm:px-6 sm:py-6">
-          <form onSubmit={submit(handleSubmit)} className="space-y-3" noValidate>
+          <form
+            onSubmit={submit(handleSubmit)}
+            className="space-y-3"
+            noValidate
+          >
             <div className="space-y-2">
               <Label htmlFor="tracking-order-id">Order ID</Label>
               <Input
@@ -56,9 +70,17 @@ export function TrackOrderSearchPage() {
                 autoComplete="off"
                 aria-invalid={!!errors.orderNumber}
               />
-              {errors.orderNumber && <p className="text-xs text-destructive">{errors.orderNumber.message}</p>}
+              {errors.orderNumber && (
+                <p className="text-xs text-destructive">
+                  {errors.orderNumber.message}
+                </p>
+              )}
             </div>
-            <Button type="submit" className="w-full sm:w-auto" disabled={!isValid}>
+            <Button
+              type="submit"
+              className="w-full sm:w-auto"
+              disabled={!isValid}
+            >
               Track order <ArrowRight className="ml-2 size-4" />
             </Button>
           </form>

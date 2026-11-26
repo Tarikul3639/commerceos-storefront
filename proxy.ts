@@ -17,7 +17,7 @@ export function proxy(request: NextRequest) {
 
   const isAuthenticated = Boolean(
     request.cookies.get(CUSTOMER_ACCESS_TOKEN_COOKIE)?.value ||
-      request.cookies.get(CUSTOMER_REFRESH_TOKEN_COOKIE)?.value
+    request.cookies.get(CUSTOMER_REFRESH_TOKEN_COOKIE)?.value
   )
 
   if (isPathMatch(pathname, PROTECTED_PATHS) && !isAuthenticated) {

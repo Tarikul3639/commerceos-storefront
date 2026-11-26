@@ -125,7 +125,7 @@ export function MobileNavigationDrawer({
                         className={cn(
                           "flex items-center justify-between rounded-md px-3 py-2.5 text-sm text-foreground/80 transition-colors hover:bg-muted hover:text-foreground",
                           isActive(`/categories/${category.slug}`) &&
-                          "bg-muted text-foreground"
+                            "bg-muted text-foreground"
                         )}
                       >
                         {category.name}
