@@ -3,6 +3,8 @@ import type { Metadata } from "next"
 import { getStoreBrands } from "@/features/brands/api/brand.api"
 import { getStoreCategories } from "@/features/categories/api/category.api"
 import { ProductsListing } from "@/features/product/components/product-listing/products-listing"
+import { Banner } from "@/features/banner/components/banner"
+import { getBannerSlides } from "@/features/banner/api/banner.api"
 import {
   getStoreProducts,
   type StoreProductFilters,
@@ -58,21 +60,28 @@ export default async function ProductsPage({
       sortOrder === "asc" || sortOrder === "desc" ? sortOrder : undefined,
   }
 
-  const [products, categories, brands] = await Promise.all([
-    getStoreProducts(filters),
-    getStoreCategories(1, 100),
-    getStoreBrands(),
-  ])
+  const [products, categories, brands, topBanners, middleBanners] =
+    await Promise.all([
+      getStoreProducts(filters),
+      getStoreCategories(1, 100),
+      getStoreBrands(),
+      getBannerSlides("SHOP_TOP"),
+      getBannerSlides("SHOP_MIDDLE"),
+    ])
 
   return (
-    <ProductsListing
-      products={products.data}
-      total={products.total}
-      totalPages={products.totalPages}
-      page={products.page}
-      categories={categories.data}
-      brands={brands}
-      filters={filters}
-    />
+    <>
+      <Banner slides={topBanners} />
+      <ProductsListing
+        products={products.data}
+        total={products.total}
+        totalPages={products.totalPages}
+        page={products.page}
+        categories={categories.data}
+        brands={brands}
+        filters={filters}
+        middleBanners={middleBanners}
+      />
+    </>
   )
 }

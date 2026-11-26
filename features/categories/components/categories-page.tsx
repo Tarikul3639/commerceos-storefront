@@ -16,8 +16,9 @@ export async function CategoriesPage({ searchParams }: CategoriesPageProps) {
   const params = await searchParams
   const page = Math.max(1, Number(params.page) || 1)
 
-  const [banners, categories] = await Promise.all([
+  const [banners, middleBanners, categories] = await Promise.all([
     getBannerSlides("CATEGORY_TOP"),
+    getBannerSlides("CATEGORY_MIDDLE"),
     getStoreCategories(page),
   ])
 
@@ -77,6 +78,7 @@ export async function CategoriesPage({ searchParams }: CategoriesPageProps) {
         </div>
 
         <CategoryGrid categories={categories.data} />
+        <Banner slides={middleBanners} />
 
         {categories.meta.totalPages > 1 ? (
           <nav

@@ -63,7 +63,7 @@ export function Banner({ slides }: { slides: BannerSlideData[] }) {
   return (
     <section
       aria-label="Featured campaigns"
-      className="mx-auto w-full max-w-7xl px-2 pt-4 sm:px-4 lg:px-6"
+      className="mx-auto w-full max-w-7xl px-2 py-4 sm:px-4 lg:px-6"
     >
       <div className="group relative">
         <Carousel

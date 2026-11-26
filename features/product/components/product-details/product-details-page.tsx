@@ -10,6 +10,8 @@ import { Separator } from "@/components/ui/separator"
 import { ProductImageGallery } from "./product-image-gallery"
 import { ProductOptions } from "./product-options"
 import { ProductBenefits } from "./product-benefits"
+import { Banner } from "@/features/banner/components/banner"
+import type { BannerSlideData } from "@/features/banner/types/banner.types"
 import { ProductDescription } from "./product-description"
 import { useProductDetails } from "@/features/product/hooks/use-product-details"
 import { useProductPurchase } from "@/features/product/hooks/use-product-purchase"
@@ -18,11 +20,13 @@ import { useProductWishlist } from "@/features/wishlist/hooks/use-product-wishli
 interface ProductDetailsPageProps {
   productId: string
   initialSku: string | null
+  middleBanners: BannerSlideData[]
 }
 
 export function ProductDetailsPage({
   productId,
   initialSku,
+  middleBanners,
 }: ProductDetailsPageProps) {
   const {
     data,
@@ -291,6 +295,7 @@ export function ProductDetailsPage({
       </div>
 
       <ProductBenefits />
+      <Banner slides={middleBanners} />
 
       <ProductDescription
         description={data.description}

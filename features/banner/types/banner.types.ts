@@ -4,12 +4,14 @@ export type BannerPlacement =
   | "HOME_BOTTOM"
   | "CATEGORY_TOP"
   | "CATEGORY_MIDDLE"
+  | "SHOP_TOP"
+  | "SHOP_MIDDLE"
   | "PRODUCT_TOP"
   | "PRODUCT_MIDDLE"
   | "BRAND_TOP"
-  | "SHOP_TOP"
-  | "SHOP_MIDDLE"
-  | "SIDEBAR"
+  | "CART_TOP"
+  | "WISHLIST_TOP"
+  | "SEARCH_TOP"
 
 /** Public banner fields returned for one storefront placement. */
 export type BannerSlideData = {

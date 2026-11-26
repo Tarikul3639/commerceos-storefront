@@ -10,10 +10,11 @@ export default async function ProductPage({
   params: Promise<{ id: string }>
   searchParams: Promise<{ sku?: string }>
 }) {
-  const [{ id }, query, banners] = await Promise.all([
+  const [{ id }, query, banners, middleBanners] = await Promise.all([
     params,
     searchParams,
     getBannerSlides("PRODUCT_TOP"),
+    getBannerSlides("PRODUCT_MIDDLE"),
   ])
 
   return (
@@ -24,6 +25,7 @@ export default async function ProductPage({
         key={`${id}:${query.sku ?? ""}`}
         productId={id}
         initialSku={query.sku ?? null}
+        middleBanners={middleBanners}
       />
     </>
   )

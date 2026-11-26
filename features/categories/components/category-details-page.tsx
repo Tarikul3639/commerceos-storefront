@@ -23,8 +23,9 @@ export async function CategoryDetailsPage({
 
   if (!category) notFound()
 
-  const [banners, products] = await Promise.all([
+  const [banners, middleBanners, products] = await Promise.all([
     getBannerSlides("CATEGORY_TOP"),
+    getBannerSlides("CATEGORY_MIDDLE"),
     getCategoryProducts(category.id, page),
   ])
 
@@ -75,6 +76,7 @@ export async function CategoryDetailsPage({
           products={products.data}
           emptyMessage="Products in this category will appear here."
         />
+        <Banner slides={middleBanners} />
 
         {products.totalPages > 1 ? (
           <nav

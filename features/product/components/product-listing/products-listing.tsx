@@ -20,6 +20,8 @@ import type { StoreProductFilters } from "@/features/product/api/product.api"
 import { ProductGrid } from "@/features/product/components/product-card/product-grid"
 import type { StoreProduct } from "@/features/product/types/product.types"
 import { ProductFiltersSheet } from "./product-filters-sheet"
+import { Banner } from "@/features/banner/components/banner"
+import type { BannerSlideData } from "@/features/banner/types/banner.types"
 
 type ProductsListingProps = {
   products: StoreProduct[]
@@ -31,6 +33,7 @@ type ProductsListingProps = {
   filters: StoreProductFilters
   title?: string
   description?: string
+  middleBanners?: BannerSlideData[]
 }
 
 /** Interactive catalog toolbar and result grid; all applied filters remain in the URL for sharing. */
@@ -44,6 +47,7 @@ export function ProductsListing({
   filters,
   title = "All products",
   description = "Find the right fit from our complete product collection.",
+  middleBanners = [],
 }: ProductsListingProps) {
   const router = useRouter()
   const pathname = usePathname()
@@ -138,7 +142,8 @@ export function ProductsListing({
             Explore the collection
           </p>
           <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-            {title}<span className="text-primary">.</span>
+            {title}
+            <span className="text-primary">.</span>
           </h1>
           <p className="mt-2 max-w-xl text-xs leading-5 text-muted-foreground sm:text-sm">
             {description}
@@ -251,6 +256,8 @@ export function ProductsListing({
           </Button>
         </div>
       ) : null}
+
+      <Banner slides={middleBanners} />
 
       <ProductGrid
         products={products}

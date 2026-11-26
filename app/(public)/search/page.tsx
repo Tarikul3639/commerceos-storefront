@@ -8,6 +8,8 @@ import {
   type StoreProductFilters,
 } from "@/features/product/api/product.api"
 import { ProductsListing } from "@/features/product/components/product-listing/products-listing"
+import { Banner } from "@/features/banner/components/banner"
+import { getBannerSlides } from "@/features/banner/api/banner.api"
 
 export const metadata: Metadata = {
   title: "Search Products",
@@ -40,27 +42,31 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
     search,
   }
 
-  const [products, categories, brands] = await Promise.all([
+  const [products, categories, brands, banners] = await Promise.all([
     getStoreProducts(filters),
     getStoreCategories(1, 100),
     getStoreBrands(),
+    getBannerSlides("SEARCH_TOP"),
   ])
 
   return (
-    <ProductsListing
-      products={products.data}
-      total={products.total}
-      totalPages={products.totalPages}
-      page={products.page}
-      categories={categories.data}
-      brands={brands}
-      filters={filters}
-      title="Search results"
-      description={
-        search
-          ? `Showing products matching “${search}”.`
-          : "Explore products from the complete collection."
-      }
-    />
+    <>
+      <Banner slides={banners} />
+      <ProductsListing
+        products={products.data}
+        total={products.total}
+        totalPages={products.totalPages}
+        page={products.page}
+        categories={categories.data}
+        brands={brands}
+        filters={filters}
+        title="Search results"
+        description={
+          search
+            ? `Showing products matching “${search}”.`
+            : "Explore products from the complete collection."
+        }
+      />
+    </>
   )
 }
