@@ -1,4 +1,4 @@
-import { ApiError, getApiErrorMessage } from "./api-error"
+import { ApiError, getApiErrorMessage } from "../utils/api-error"
 import type { ApiRequestMethod, ApiRequestOptions } from "./api.types"
 
 const DEFAULT_TIMEOUT_MS = 10_000

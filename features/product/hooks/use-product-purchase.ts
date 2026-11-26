@@ -8,7 +8,7 @@ import type {
   StoreProductDetailResponse,
   StoreProductVariant,
 } from "@/features/product/types"
-import { getApiErrorMessage } from "@/lib/api/api-error"
+import { getApiErrorMessage } from "@/lib/utils/api-error"
 
 interface UseProductPurchaseOptions {
   productId: string

@@ -1,11 +1,4 @@
-import {
-  Info,
-  Package,
-  Search,
-  Store,
-  Tag,
-  UserRound,
-} from "lucide-react"
+import { Info, Package, Search, Store, Tag, UserRound } from "lucide-react"
 
 export const navigationItems = [
   { href: "/products", label: "Shop all", icon: Store },

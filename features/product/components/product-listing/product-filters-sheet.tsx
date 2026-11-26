@@ -350,8 +350,8 @@ export function ProductFiltersSheet({
                       Price range
                       {(draft.minPrice !== undefined ||
                         draft.maxPrice !== undefined) && (
-                          <span className="size-1.5 rounded-full bg-primary" />
-                        )}
+                        <span className="size-1.5 rounded-full bg-primary" />
+                      )}
                     </span>
                   </AccordionTrigger>
 

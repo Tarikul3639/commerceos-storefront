@@ -55,9 +55,15 @@ interface CommonQuestionsProps {
 
 export function CommonQuestions({ compact = false }: CommonQuestionsProps) {
   return (
-    <section className={compact ? "mt-10" : "mx-auto w-full max-w-5xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8"}>
+    <section
+      className={
+        compact
+          ? "mt-10"
+          : "mx-auto w-full max-w-5xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8"
+      }
+    >
       <div className={compact ? "mb-5" : "mx-auto mb-8 max-w-2xl text-center"}>
-        <div className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+        <div className="mb-3 inline-flex items-center gap-2 text-xs font-semibold tracking-[0.16em] text-primary uppercase">
           <CircleHelp className="size-4" />
           Help center
         </div>
@@ -65,7 +71,8 @@ export function CommonQuestions({ compact = false }: CommonQuestionsProps) {
           Common questions
         </h2>
         <p className="mt-3 text-sm leading-6 text-muted-foreground">
-          Quick answers to common questions about shopping, orders, payments, and support.
+          Quick answers to common questions about shopping, orders, payments,
+          and support.
         </p>
       </div>
 
@@ -73,7 +80,7 @@ export function CommonQuestions({ compact = false }: CommonQuestionsProps) {
         <Accordion type="single" collapsible className="w-full">
           {questions.map((item, index) => (
             <AccordionItem key={item.question} value={`question-${index + 1}`}>
-              <AccordionTrigger className="gap-4 py-4 text-sm font-medium hover:no-underline hover:text-primary">
+              <AccordionTrigger className="gap-4 py-4 text-sm font-medium hover:text-primary hover:no-underline">
                 {item.question}
               </AccordionTrigger>
               <AccordionContent className="pb-4 text-sm leading-7 text-muted-foreground">

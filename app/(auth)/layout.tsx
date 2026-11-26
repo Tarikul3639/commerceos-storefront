@@ -1,14 +1,7 @@
 import type { ReactNode } from "react"
 
-import { StoreBreadcrumbs } from "@/components/layout/store-breadcrumbs"
-
 export default function AuthLayout({
   children,
 }: Readonly<{ children: ReactNode }>) {
-  return (
-    <>
-      <StoreBreadcrumbs />
-      {children}
-    </>
-  )
+  return <>{children}</>
 }

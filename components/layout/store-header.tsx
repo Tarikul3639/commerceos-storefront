@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { UserRound } from "lucide-react"
+import { CustomerProfileMenu } from "@/features/account/components/customer-profile-menu"
 
 import { DesktopNavigation } from "@/features/navigation/components/desktop-navigation"
 import { MobileNavigationDrawer } from "@/features/navigation/components/mobile-navigation-drawer"
@@ -15,7 +15,6 @@ import { SearchDialog } from "@/features/search/components/search-dialog"
 import { SearchTrigger } from "@/features/search/components/search-trigger"
 import { storeConfig } from "@/config/store.config"
 import type { NavigationCategory } from "@/features/navigation/api/navigation.api"
-import { cn } from "@/lib/utils"
 
 export function StoreHeader({
   navigationCategories,
@@ -91,17 +90,7 @@ export function StoreHeader({
             </div>
 
             <div className="flex items-center gap-0.5 justify-self-end sm:gap-1">
-              <Button
-                type="button"
-                variant="ghost"
-                className={cn(
-                  "hidden size-9 shrink-0 text-foreground/80 hover:bg-muted hover:text-primary sm:flex sm:w-auto sm:flex-col sm:gap-0.5 sm:px-3 sm:text-[11px] sm:font-medium md:h-11"
-                )}
-                aria-label="Account menu"
-              >
-                <UserRound className="size-5" />
-                <span className="hidden md:inline">Account</span>
-              </Button>
+              <CustomerProfileMenu variant="navbar" />
 
               <WishlistSheet />
               <ThemeToggle />

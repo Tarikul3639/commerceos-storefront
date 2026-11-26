@@ -1,9 +1,14 @@
-export default function TemporaryPage() {
+import type { Metadata } from "next"
+import { Suspense } from "react"
+import { ResetPasswordContent } from "@/features/auth/components/reset-password-content"
+export const metadata: Metadata = {
+  title: "Reset password",
+  description: "Set a new password for your account.",
+}
+export default function ResetPasswordPage() {
   return (
-    <main className="container mx-auto flex min-h-[40vh] items-center justify-center px-4 py-16">
-      <p className="text-sm text-muted-foreground">
-        This page is under development.
-      </p>
-    </main>
+    <Suspense fallback={<div className="min-h-svh" />}>
+      <ResetPasswordContent />
+    </Suspense>
   )
 }

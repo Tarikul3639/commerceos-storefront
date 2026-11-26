@@ -10,7 +10,7 @@ import type {
   StoreProductVariant,
 } from "@/features/product/types"
 import { baseApi } from "@/lib/api/base-api"
-import { getApiErrorMessage } from "@/lib/api/api-error"
+import { getApiErrorMessage } from "@/lib/utils/api-error"
 import {
   getVariantStockMessage,
   matchesVariantSelection,

@@ -1,9 +1,14 @@
-export default function TemporaryPage() {
+import type { Metadata } from "next"
+import { Suspense } from "react"
+import { VerifyEmailContent } from "@/features/auth/components/verify-email-content"
+export const metadata: Metadata = {
+  title: "Verify email",
+  description: "Verify your email address.",
+}
+export default function VerifyEmailPage() {
   return (
-    <main className="container mx-auto flex min-h-[40vh] items-center justify-center px-4 py-16">
-      <p className="text-sm text-muted-foreground">
-        This page is under development.
-      </p>
-    </main>
+    <Suspense fallback={<div className="min-h-svh" />}>
+      <VerifyEmailContent />
+    </Suspense>
   )
 }

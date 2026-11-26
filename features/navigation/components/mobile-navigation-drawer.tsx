@@ -17,7 +17,6 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion"
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { ScrollArea } from "@/components/ui/scroll-area"
@@ -34,6 +33,7 @@ import { storeConfig } from "@/config/store.config"
 import { SearchTrigger } from "@/features/search/components/search-trigger"
 import type { NavigationCategory } from "@/features/navigation/api/navigation.api"
 import { cn } from "@/lib/utils"
+import { CustomerProfileMenu } from "@/features/account/components/customer-profile-menu"
 
 type NavigationItem = {
   href: string
@@ -56,6 +56,7 @@ export function MobileNavigationDrawer({
 }) {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
+
   const featuredCategories = categories.slice(0, 8)
   const categoriesHref = "/categories"
 
@@ -159,7 +160,9 @@ export function MobileNavigationDrawer({
                     <Link
                       href={categoriesHref}
                       onClick={() => setOpen(false)}
-                      aria-current={isActive(categoriesHref) ? "page" : undefined}
+                      aria-current={
+                        isActive(categoriesHref) ? "page" : undefined
+                      }
                       className={cn(
                         "rounded-md px-3 py-2.5 text-sm font-medium transition-colors hover:bg-muted",
                         isActive(categoriesHref) && "bg-muted"
@@ -176,25 +179,12 @@ export function MobileNavigationDrawer({
 
         <Separator />
 
-        <Link
-          href="/account"
-          onClick={() => setOpen(false)}
-          className="flex items-center gap-3 rounded-sm bg-card p-3 transition-colors hover:bg-muted/60"
-        >
-          <Avatar size="lg">
-            <AvatarFallback className="text-xs font-semibold">
-              YN
-            </AvatarFallback>
-          </Avatar>
-          <span className="min-w-0 flex-1">
-            <span className="block truncate text-sm font-semibold">
-              Your name
-            </span>
-            <span className="block truncate text-xs text-muted-foreground">
-              your@email.com
-            </span>
-          </span>
-        </Link>
+        <div className="p-3">
+          <CustomerProfileMenu
+            variant="sidebar"
+            onNavigate={() => setOpen(false)}
+          />
+        </div>
       </SheetContent>
     </Sheet>
   )

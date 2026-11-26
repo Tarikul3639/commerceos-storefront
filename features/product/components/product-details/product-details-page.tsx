@@ -109,7 +109,7 @@ export function ProductDetailsPage({
   }
 
   return (
-    <main className="mx-auto w-full max-w-6xl space-y-8 px-4 py-8 sm:px-6 lg:px-8">
+    <main className="mx-auto w-full max-w-6xl space-y-8 px-2 py-8 sm:px-4 lg:px-6">
       <div className="grid min-w-0 gap-8 md:grid-cols-2">
         <div className="min-w-0 md:flex md:justify-center">
           <div className="w-full md:max-w-lg">
@@ -295,7 +295,6 @@ export function ProductDetailsPage({
       </div>
 
       <ProductBenefits />
-      <Banner slides={middleBanners} />
 
       <ProductDescription
         description={data.description}
@@ -303,6 +302,8 @@ export function ProductDetailsPage({
         categoryName={data.category?.name}
         createdAt={data.createdAt}
       />
+
+      <Banner slides={middleBanners} />
     </main>
   )
 }

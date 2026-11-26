@@ -9,7 +9,7 @@ import {
   ShoppingCart,
 } from "lucide-react"
 
-import { Alert, AlertDescription } from "@/components/ui/alert"
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -124,8 +124,9 @@ export function ProductVariantDialog({
             </div>
 
             {showStockAlert ? (
-              <Alert variant="destructive" role="alert">
+              <Alert variant="destructive">
                 <CircleAlert />
+                <AlertTitle>Stock unavailable</AlertTitle>
                 <AlertDescription>{stockMessage}</AlertDescription>
               </Alert>
             ) : quantityInCart > 0 && remainingStock >= 1 ? (

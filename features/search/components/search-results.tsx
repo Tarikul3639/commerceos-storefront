@@ -10,9 +10,7 @@ import {
   CommandItem,
   CommandSeparator,
 } from "@/components/ui/command"
-import type {
-  StoreProductSearchResponse,
-} from "../types/search.types"
+import type { StoreProductSearchResponse } from "../types/search.types"
 
 type SearchResultsProps = {
   query: string
@@ -109,7 +107,7 @@ export function SearchResults({
               </div>
 
               <div className="flex shrink-0 flex-col items-end gap-1 pr-1">
-                <span className="text-sm font-semibold tabular-nums text-foreground">
+                <span className="text-sm font-semibold text-foreground tabular-nums">
                   ৳{Number(product.sellingPrice).toLocaleString("en-BD")}
                 </span>
                 {product.originalPrice ? (

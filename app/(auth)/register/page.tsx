@@ -1,9 +1,9 @@
-export default function TemporaryPage() {
-  return (
-    <main className="container mx-auto flex min-h-[40vh] items-center justify-center px-4 py-16">
-      <p className="text-sm text-muted-foreground">
-        This page is under development.
-      </p>
-    </main>
-  )
+import type { Metadata } from "next"
+import { RegisterContent } from "@/features/auth/components/register-content"
+export const metadata: Metadata = {
+  title: "Create account",
+  description: "Create your customer account.",
+}
+export default function RegisterPage() {
+  return <RegisterContent />
 }
