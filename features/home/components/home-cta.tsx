@@ -1,9 +1,9 @@
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 
-export function HomeClosingSection() {
+export function HomeCTA() {
   return (
-    <section className="px-2 sm:px-4 lg:px-6">
+    <section className="py-4 sm:py-6 lg:py-8">
       <div className="relative mx-auto max-w-7xl overflow-hidden bg-foreground px-6 py-10 text-background sm:px-10 sm:py-14 lg:px-14">
         <svg
           aria-hidden="true"

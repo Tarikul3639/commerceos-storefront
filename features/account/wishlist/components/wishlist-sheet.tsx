@@ -74,7 +74,7 @@ export function WishlistSheet() {
           <div className="border-t p-4">
             <SheetClose asChild>
               <Button asChild className="w-full">
-                <Link href="/wishlist">View wishlist</Link>
+                <Link href="/account/wishlist">View wishlist</Link>
               </Button>
             </SheetClose>
           </div>

@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import { PackageSearch } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 import { CustomerProfileMenu } from "@/features/account/components/customer-profile-menu"
@@ -10,7 +11,7 @@ import { MobileNavigationDrawer } from "@/features/navigation/components/mobile-
 import { ThemeToggle } from "@/components/layout/theme-toggle"
 import { Button } from "@/components/ui/button"
 import { CartSheet } from "@/features/cart/components/cart-sheet"
-import { WishlistSheet } from "@/features/wishlist/components/wishlist-sheet"
+import { WishlistSheet } from "@/features/account/wishlist/components/wishlist-sheet"
 import { SearchDialog } from "@/features/search/components/search-dialog"
 import { SearchTrigger } from "@/features/search/components/search-trigger"
 import { storeConfig } from "@/config/store.config"
@@ -25,6 +26,8 @@ export function StoreHeader({
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
+      if (typeof event.key !== "string") return
+
       const target = event.target as HTMLElement | null
       const typing =
         target?.tagName === "INPUT" ||
@@ -92,7 +95,23 @@ export function StoreHeader({
             <div className="flex items-center gap-0.5 justify-self-end sm:gap-1">
               <CustomerProfileMenu variant="navbar" />
 
-              <WishlistSheet />
+              <Button
+                asChild
+                variant="ghost"
+                size="icon"
+                aria-label="Track order"
+                title="Track order"
+                className="hidden shrink-0 text-foreground/80 hover:bg-muted hover:text-primary sm:inline-flex md:h-11 md:w-auto md:flex-col md:gap-0.5 md:px-3 md:text-[11px] md:font-medium"
+              >
+                <Link href="/track-order">
+                  <PackageSearch className="size-5" />
+                  <span className="hidden md:inline">Track order</span>
+                </Link>
+              </Button>
+
+              <div className="hidden sm:block">
+                <WishlistSheet />
+              </div>
               <ThemeToggle />
               <CartSheet />
             </div>

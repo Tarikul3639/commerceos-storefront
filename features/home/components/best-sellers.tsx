@@ -9,7 +9,7 @@ export function BestSellers({ products }: { products: StoreProduct[] }) {
 
   return (
     <section aria-labelledby="best-sellers-heading" className="bg-background">
-      <div className="mx-auto max-w-7xl px-2 pt-8 pb-10 sm:px-4 sm:pt-10 lg:px-6">
+      <div className="mx-auto max-w-7xl pt-8 pb-10 sm:pt-10">
         <div className="mb-5 flex items-end justify-between gap-4 sm:mb-6">
           <div>
             <p className="mb-1 text-xs font-medium tracking-[0.18em] text-muted-foreground uppercase">

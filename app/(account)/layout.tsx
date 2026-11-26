@@ -23,17 +23,14 @@ export default async function AccountLayout({
       <StoreHeader navigationCategories={navigationCategories} />
       <StoreBreadcrumbs />
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
-        <div className="mb-6">
-          <p className="text-xs font-medium tracking-[0.18em] text-muted-foreground uppercase">
-            Your account
-          </p>
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight">Account</h1>
-        </div>
+      <main className="mx-auto w-full max-w-7xl flex-1 px-2 py-4 sm:px-4 sm:py-6 lg:px-6 lg:py-8">
+        {accountBanners.length > 0 ? (
+          <Banner slides={accountBanners} />
+        ) : (
+          <div className="mb-24" />
+        )}
 
-        <Banner slides={accountBanners} />
-
-        <div className="mt-6 grid gap-6 lg:grid-cols-[260px_minmax(0,1fr)]">
+        <div className="mt-6 grid gap-6 md:grid-cols-[320px_minmax(0,1fr)]">
           <AccountSidebar />
           <section className="min-w-0">{children}</section>
         </div>

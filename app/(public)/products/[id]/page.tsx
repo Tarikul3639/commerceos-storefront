@@ -18,8 +18,8 @@ export default async function ProductPage({
   ])
 
   return (
-    <>
-      <Banner slides={banners} />
+    <main className="mx-auto w-full max-w-7xl flex-1 px-2 sm:px-4 lg:px-6">
+      <Banner slides={banners} className="pt-4 sm:pt-6" />
       <RecentlyViewedTracker productId={id} />
       <ProductDetailsPage
         key={`${id}:${query.sku ?? ""}`}
@@ -27,6 +27,6 @@ export default async function ProductPage({
         initialSku={query.sku ?? null}
         middleBanners={middleBanners}
       />
-    </>
+    </main>
   )
 }

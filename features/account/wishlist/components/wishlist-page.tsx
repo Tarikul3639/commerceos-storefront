@@ -7,11 +7,18 @@ import { WishlistItem } from "./wishlist-item"
 import { useWishlistItems } from "../hooks/use-wishlist-items"
 
 export function WishlistPage() {
-  const { items, isLoading, isError, removeItem, clear, isUpdating } =
-    useWishlistItems()
+  const {
+    items,
+    isLoading,
+    isError,
+    isAuthenticated,
+    removeItem,
+    clear,
+    isUpdating,
+  } = useWishlistItems()
 
   return (
-    <section className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+    <section className="mx-auto w-full max-w-6xl">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-xl font-semibold tracking-tight">My Wishlist</h1>
@@ -34,6 +41,19 @@ export function WishlistPage() {
       {isLoading ? (
         <div className="flex min-h-48 items-center justify-center">
           <Loader2 className="size-5 animate-spin text-muted-foreground" />
+        </div>
+      ) : !isAuthenticated ? (
+        <div className="flex min-h-72 flex-col items-center justify-center gap-3 border border-dashed px-4 text-center">
+          <Heart className="size-9 text-muted-foreground" />
+          <h2 className="text-base font-medium">
+            Sign in to view your wishlist
+          </h2>
+          <p className="max-w-sm text-sm text-muted-foreground">
+            Your wishlist is available only when you are signed in.
+          </p>
+          <Button asChild>
+            <Link href="/login?redirect=/account/wishlist">Sign in</Link>
+          </Button>
         </div>
       ) : isError ? (
         <div className="py-16 text-center text-sm text-muted-foreground">

@@ -62,9 +62,9 @@ export function CategoryShowcase({ categories }: CategoryShowcaseProps) {
   return (
     <section
       aria-labelledby="shop-by-category-heading"
-      className="bg-background"
+      className="bg-background pt-8 pb-10 sm:pt-10"
     >
-      <div className="mx-auto max-w-7xl px-2 pt-8 pb-2 sm:px-4 sm:pt-10 sm:pb-4 lg:px-6">
+      <div className="mx-auto">
         {/* Section Header */}
         <div className="mb-5 flex items-end justify-between gap-4 sm:mb-6">
           <h2

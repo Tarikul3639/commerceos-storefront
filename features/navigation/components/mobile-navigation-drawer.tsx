@@ -7,6 +7,7 @@ import {
   Heart,
   LayoutGrid,
   Menu,
+  PackageSearch,
   UserRound,
   type LucideIcon,
 } from "lucide-react"
@@ -45,6 +46,8 @@ const navigationItems: NavigationItem[] = [
   { href: "/products", label: "Shop all", icon: LayoutGrid },
   { href: "/brands", label: "Brands", icon: Heart },
   { href: "/about", label: "Our story", icon: UserRound },
+  { href: "/track-order", label: "Track order", icon: PackageSearch },
+  { href: "/account/wishlist", label: "Wishlist", icon: Heart },
 ]
 
 export function MobileNavigationDrawer({
@@ -96,30 +99,7 @@ export function MobileNavigationDrawer({
 
         <ScrollArea className="min-h-0 flex-1">
           <nav aria-label="Mobile navigation" className="px-2 py-2">
-            {navigationItems.map((item) => {
-              const active = isActive(item.href)
-
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  aria-current={active ? "page" : undefined}
-                  className={cn(
-                    "flex items-center gap-3 rounded-md px-3 py-3 text-sm font-medium transition-colors hover:bg-muted",
-                    active && "bg-muted"
-                  )}
-                >
-                  <item.icon
-                    aria-hidden="true"
-                    className="size-4 text-muted-foreground"
-                  />
-                  {item.label}
-                </Link>
-              )
-            })}
-
-            <Accordion type="single" collapsible>
+            <Accordion type="single" collapsible defaultValue="categories">
               <AccordionItem value="categories" className="border-b-0">
                 <AccordionTrigger className="rounded-md px-3 py-3 text-sm font-medium hover:bg-muted hover:no-underline">
                   <span className="flex items-center gap-3">
@@ -174,6 +154,29 @@ export function MobileNavigationDrawer({
                 </AccordionContent>
               </AccordionItem>
             </Accordion>
+
+            {navigationItems.map((item) => {
+              const active = isActive(item.href)
+
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "flex items-center gap-3 rounded-md px-3 py-3 text-sm font-medium transition-colors hover:bg-muted",
+                    active && "bg-muted"
+                  )}
+                >
+                  <item.icon
+                    aria-hidden="true"
+                    className="size-4 text-muted-foreground"
+                  />
+                  {item.label}
+                </Link>
+              )
+            })}
           </nav>
         </ScrollArea>
 

@@ -56,11 +56,7 @@ interface CommonQuestionsProps {
 export function CommonQuestions({ compact = false }: CommonQuestionsProps) {
   return (
     <section
-      className={
-        compact
-          ? "mt-10"
-          : "mx-auto w-full max-w-5xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8"
-      }
+      className={compact ? "mt-10" : "mx-auto w-full max-w-6xl py-6 sm:py-8"}
     >
       <div className={compact ? "mb-5" : "mx-auto mb-8 max-w-2xl text-center"}>
         <div className="mb-3 inline-flex items-center gap-2 text-xs font-semibold tracking-[0.16em] text-primary uppercase">

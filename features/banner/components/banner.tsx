@@ -23,7 +23,13 @@ const AUTOPLAY_MS = 6000
  * Autoplay uses the Embla autoplay plugin: it pauses on hover/focus, keeps
  * running after manual navigation, and is off for reduced-motion users.
  */
-export function Banner({ slides }: { slides: BannerSlideData[] }) {
+export function Banner({
+  slides,
+  className,
+}: {
+  slides: BannerSlideData[]
+  className?: string
+}) {
   const [api, setApi] = useState<CarouselApi>()
   const [activeIndex, setActiveIndex] = useState(0)
   const prefersReducedMotion = useReducedMotion()
@@ -63,7 +69,7 @@ export function Banner({ slides }: { slides: BannerSlideData[] }) {
   return (
     <section
       aria-label="Featured campaigns"
-      className="mx-auto w-full max-w-7xl px-2 py-4 sm:px-4 lg:px-6"
+      className={cn("mx-auto w-full max-w-7xl", className)}
     >
       <div className="group relative">
         <Carousel

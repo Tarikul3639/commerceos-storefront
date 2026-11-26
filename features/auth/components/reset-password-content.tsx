@@ -31,10 +31,8 @@ export function ResetPasswordContent() {
   const [showPassword, setShowPassword] = useState(false)
   const [showConfirmPassword, setShowConfirmPassword] = useState(false)
 
-  const [
-    resetPasswordMutation,
-    { isError, error, isLoading },
-  ] = useResetPasswordMutation()
+  const [resetPasswordMutation, { isError, error, isLoading }] =
+    useResetPasswordMutation()
 
   const {
     register,

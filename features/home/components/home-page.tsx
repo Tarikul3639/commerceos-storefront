@@ -8,7 +8,7 @@ import { FeaturedProducts } from "./featured-products"
 import { NewArrivals } from "./new-arrivals"
 import { BestSellers } from "./best-sellers"
 import { RecentlyViewed } from "./recently-viewed"
-import { HomeClosingSection } from "./home-closing-section"
+import { HomeCTA } from "./home-cta"
 import { CommonQuestions } from "@/features/support/components/common-questions"
 
 /**
@@ -35,7 +35,7 @@ export async function HomePage() {
   ])
 
   return (
-    <>
+    <main className="mx-auto w-full max-w-7xl flex-1 px-2 py-2 sm:px-4 sm:py-4 lg:px-6 lg:py-6">
       <Banner slides={homeTopBanners} />
       <CategoryShowcase categories={categories} />
       <BestSellers products={bestSellers.data} />
@@ -44,8 +44,8 @@ export async function HomePage() {
       <NewArrivals products={newArrivals.data} />
       <RecentlyViewed />
       <Banner slides={homBottomBanners} />
-      <HomeClosingSection />
+      <HomeCTA />
       <CommonQuestions />
-    </>
+    </main>
   )
 }

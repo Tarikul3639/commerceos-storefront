@@ -135,7 +135,7 @@ export function ProductsListing({
   }
 
   return (
-    <section className="mx-auto max-w-7xl px-2 py-7 pb-12 sm:px-4 sm:py-9 lg:px-6">
+    <section className="mx-auto py-7 pb-12 sm:py-9">
       <header className="mb-6 flex flex-col gap-4 border-b border-border pb-5 sm:mb-8 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="mb-2 text-[10px] font-semibold tracking-[0.2em] text-muted-foreground uppercase">
@@ -257,8 +257,6 @@ export function ProductsListing({
         </div>
       ) : null}
 
-      <Banner slides={middleBanners} />
-
       <ProductGrid
         products={products}
         emptyMessage="Try changing your search or removing some filters."
@@ -294,6 +292,10 @@ export function ProductsListing({
           )}
         </nav>
       ) : null}
+
+      {/* Separator */}
+      <div className="mt-9 flex items-center justify-between pt-5" />
+      <Banner slides={middleBanners} />
     </section>
   )
 }

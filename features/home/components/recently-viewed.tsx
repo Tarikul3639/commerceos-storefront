@@ -18,7 +18,7 @@ export function RecentlyViewed() {
       aria-labelledby="recently-viewed-heading"
       className="border-t border-border/70 bg-muted/20"
     >
-      <div className="mx-auto max-w-7xl px-2 py-9 sm:px-4 sm:py-12 lg:px-6">
+      <div className="mx-auto max-w-7xl py-9 sm:py-12">
         <div className="mb-5 flex items-end justify-between gap-4 sm:mb-6">
           <div>
             <p className="mb-1 flex items-center gap-1.5 text-xs font-medium tracking-[0.16em] text-muted-foreground uppercase">

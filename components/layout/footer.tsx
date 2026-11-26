@@ -35,6 +35,7 @@ const footerGroups: { title: string; links: FooterLink[] }[] = [
       { href: "/contact", label: "Contact us" },
       { href: "/cart", label: "Shopping bag" },
       { href: "/account", label: "My account" },
+      { href: "/track-order", label: "Track an order" },
     ],
   },
   {

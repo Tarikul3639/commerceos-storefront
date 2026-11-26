@@ -70,7 +70,7 @@ export default async function ProductsPage({
     ])
 
   return (
-    <>
+    <main className="mx-auto w-full max-w-7xl flex-1 px-2 py-2 sm:px-4 sm:py-4 lg:px-6 lg:py-6">
       <Banner slides={topBanners} />
       <ProductsListing
         products={products.data}
@@ -82,6 +82,6 @@ export default async function ProductsPage({
         filters={filters}
         middleBanners={middleBanners}
       />
-    </>
+    </main>
   )
 }

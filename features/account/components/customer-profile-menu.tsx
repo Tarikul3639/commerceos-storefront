@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useQueryClient } from "@tanstack/react-query"
 import {
@@ -83,7 +84,7 @@ export function CustomerProfileMenu({
           {variant !== "navbar" ? (
             <button
               type="button"
-              className="flex w-full min-w-0 items-center gap-3 rounded-sm p-1 text-left transition-colors hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+              className="flex w-full min-w-0 items-center gap-3 rounded-none p-1 text-left transition-colors hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
               aria-label="Open profile menu"
             >
               <Avatar className="size-11">
@@ -109,7 +110,7 @@ export function CustomerProfileMenu({
             <Button
               type="button"
               variant="ghost"
-              className="hidden size-10 shrink-0 items-center justify-center rounded-sm p-0 text-foreground/80 transition-colors hover:bg-muted hover:text-primary sm:inline-flex"
+              className="hidden size-10 shrink-0 items-center justify-center rounded-none p-0 text-foreground/80 transition-colors hover:bg-muted hover:text-primary sm:inline-flex"
               aria-label="Account menu"
             >
               <Avatar className="size-8">
@@ -128,7 +129,7 @@ export function CustomerProfileMenu({
         <DropdownMenuContent
           align={variant === "navbar" ? "end" : "start"}
           sideOffset={10}
-          className="w-64 rounded-sm border border-border/70 bg-popover p-1.5 shadow-lg"
+          className="w-64 rounded-none border border-border/70 bg-popover p-1.5 shadow-lg"
         >
           {customer ? (
             <>
@@ -156,34 +157,31 @@ export function CustomerProfileMenu({
               <DropdownMenuSeparator className="mx-1 my-1" />
               <div className="space-y-0.5">
                 <DropdownMenuItem
-                  onSelect={() => {
-                    router.push("/account")
-                    onNavigate?.()
-                  }}
-                  className="gap-3 rounded-sm px-3 py-2.5"
+                  asChild
+                  className="gap-3 rounded-none px-3 py-2.5"
                 >
-                  <UserRound className="size-4 text-muted-foreground" />
-                  <span>My account</span>
+                  <Link href="/account">
+                    <UserRound className="size-4 text-muted-foreground" />
+                    <span>My account</span>
+                  </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem
-                  onSelect={() => {
-                    router.push("/account/orders")
-                    onNavigate?.()
-                  }}
-                  className="gap-3 rounded-sm px-3 py-2.5"
+                  asChild
+                  className="gap-3 rounded-none px-3 py-2.5"
                 >
-                  <Package className="size-4 text-muted-foreground" />
-                  <span>My orders</span>
+                  <Link href="/account/orders" onClick={onNavigate}>
+                    <Package className="size-4 text-muted-foreground" />
+                    <span>My orders</span>
+                  </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem
-                  onSelect={() => {
-                    router.push("/account/settings")
-                    onNavigate?.()
-                  }}
-                  className="gap-3 rounded-sm px-3 py-2.5"
+                  asChild
+                  className="gap-3 rounded-none px-3 py-2.5"
                 >
-                  <Settings className="size-4 text-muted-foreground" />
-                  <span>Account settings</span>
+                  <Link href="/account/settings" onClick={onNavigate}>
+                    <Settings className="size-4 text-muted-foreground" />
+                    <span>Account settings</span>
+                  </Link>
                 </DropdownMenuItem>
               </div>
               <DropdownMenuSeparator className="mx-1 my-1" />
@@ -191,7 +189,7 @@ export function CustomerProfileMenu({
                 variant="destructive"
                 disabled={logoutMutation.isPending}
                 onSelect={() => setLogoutConfirmOpen(true)}
-                className="gap-3 rounded-sm px-3 py-2.5"
+                className="gap-3 rounded-none px-3 py-2.5"
               >
                 <LogOut className="size-4" />
                 <span>
@@ -201,23 +199,15 @@ export function CustomerProfileMenu({
             </>
           ) : (
             <div className="space-y-0.5">
-              <DropdownMenuItem
-                onSelect={() => {
-                  router.push("/login")
-                  onNavigate?.()
-                }}
-                className="rounded-sm px-3 py-2.5"
-              >
-                Sign in
+              <DropdownMenuItem asChild className="rounded-none px-3 py-2.5">
+                <Link href="/login" onClick={onNavigate}>
+                  Sign in
+                </Link>
               </DropdownMenuItem>
-              <DropdownMenuItem
-                onSelect={() => {
-                  router.push("/register")
-                  onNavigate?.()
-                }}
-                className="rounded-sm px-3 py-2.5"
-              >
-                Create account
+              <DropdownMenuItem asChild className="rounded-none px-3 py-2.5">
+                <Link href="/register" onClick={onNavigate}>
+                  Create account
+                </Link>
               </DropdownMenuItem>
             </div>
           )}

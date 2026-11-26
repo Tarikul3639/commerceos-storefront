@@ -98,8 +98,9 @@ export function ForgotPasswordContent() {
                 <CheckCircle2 />
                 <AlertTitle>Reset link requested</AlertTitle>
                 <AlertDescription className="text-sm text-foreground">
-                  If an account exists with this email, we&apos;ve sent a password
-                  reset link. Please check your inbox and follow the instructions.
+                  If an account exists with this email, we&apos;ve sent a
+                  password reset link. Please check your inbox and follow the
+                  instructions.
                 </AlertDescription>
               </Alert>
             )}

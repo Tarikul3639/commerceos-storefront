@@ -15,7 +15,7 @@ import type { BannerSlideData } from "@/features/banner/types/banner.types"
 import { ProductDescription } from "./product-description"
 import { useProductDetails } from "@/features/product/hooks/use-product-details"
 import { useProductPurchase } from "@/features/product/hooks/use-product-purchase"
-import { useProductWishlist } from "@/features/wishlist/hooks/use-product-wishlist"
+import { useProductWishlist } from "@/features/account/wishlist/hooks/use-product-wishlist"
 
 interface ProductDetailsPageProps {
   productId: string
@@ -109,12 +109,10 @@ export function ProductDetailsPage({
   }
 
   return (
-    <main className="mx-auto w-full max-w-6xl space-y-8 px-2 py-8 sm:px-4 lg:px-6">
+    <main className="mx-auto space-y-8 py-8">
       <div className="grid min-w-0 gap-8 md:grid-cols-2">
         <div className="min-w-0 md:flex md:justify-center">
-          <div className="w-full md:max-w-lg">
-            <ProductImageGallery name={data.name} images={data.images} />
-          </div>
+          <ProductImageGallery name={data.name} images={data.images} />
         </div>
 
         <div className="flex min-w-0 flex-col justify-center gap-4">

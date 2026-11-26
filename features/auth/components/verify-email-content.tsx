@@ -105,12 +105,16 @@ export function VerifyEmailContent() {
                     Email verified
                   </h2>
 
-                  <Alert role="status" variant="success" className="mt-6 text-left">
+                  <Alert
+                    role="status"
+                    variant="success"
+                    className="mt-6 text-left"
+                  >
                     <CheckCircle2 />
                     <AlertTitle>Email verified successfully</AlertTitle>
                     <AlertDescription className="text-sm text-foreground">
-                      Your email address is now verified. You can sign in to your
-                      account.
+                      Your email address is now verified. You can sign in to
+                      your account.
                     </AlertDescription>
                   </Alert>
 
