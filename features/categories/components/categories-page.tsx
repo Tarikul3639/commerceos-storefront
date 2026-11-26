@@ -23,10 +23,10 @@ export async function CategoriesPage({ searchParams }: CategoriesPageProps) {
   ])
 
   return (
-    <section>
-      <Banner slides={banners} />
+    <section className="mx-auto w-full max-w-7xl flex-1 px-2 py-4 sm:px-4 sm:py-6 lg:px-6 lg:py-8">
+      <Banner slides={banners} className="mb-4 sm:mb-6" />
 
-      <div className="mx-auto max-w-7xl px-2 py-8 pb-12 sm:px-4 lg:px-6">
+      <div className="mt-4 sm:my-5 lg:my-7">
         <header className="relative mb-6 overflow-hidden bg-muted/50 px-4 py-6 sm:mb-9 sm:px-8 sm:py-9 lg:px-10">
           <div className="pointer-events-none absolute -top-16 -right-10 size-48 border border-foreground/5 sm:-top-20 sm:-right-12 sm:size-64 lg:size-80" />
           <div className="pointer-events-none absolute -top-8 -right-1 size-36 border border-foreground/5 sm:-top-10 sm:-right-2 sm:size-48 lg:size-64" />
@@ -78,7 +78,8 @@ export async function CategoriesPage({ searchParams }: CategoriesPageProps) {
         </div>
 
         <CategoryGrid categories={categories.data} />
-        <Banner slides={middleBanners} />
+
+        <Banner slides={middleBanners} className="pt-10 sm:pt-14" />
 
         {categories.meta.totalPages > 1 ? (
           <nav
