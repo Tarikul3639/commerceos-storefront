@@ -79,13 +79,16 @@ export function useProductVariantDialog({
   }, [data, selection])
 
   const canAdd = !hasOptions || Boolean(selectedVariant)
-  const isVariantOutOfStock = hasOptions
-    ? Boolean(selectedVariant && !selectedVariant.isAvailable)
-    : Boolean(data?.variants[0] && !data.variants[0].isAvailable)
-  // Products without configurable options still use their default variant stock.
+  // Optionless products are added as a single cart line (variantId: null), so
+  // their available stock must match the aggregate used by the cart stock API.
+  // Do not rely on the first variant: another active variant may hold stock.
   const availableStock = hasOptions
     ? (selectedVariant?.stock ?? 0)
-    : (data?.variants[0]?.stock ?? product.stock)
+    : (data?.variants.reduce((total, variant) => total + variant.stock, 0) ??
+      product.stock)
+  const isVariantOutOfStock = hasOptions
+    ? Boolean(selectedVariant && !selectedVariant.isAvailable)
+    : availableStock <= 0
   const quantityInCart = cartItems
     .filter(
       (item) =>
@@ -144,11 +147,11 @@ export function useProductVariantDialog({
         variantId: selectedVariant?.id ?? null,
         variant: selectedVariant
           ? {
-              id: selectedVariant.id,
-              sku: selectedVariant.sku,
-              stock: selectedVariant.stock,
-              options: selectedVariant.options,
-            }
+            id: selectedVariant.id,
+            sku: selectedVariant.sku,
+            stock: selectedVariant.stock,
+            options: selectedVariant.options,
+          }
           : null,
         quantity: safeQuantity,
         stock: availableStock,

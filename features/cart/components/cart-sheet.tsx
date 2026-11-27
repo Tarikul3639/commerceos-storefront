@@ -16,10 +16,10 @@ import {
   SheetClose,
 } from "@/components/ui/sheet"
 import { useCart } from "@/features/cart/hooks/use-cart"
-import { CartItem } from "./cart-item"
+import { CART_ITEM_SKELETON, CartItem } from "./cart-item"
 
 export function CartSheet() {
-  const { items, totalItems, subtotal, removeItem, updateQuantity } = useCart()
+  const { items, totalItems, subtotal, removeItem, updateQuantity, hydrated, isLoading } = useCart()
 
   const handleRemove = async (item: (typeof items)[number]) => {
     try {
@@ -67,7 +67,13 @@ export function CartSheet() {
           </SheetDescription>
         </SheetHeader>
 
-        {items.length === 0 ? (
+        {!hydrated || isLoading ? (
+          <div className="flex-1 space-y-4 overflow-y-auto py-4">
+            {Array.from({ length: 2 }).map((_, index) => (
+              <CartItem key={index} item={{ ...CART_ITEM_SKELETON, key: `cart-loading-${index}` }} compact isLoading />
+            ))}
+          </div>
+        ) : items.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-3 px-6 text-center">
             <span className="flex size-14 items-center justify-center bg-muted">
               <ShoppingBag className="size-6 text-muted-foreground" />
@@ -87,7 +93,8 @@ export function CartSheet() {
                 <CartItem
                   key={item.key}
                   item={item}
-                  variant="sheet"
+                  compact
+                  // readOnly
                   onRemove={(cartItem) => void handleRemove(cartItem)}
                   onQuantityChange={(cartItem, quantity) =>
                     void handleQuantity(cartItem, quantity)

@@ -1,9 +1,10 @@
 "use client"
 
 import { useState } from "react"
-import { Loader2, Search } from "lucide-react"
+import { Search } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
+import { CartItem, CART_ITEM_SKELETON } from "@/features/cart/components/cart-item"
 import { Input } from "@/components/ui/input"
 import {
   Select,
@@ -90,8 +91,10 @@ export function OrdersPage() {
       </div>
 
       {isLoading ? (
-        <div className="flex min-h-48 items-center justify-center">
-          <Loader2 className="size-5 animate-spin text-muted-foreground" />
+        <div className="space-y-4" aria-busy="true">
+          {Array.from({ length: 2 }).map((_, index) => (
+            <CartItem key={index} item={{ ...CART_ITEM_SKELETON, key: `orders-loading-${index}` }} isLoading />
+          ))}
         </div>
       ) : isError ? (
         <div className="py-10 text-center">

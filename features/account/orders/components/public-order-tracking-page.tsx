@@ -7,7 +7,6 @@ import {
   Check,
   CheckCircle2,
   Clock3,
-  Loader2,
   Package,
   PackageCheck,
   Truck,
@@ -15,6 +14,8 @@ import {
 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
+import { CartItem, CART_ITEM_SKELETON } from "@/features/cart/components/cart-item"
+import { toReadOnlyCartItem } from "@/features/cart/utils/to-read-only-cart-item"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { usePublicOrderTracking } from "../hooks/use-public-order-tracking"
 import type { OrderStatus } from "../types/order.types"
@@ -72,11 +73,10 @@ export function PublicOrderTrackingPage({
 
   if (isLoading) {
     return (
-      <section className="mx-auto flex min-h-96 max-w-4xl items-center justify-center px-4">
-        <div className="flex items-center gap-3 text-sm text-muted-foreground">
-          <Loader2 className="size-5 animate-spin" />
-          Loading your order tracking...
-        </div>
+      <section className="mx-auto w-full max-w-5xl space-y-6 px-4 py-8 sm:px-6 sm:py-12" aria-busy="true">
+        <div className="h-8 w-48 animate-pulse bg-muted" />
+        <div className="space-y-4 border p-4">{Array.from({ length: 2 }).map((_, index) => <CartItem key={index} item={{ ...CART_ITEM_SKELETON, key: `tracking-loading-${index}` }} isLoading readOnly />)}</div>
+        <div className="h-40 animate-pulse border bg-muted/40" />
       </section>
     )
   }
@@ -305,28 +305,20 @@ export function PublicOrderTrackingPage({
             </CardHeader>
             <CardContent className="divide-y px-4 sm:px-5">
               {order.items.map((item, index) => (
-                <div
-                  key={`${item.productName}-${index}`}
-                  className="flex items-start justify-between gap-4 py-4"
-                >
-                  <div className="flex min-w-0 items-start gap-3">
-                    <div className="flex size-10 shrink-0 items-center justify-center border bg-muted">
-                      <Package className="size-4 text-muted-foreground" />
-                    </div>
-                    <div className="min-w-0">
-                      <p className="text-sm font-medium">{item.productName}</p>
-                      <p className="mt-1 text-xs text-muted-foreground">
-                        {[
-                          item.variantColor,
-                          item.variantSize,
-                          `Qty: ${item.quantity}`,
-                        ]
-                          .filter(Boolean)
-                          .join(" · ")}
-                      </p>
-                    </div>
-                  </div>
-                </div>
+                <CartItem
+                  key={`${item.productId}-${index}`}
+                  item={toReadOnlyCartItem({
+                    id: `${item.productId}-${index}`,
+                    productId: item.productId,
+                    name: item.productName,
+                    imageUrl: item.imageUrl,
+                    price: Number(item.unitPrice),
+                    quantity: item.quantity,
+                    variantColor: item.variantColor,
+                    variantSize: item.variantSize,
+                  })}
+                  readOnly
+                />
               ))}
             </CardContent>
           </Card>

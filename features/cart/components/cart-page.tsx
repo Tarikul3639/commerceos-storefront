@@ -5,11 +5,23 @@ import { ShoppingBag } from "lucide-react"
 import { toast } from "sonner"
 
 import { Button } from "@/components/ui/button"
+import { Skeleton } from "@/components/ui/skeleton"
 import { useCart } from "@/features/cart/hooks/use-cart"
-import { CartItem } from "./cart-item"
+import { CART_ITEM_SKELETON, CartItem } from "./cart-item"
+
+function SkeletonSummary() {
+  return (
+    <>
+      <Skeleton className="h-6 w-36" />
+      <Skeleton className="h-4 w-full" />
+      <Skeleton className="h-4 w-2/3" />
+      <Skeleton className="h-10 w-full" />
+    </>
+  )
+}
 
 export function CartPage() {
-  const { items, subtotal, totalItems, removeItem, updateQuantity } = useCart()
+  const { items, subtotal, totalItems, removeItem, updateQuantity, hydrated, isLoading } = useCart()
 
   const update = async (action: () => Promise<void>) => {
     try {
@@ -29,7 +41,18 @@ export function CartPage() {
         </p>
       </div>
 
-      {items.length === 0 ? (
+      {!hydrated || isLoading ? (
+        <div className="grid gap-8 lg:grid-cols-[1fr_340px]">
+          <section className="space-y-4">
+            {Array.from({ length: 3 }).map((_, index) => (
+              <CartItem key={index} item={{ ...CART_ITEM_SKELETON, key: `cart-loading-${index}` }} isLoading />
+            ))}
+          </section>
+          <aside className="h-fit space-y-4 border border-border p-5">
+            <SkeletonSummary />
+          </aside>
+        </div>
+      ) : items.length === 0 ? (
         <div className="flex min-h-72 flex-col items-center justify-center gap-3 border border-border px-6 text-center">
           <ShoppingBag className="size-10 text-muted-foreground" />
           <h2 className="text-lg font-semibold">Your cart is empty</h2>

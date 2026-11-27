@@ -6,8 +6,11 @@ export interface PublicOrderTracking {
   paymentStatus: PaymentStatus
   total: string
   items: {
+    productId: string
     productName: string
+    imageUrl: string | null
     quantity: number
+    unitPrice: string
     variantColor: string | null
     variantSize: string | null
   }[]
