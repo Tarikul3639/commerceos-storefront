@@ -1,4 +1,3 @@
-
 import Link from "next/link"
 
 import { Button } from "@/components/ui/button"
@@ -34,8 +33,8 @@ export function CartOrderSummary({
         </p>
       </div>
 
-      <div className="flex flex-wrap flex-row-reverse lg:flex-col gap-2">
-        <Button asChild >
+      <div className="flex flex-row-reverse flex-wrap gap-2 lg:flex-col">
+        <Button asChild>
           <Link href="/checkout">Proceed to Checkout</Link>
         </Button>
 

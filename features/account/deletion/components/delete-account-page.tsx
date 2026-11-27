@@ -50,7 +50,9 @@ export function DeleteAccountPage() {
       router.replace("/")
     },
     onError: (error) =>
-      toast.error(getApiErrorMessage(error, "Could not deactivate your account.")),
+      toast.error(
+        getApiErrorMessage(error, "Could not deactivate your account.")
+      ),
   })
 
   function handleDelete(values: DeleteAccountFormValues) {

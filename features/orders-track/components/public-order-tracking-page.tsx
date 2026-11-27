@@ -239,7 +239,7 @@ export function PublicOrderTrackingPage({
                 </div>
               </div>
             </CardHeader>
-            <CardContent className="divide-y px-2 sm:px-4 pt-2 sm:pt-4 space-y-2">
+            <CardContent className="space-y-2 divide-y px-2 pt-2 sm:px-4 sm:pt-4">
               {trackingOrder.items.map((item, index) => (
                 <CartItem
                   key={`${item.productId}-${index}`}

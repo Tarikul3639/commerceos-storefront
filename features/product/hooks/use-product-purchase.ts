@@ -31,7 +31,7 @@ export function useProductPurchase({
   isOutOfStock,
 }: UseProductPurchaseOptions) {
   const router = useRouter()
-  const { addItem, isAdding, items: cartItems } = useCart()
+  const { addItem, replaceCartWithItem, isAdding, items: cartItems } = useCart()
   const [quantity, setQuantity] = useState(1)
 
   const quantityInCart = cartItems
@@ -61,7 +61,8 @@ export function useProductPurchase({
     let badgeUpdatePending = shouldDeferBadge
 
     try {
-      const addedQuantity = await addItem({
+      const addProduct = buyNow ? replaceCartWithItem : addItem
+      const addedQuantity = await addProduct({
         productId: data.id,
         variantId: selectedVariant?.id ?? null,
         variant: selectedVariant

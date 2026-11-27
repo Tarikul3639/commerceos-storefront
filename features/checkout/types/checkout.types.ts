@@ -13,6 +13,12 @@ export type CreatedOrder = {
   total: string
 }
 
+export type CheckoutReservation = {
+  id: string
+  expiresAt: string
+  status: "ACTIVE" | "CONSUMED" | "EXPIRED" | "RELEASED"
+}
+
 export type CreatedPayment = {
   id: string
   checkoutUrl?: string

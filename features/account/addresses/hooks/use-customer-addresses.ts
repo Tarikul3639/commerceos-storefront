@@ -32,7 +32,8 @@ export function useCustomerAddressMutations() {
       await invalidate()
       toast.success("Address added successfully.")
     },
-    onError: (error) => toast.error(getApiErrorMessage(error, "Could not add address.")),
+    onError: (error) =>
+      toast.error(getApiErrorMessage(error, "Could not add address.")),
   })
   const update = useMutation({
     mutationFn: ({ id, body }: { id: string; body: CustomerAddressInput }) =>
@@ -60,7 +61,9 @@ export function useCustomerAddressMutations() {
       toast.success("Default address updated.")
     },
     onError: (error) =>
-      toast.error(getApiErrorMessage(error, "Could not update default address.")),
+      toast.error(
+        getApiErrorMessage(error, "Could not update default address.")
+      ),
   })
 
   return { create, update, remove, setDefault }

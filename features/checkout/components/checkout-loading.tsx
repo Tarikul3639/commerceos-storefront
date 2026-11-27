@@ -1,11 +1,9 @@
 import { Skeleton } from "@/components/ui/skeleton"
+import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card"
 import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-} from "@/components/ui/card"
-import { CartItem, CART_ITEM_SKELETON } from "@/features/cart/components/cart-item"
+  CartItem,
+  CART_ITEM_SKELETON,
+} from "@/features/cart/components/cart-item"
 
 function SectionSkeleton({
   titleWidth,
@@ -47,7 +45,10 @@ export function CheckoutLoading() {
             <SectionSkeleton titleWidth="w-36">
               <div className="grid gap-3 sm:grid-cols-2">
                 {[0, 1].map((index) => (
-                  <div key={index} className="space-y-3 rounded-sm bg-muted/40 p-4">
+                  <div
+                    key={index}
+                    className="space-y-3 rounded-sm bg-muted/40 p-4"
+                  >
                     <Skeleton className="h-4 w-24" />
                     <Skeleton className="h-3 w-36" />
                     <Skeleton className="h-3 w-full" />
@@ -60,7 +61,10 @@ export function CheckoutLoading() {
             <SectionSkeleton titleWidth="w-32">
               <div className="space-y-2">
                 {[0, 1].map((index) => (
-                  <div key={index} className="flex items-center gap-4 rounded-sm bg-muted/40 p-4">
+                  <div
+                    key={index}
+                    className="flex items-center gap-4 rounded-sm bg-muted/40 p-4"
+                  >
                     <Skeleton className="size-11 rounded-sm" />
                     <div className="flex-1 space-y-2">
                       <Skeleton className="h-4 w-36" />

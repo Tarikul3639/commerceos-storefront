@@ -61,7 +61,9 @@ export function DeliveryAddressSection({
       {(addressError || addressesFailed) && (
         <Alert variant="destructive">
           <AlertDescription>
-            {addressError || addressLoadError || "Could not load your delivery addresses. Please try again."}
+            {addressError ||
+              addressLoadError ||
+              "Could not load your delivery addresses. Please try again."}
           </AlertDescription>
         </Alert>
       )}

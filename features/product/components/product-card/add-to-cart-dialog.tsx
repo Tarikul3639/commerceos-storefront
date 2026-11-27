@@ -183,10 +183,10 @@ export function AddToCartDialog({
                                 "relative",
                                 isColor
                                   ? [
-                                    "hover:border-primary!",
-                                    active &&
-                                    "border-2! border-primary! p-0.5",
-                                  ]
+                                      "hover:border-primary!",
+                                      active &&
+                                        "border-2! border-primary! p-0.5",
+                                    ]
                                   : "min-w-8 overflow-hidden",
                                 !available && "opacity-50"
                               )}

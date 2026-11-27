@@ -1,5 +1,7 @@
-export type OrderStatus = "PENDING" | "CONFIRMED" | "PROCESSING" | "SHIPPED" | "DELIVERED" | "CANCELLED"
-export type PaymentStatus = "PENDING" | "PAID" | "FAILED" | "REFUNDED" | "CANCELLED"
+export type OrderStatus =
+  "PENDING" | "CONFIRMED" | "PROCESSING" | "SHIPPED" | "DELIVERED" | "CANCELLED"
+export type PaymentStatus =
+  "PENDING" | "PAID" | "FAILED" | "REFUNDED" | "CANCELLED"
 
 export interface CustomerOrderItem {
   id: string
@@ -34,6 +36,18 @@ export interface CustomerOrder {
 
 export interface CustomerOrdersResponse {
   data: CustomerOrder[]
-  meta: { total: number; page: number; limit: number; totalPages: number; hasNextPage: boolean; hasPreviousPage: boolean }
+  meta: {
+    total: number
+    page: number
+    limit: number
+    totalPages: number
+    hasNextPage: boolean
+    hasPreviousPage: boolean
+  }
 }
-export interface CustomerOrderQuery { page?: number; limit?: number; search?: string; status?: OrderStatus }
+export interface CustomerOrderQuery {
+  page?: number
+  limit?: number
+  search?: string
+  status?: OrderStatus
+}

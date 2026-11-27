@@ -7,7 +7,7 @@ export default async function Page() {
 
   return (
     <main className="mx-auto w-full max-w-7xl flex-1 px-2 py-4 sm:px-4 sm:py-6 lg:px-6 lg:py-8">
-      <Banner slides={banners} className="pb-6"/>
+      <Banner slides={banners} className="pb-6" />
       <CartPage />
     </main>
   )

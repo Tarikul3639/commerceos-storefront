@@ -1,10 +1,11 @@
-import { useMutation } from "@tanstack/react-query"
+import { useMutation, useQueryClient } from "@tanstack/react-query"
 
 import { baseApi } from "@/lib/api/base-api"
 import { useCartStore } from "@/features/cart/store/cart-store"
 import type { CartItem } from "@/features/cart/types/cart-item"
 import { createCartItemKey } from "@/features/cart/utils/cart-item-key"
 import {
+  CART_QUERY_KEY,
   isUnauthorizedError,
   mapApiCart,
   toApiCartItem,
@@ -18,6 +19,8 @@ export function useCartMutations() {
   const removeGuestItem = useCartStore((state) => state.remove)
   const updateGuestQuantity = useCartStore((state) => state.setQuantity)
   const setItems = useCartStore((state) => state.setItems)
+  const clearCart = useCartStore((state) => state.clear)
+  const queryClient = useQueryClient()
 
   const addMutation = useMutation({
     mutationFn: async (item: AddCartItem) => {
@@ -57,7 +60,10 @@ export function useCartMutations() {
         }
       }
     },
-    onSuccess: ({ items: updatedItems }) => setItems(updatedItems),
+    onSuccess: ({ items: updatedItems }) => {
+      setItems(updatedItems)
+      queryClient.setQueryData(CART_QUERY_KEY, updatedItems)
+    },
   })
 
   const removeMutation = useMutation({
@@ -103,6 +109,21 @@ export function useCartMutations() {
     isAdding: addMutation.isPending,
     addItem: async (item: AddCartItem) => {
       const result = await addMutation.mutateAsync(item)
+      return result.acceptedQuantity
+    },
+    replaceCartWithItem: async (item: AddCartItem) => {
+      // Prevent an older in-flight GET /cart from restoring the previous checkout item.
+      await queryClient.cancelQueries({ queryKey: CART_QUERY_KEY })
+
+      try {
+        await baseApi.delete("/cart")
+      } catch (error) {
+        if (!isUnauthorizedError(error)) throw error
+      }
+
+      clearCart()
+      const result = await addMutation.mutateAsync(item)
+      queryClient.setQueryData(CART_QUERY_KEY, useCartStore.getState().items)
       return result.acceptedQuantity
     },
     removeItem: async (item: CartItem) => {

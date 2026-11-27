@@ -9,8 +9,16 @@ export default function CheckoutCancelPage() {
         <CreditCard className="size-8" />
       </div>
       <h1 className="text-2xl font-semibold">Payment was not completed</h1>
-      <p className="mt-2 max-w-md text-sm leading-6 text-muted-foreground">Your order remains unpaid. Return to your orders or checkout and choose a payment method again.</p>
-      <Button asChild className="mt-6 rounded-sm"><Link href="/account/orders"><ArrowLeft className="mr-2 size-4" />Go to my orders</Link></Button>
+      <p className="mt-2 max-w-md text-sm leading-6 text-muted-foreground">
+        Your order remains unpaid. Return to your orders or checkout and choose
+        a payment method again.
+      </p>
+      <Button asChild className="mt-6 rounded-sm">
+        <Link href="/account/orders">
+          <ArrowLeft className="mr-2 size-4" />
+          Go to my orders
+        </Link>
+      </Button>
     </main>
   )
 }

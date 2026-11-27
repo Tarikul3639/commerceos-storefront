@@ -80,9 +80,7 @@ export function CartPage() {
               <CartItem
                 key={item.key}
                 item={item}
-                onRemove={(cartItem) =>
-                  void update(() => removeItem(cartItem))
-                }
+                onRemove={(cartItem) => void update(() => removeItem(cartItem))}
                 onQuantityChange={(cartItem, quantity) =>
                   void update(() => updateQuantity(cartItem, quantity))
                 }
@@ -90,10 +88,7 @@ export function CartPage() {
             ))}
           </section>
 
-          <CartOrderSummary
-            totalItems={totalItems}
-            subtotal={subtotal}
-          />
+          <CartOrderSummary totalItems={totalItems} subtotal={subtotal} />
         </div>
       )}
     </main>

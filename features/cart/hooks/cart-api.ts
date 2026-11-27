@@ -4,6 +4,8 @@ import type { CartItem } from "@/features/cart/types/cart-item"
 import type { CartVariantDetails } from "@/features/product/types"
 import { createCartItemKey } from "@/features/cart/utils/cart-item-key"
 
+export const CART_QUERY_KEY = ["cart"] as const
+
 export interface ApiCartItem {
   id: string
   productId: string
@@ -125,9 +127,7 @@ export async function fetchCart(): Promise<CartItem[]> {
       assertApiCart(cart)
     }
 
-    const items = mapApiCart(cart)
-    useCartStore.getState().setItems(items)
-    return items
+    return mapApiCart(cart)
   } catch (error) {
     console.error("[Cart] Backend cart request failed:", error)
 

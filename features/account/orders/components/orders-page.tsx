@@ -4,7 +4,10 @@ import { useState } from "react"
 import { Search } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
-import { CartItem, CART_ITEM_SKELETON } from "@/features/cart/components/cart-item"
+import {
+  CartItem,
+  CART_ITEM_SKELETON,
+} from "@/features/cart/components/cart-item"
 import { Input } from "@/components/ui/input"
 import {
   Select,
@@ -93,7 +96,11 @@ export function OrdersPage() {
       {isLoading ? (
         <div className="space-y-4" aria-busy="true">
           {Array.from({ length: 2 }).map((_, index) => (
-            <CartItem key={index} item={{ ...CART_ITEM_SKELETON, key: `orders-loading-${index}` }} isLoading />
+            <CartItem
+              key={index}
+              item={{ ...CART_ITEM_SKELETON, key: `orders-loading-${index}` }}
+              isLoading
+            />
           ))}
         </div>
       ) : isError ? (

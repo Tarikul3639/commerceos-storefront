@@ -37,7 +37,9 @@ export function toReadOnlyCartItem(item: ReadOnlyOrderItemInput): CartItem {
       : null,
   ].filter((option) => option !== null)
 
-  const hasVariant = Boolean(item.variantId || item.variantSku || options.length)
+  const hasVariant = Boolean(
+    item.variantId || item.variantSku || options.length
+  )
 
   return {
     key: item.id ?? `${item.productId}-${item.variantId ?? "order-item"}`,

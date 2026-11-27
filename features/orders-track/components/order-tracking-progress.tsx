@@ -68,12 +68,14 @@ export function OrderTrackingProgress({
       >
         <span
           aria-hidden="true"
-          className="absolute left-[10%] right-[10%] top-5 hidden h-0.5 bg-border md:block"
+          className="absolute top-5 right-[10%] left-[10%] hidden h-0.5 bg-border md:block"
         />
         <span
           aria-hidden="true"
-          className="absolute left-[10%] top-5 hidden h-0.5 bg-primary transition-[width] md:block"
-          style={{ width: `${(80 * currentStep) / (TRACKING_STEPS.length - 1)}%` }}
+          className="absolute top-5 left-[10%] hidden h-0.5 bg-primary transition-[width] md:block"
+          style={{
+            width: `${(80 * currentStep) / (TRACKING_STEPS.length - 1)}%`,
+          }}
         />
         {TRACKING_STEPS.map(({ status, description, Icon }, index) => {
           const completed = index <= currentStep
@@ -132,7 +134,6 @@ export function OrderTrackingProgress({
                   {description}
                 </p>
               </div>
-
             </li>
           )
         })}

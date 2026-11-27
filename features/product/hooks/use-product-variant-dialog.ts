@@ -41,7 +41,7 @@ export function useProductVariantDialog({
   buyNow,
 }: ProductVariantDialogOptions) {
   const router = useRouter()
-  const { addItem, isAdding, items: cartItems } = useCart()
+  const { addItem, replaceCartWithItem, isAdding, items: cartItems } = useCart()
   const [userSelection, setUserSelection] = useState<Selection | null>(null)
   const [quantity, setQuantity] = useState(1)
   const [showStockAlert, setShowStockAlert] = useState(false)
@@ -153,7 +153,8 @@ export function useProductVariantDialog({
     let badgeUpdatePending = shouldDeferBadge
 
     try {
-      const addedQuantity = await addItem({
+      const addProduct = buyNow ? replaceCartWithItem : addItem
+      const addedQuantity = await addProduct({
         productId: product.id,
         variantId: selectedVariant?.id ?? null,
         variant: selectedVariant
