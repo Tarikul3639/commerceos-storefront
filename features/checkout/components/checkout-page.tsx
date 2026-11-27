@@ -11,8 +11,18 @@ import { PaymentMethodSection } from "./payment-method-section"
 import { CheckoutItemsSection } from "./checkout-items-section"
 import { OrderSummary } from "./order-summary"
 
+import { toast } from "sonner"
+
 export function CheckoutPage() {
   const checkout = useCheckout()
+
+  const update = async (action: () => Promise<void>) => {
+    try {
+      await action()
+    } catch {
+      toast.error("Could not update your cart. Please try again.")
+    }
+  }
 
   if (checkout.customerLoading || !checkout.hydrated) {
     return <CheckoutLoading />
@@ -72,12 +82,21 @@ export function CheckoutPage() {
 
               <PaymentMethodSection
                 paymentMethod={checkout.paymentMethod}
-                onPaymentMethodChange={checkout.setPaymentMethod}
+                paymentProvider={checkout.paymentProvider}
+                gateways={checkout.paymentGateways}
+                isLoading={checkout.paymentGatewaysLoading}
+                onPaymentMethodChange={checkout.onPaymentMethodChange}
               />
 
               <CheckoutItemsSection
                 items={checkout.items}
                 totalItems={checkout.totalItems}
+                onRemove={(cartItem) =>
+                  void update(() => checkout.removeItem(cartItem))
+                }
+                onQuantityChange={(cartItem, quantity) =>
+                  void update(() => checkout.updateQuantity(cartItem, quantity))
+                }
               />
             </div>
 

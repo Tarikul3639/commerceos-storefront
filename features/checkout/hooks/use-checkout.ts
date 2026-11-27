@@ -14,16 +14,22 @@ import type {
   CreatedOrder,
   CreatedPayment,
   CustomerAddress,
+  PaymentGateway,
   PaymentMethod,
+  PaymentProvider,
   PromoPreview,
 } from "../types/checkout.types"
 
 export function useCheckout() {
   const router = useRouter()
-  const { items, subtotal, totalItems, hydrated } = useCart()
-  const { data: customer, isLoading: customerLoading } = useCurrentCustomerQuery()
+  const { items, subtotal, totalItems, hydrated, removeItem, updateQuantity } =
+    useCart()
+  const { data: customer, isLoading: customerLoading } =
+    useCurrentCustomerQuery()
   const [addressId, setAddressId] = useState("")
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("CASH")
+  const [paymentProvider, setPaymentProvider] =
+    useState<PaymentProvider>("MANUAL")
   const [promo, setPromo] = useState<PromoPreview | null>(null)
   const [placingOrder, setPlacingOrder] = useState(false)
 
@@ -36,6 +42,19 @@ export function useCheckout() {
   })
 
   const addresses = addressResponse?.data ?? []
+
+  const {
+    data: gatewayResponse,
+    isLoading: paymentGatewaysLoading,
+  } = useQuery({
+    queryKey: ["storefront", "payment-gateways"],
+    queryFn: () =>
+      baseApi.get<PaymentGateway[]>("/storefront/payment-gateways"),
+    staleTime: 60_000,
+    retry: 1,
+  })
+
+  const paymentGateways = gatewayResponse ?? []
   const selectedAddress = addresses.find((address) => address.id === addressId)
   const activeAddressId =
     selectedAddress?.id ??
@@ -50,6 +69,14 @@ export function useCheckout() {
   const onPromoChange = useCallback((result: PromoPreview | null) => {
     setPromo(result)
   }, [])
+
+  const onPaymentMethodChange = useCallback(
+    (method: PaymentMethod, provider: PaymentProvider) => {
+      setPaymentMethod(method)
+      setPaymentProvider(provider)
+    },
+    []
+  )
 
   const orderLines = useMemo(
     () =>
@@ -74,27 +101,32 @@ export function useCheckout() {
       toast.error("Please add and select a delivery address")
       return
     }
+    if (
+      paymentProvider !== "MANUAL" &&
+      !paymentGateways.some((gateway) => gateway.provider === paymentProvider)
+    ) {
+      toast.error("This payment method is no longer available")
+      return
+    }
 
     setPlacingOrder(true)
     try {
-      const order = await baseApi.post<CreatedOrder>(
-        "/auth/customer/orders",
-        {
-          customerId: customer.id,
-          items: orderLines,
-          shippingAddressId: activeAddressId,
-          ...(promo?.code ? { promoCode: promo.code } : {}),
-        }
-      )
+      const order = await baseApi.post<CreatedOrder>("/auth/customer/orders", {
+        customerId: customer.id,
+        items: orderLines,
+        shippingAddressId: activeAddressId,
+        ...(promo?.code ? { promoCode: promo.code } : {}),
+      })
 
       const payment = await baseApi.post<CreatedPayment>("/payments", {
         orderId: order.id,
         method: paymentMethod,
+        ...(paymentProvider !== "MANUAL" ? { provider: paymentProvider } : {}),
         amount: order.total,
         idempotencyKey: `checkout-${order.id}`,
       })
 
-      if (paymentMethod === "CARD") {
+      if (paymentProvider !== "MANUAL") {
         if (!payment.checkoutUrl) {
           throw new Error("The payment gateway did not return a checkout URL.")
         }
@@ -125,6 +157,8 @@ export function useCheckout() {
     subtotal,
     totalItems,
     hydrated,
+    removeItem,
+    updateQuantity,
     customer,
     customerLoading,
     addresses,
@@ -133,7 +167,10 @@ export function useCheckout() {
     setAddressId,
     activeAddressId,
     paymentMethod,
-    setPaymentMethod,
+    paymentProvider,
+    paymentGateways,
+    paymentGatewaysLoading,
+    onPaymentMethodChange,
     promo,
     onPromoChange,
     effectiveSubtotal,

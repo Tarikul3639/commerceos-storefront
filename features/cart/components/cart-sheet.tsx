@@ -16,10 +16,20 @@ import {
   SheetClose,
 } from "@/components/ui/sheet"
 import { useCart } from "@/features/cart/hooks/use-cart"
+import { useCartBadgeCount } from "@/features/cart/hooks/use-cart-badge-count"
 import { CART_ITEM_SKELETON, CartItem } from "./cart-item"
 
 export function CartSheet() {
-  const { items, totalItems, subtotal, removeItem, updateQuantity, hydrated, isLoading } = useCart()
+  const {
+    items,
+    totalItems,
+    subtotal,
+    removeItem,
+    updateQuantity,
+    hydrated,
+    isLoading,
+  } = useCart()
+  const displayedTotalItems = useCartBadgeCount(totalItems)
 
   const handleRemove = async (item: (typeof items)[number]) => {
     try {
@@ -47,13 +57,14 @@ export function CartSheet() {
           type="button"
           variant="ghost"
           aria-label={"Open shopping cart, " + totalItems + " items"}
+          data-cart-fly-target // For flying position detect
           className="relative size-9 shrink-0 text-foreground/80 hover:bg-muted hover:text-primary md:h-11 md:w-auto md:flex-col md:gap-0.5 md:px-3 md:text-[11px] md:font-medium"
         >
           <ShoppingBag className="size-5" />
           <span className="hidden md:inline">Cart</span>
-          {totalItems > 0 && (
+          {displayedTotalItems > 0 && (
             <span className="absolute -top-1 -right-1 flex min-h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-[10px] leading-none font-semibold text-primary-foreground">
-              {totalItems > 99 ? "99+" : totalItems}
+              {displayedTotalItems > 99 ? "99+" : displayedTotalItems}
             </span>
           )}
         </Button>
@@ -70,7 +81,12 @@ export function CartSheet() {
         {!hydrated || isLoading ? (
           <div className="flex-1 space-y-4 overflow-y-auto py-4">
             {Array.from({ length: 2 }).map((_, index) => (
-              <CartItem key={index} item={{ ...CART_ITEM_SKELETON, key: `cart-loading-${index}` }} compact isLoading />
+              <CartItem
+                key={index}
+                item={{ ...CART_ITEM_SKELETON, key: `cart-loading-${index}` }}
+                compact
+                isLoading
+              />
             ))}
           </div>
         ) : items.length === 0 ? (

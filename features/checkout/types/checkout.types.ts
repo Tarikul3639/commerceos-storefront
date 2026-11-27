@@ -32,4 +32,23 @@ export type CreatedPayment = {
   status: string
 }
 
-export type PaymentMethod = "CASH" | "CARD"
+export type PaymentMethod =
+  | "CASH"
+  | "CARD"
+  | "BKASH"
+  | "NAGAD"
+  | "ROCKET"
+
+export type PaymentProvider =
+  | "MANUAL"
+  | "STRIPE"
+  | "SSL_COMMERZ"
+  | "BKASH"
+  | "NAGAD"
+  | "ROCKET"
+
+export type PaymentGateway = {
+  id: string
+  provider: Exclude<PaymentProvider, "MANUAL">
+  displayName: string
+}

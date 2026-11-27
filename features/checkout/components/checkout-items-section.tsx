@@ -8,11 +8,15 @@ import type { CartItem as CartItemType } from "@/features/cart/types/cart-item"
 interface CheckoutItemsSectionProps {
   items: CartItemType[]
   totalItems: number
+  onRemove?: (item: CartItemType) => void
+  onQuantityChange?: (item: CartItemType, quantity: number) => void
 }
 
 export function CheckoutItemsSection({
   items,
   totalItems,
+  onRemove,
+  onQuantityChange,
 }: CheckoutItemsSectionProps) {
   return (
     <section className="space-y-4 rounded-sm bg-card p-4 shadow-sm ring-1 ring-foreground/5 sm:p-5">
@@ -42,7 +46,7 @@ export function CheckoutItemsSection({
       <div className="divide-y divide-border/70">
         {items.map((item) => (
           <div key={item.key} className="py-3 first:pt-0 last:pb-0">
-            <CartItem item={item} readOnly />
+            <CartItem item={item} onRemove={onRemove} onQuantityChange={onQuantityChange} />
           </div>
         ))}
       </div>

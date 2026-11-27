@@ -16,7 +16,7 @@ import { baseApi } from "@/lib/api/base-api"
 import { useCart } from "@/features/cart/hooks/use-cart"
 
 import { formatCheckoutMoney } from "../utils/checkout.utils"
-import type { PromoPreview } from "../types/checkout.types"
+import type { PaymentMethod, PromoPreview } from "../types/checkout.types"
 
 interface OrderSummaryProps {
   totalItems: number
@@ -26,7 +26,7 @@ interface OrderSummaryProps {
   promo: PromoPreview | null
   placingOrder: boolean
   canPlaceOrder: boolean
-  paymentMethod: "CASH" | "CARD"
+  paymentMethod: PaymentMethod
   onDiscountChange: (result: PromoPreview | null) => void
   onPlaceOrder: () => void
 }
@@ -247,7 +247,7 @@ export function OrderSummary({
               <LoaderCircle className="mr-2 size-4 animate-spin" />
               Processing…
             </>
-          ) : paymentMethod === "CARD" ? (
+          ) : paymentMethod !== "CASH" ? (
             "Continue to payment"
           ) : (
             "Place order"

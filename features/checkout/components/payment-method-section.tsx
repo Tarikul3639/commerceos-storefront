@@ -1,116 +1,134 @@
+import Image from "next/image"
+import { Check, Wallet } from "lucide-react"
 
-import {
-  Check,
-  CreditCard,
-  ShieldCheck,
-  Wallet,
-} from "lucide-react"
-
-import type { PaymentMethod } from "../types/checkout.types"
+import type {
+  PaymentGateway,
+  PaymentMethod,
+  PaymentProvider,
+} from "../types/checkout.types"
 
 interface PaymentMethodSectionProps {
   paymentMethod: PaymentMethod
-  onPaymentMethodChange: (method: PaymentMethod) => void
+  paymentProvider: PaymentProvider
+  gateways: PaymentGateway[]
+  isLoading: boolean
+  onPaymentMethodChange: (
+    method: PaymentMethod,
+    provider: PaymentProvider
+  ) => void
 }
 
-const paymentOptions = [
-  {
-    value: "CASH",
-    title: "Cash on delivery",
-    description: "Pay with cash when your order arrives.",
-    icon: Wallet,
+const gatewayPresentation: Record<
+  string,
+  { method: PaymentMethod; logo: string; description: string }
+> = {
+  STRIPE: {
+    method: "CARD",
+    logo: "/images/payment-gateways/stripe.svg",
+    description: "Pay securely with your credit or debit card.",
   },
-  {
-    value: "CARD",
-    title: "Credit or debit card",
-    description: "Pay securely online with your card.",
-    icon: CreditCard,
-  },
-] as const
+}
 
 export function PaymentMethodSection({
   paymentMethod,
+  paymentProvider,
+  gateways,
+  isLoading,
   onPaymentMethodChange,
 }: PaymentMethodSectionProps) {
-  return (
-    <section className="space-y-5 rounded-sm bg-card p-4 shadow-sm sm:p-5">
-      {/* Section heading */}
-      <div className="flex items-center gap-3">
-        <div className="flex size-10 shrink-0 items-center justify-center rounded-sm bg-primary/10 text-primary">
-          <CreditCard className="size-5" />
-        </div>
+  const options = [
+    {
+      provider: "MANUAL" as const,
+      method: "CASH" as const,
+      title: "Cash on delivery",
+      description: "Pay when your order arrives.",
+      logo: null,
+    },
+    ...gateways.flatMap((gateway) => {
+      const presentation = gatewayPresentation[gateway.provider]
 
-        <div className="space-y-0.5">
-          <h2 className="text-base font-semibold">
-            Payment method
-          </h2>
-          <p className="text-sm text-muted-foreground">
-            Choose your preferred payment method.
-          </p>
-        </div>
+      if (!presentation) return []
+
+      return [
+        {
+          provider: gateway.provider,
+          method: presentation.method,
+          title: gateway.displayName,
+          description: presentation.description,
+          logo: presentation.logo,
+        },
+      ]
+    }),
+  ]
+
+  return (
+    <section className="space-y-4 rounded-sm bg-card p-4 shadow-sm sm:p-5">
+      <div>
+        <h2 className="text-base font-semibold">Payment method</h2>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Choose how you would like to pay.
+        </p>
       </div>
 
-      {/* Payment options */}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        {paymentOptions.map((option) => {
-          const Icon = option.icon
-          const selected = paymentMethod === option.value
+      <div className="grid gap-2 sm:grid-cols-2">
+        {options.map((option) => {
+            const selected =
+              paymentMethod === option.method &&
+              paymentProvider === option.provider
 
-          return (
-            <button
-              key={option.value}
-              type="button"
-              aria-pressed={selected}
-              onClick={() => onPaymentMethodChange(option.value)}
-              className={`group relative flex min-h-40 flex-col rounded-sm p-4 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
-                selected
-                  ? "bg-primary/[0.07] shadow-sm"
-                  : "bg-muted/40 hover:bg-muted/70"
-              }`}
-            >
-              {/* Selection indicator */}
-              <span
-                className={`absolute right-4 top-4 flex size-5 items-center justify-center rounded-full transition-colors ${
+            return (
+              <button
+                key={option.provider}
+                type="button"
+                aria-pressed={selected}
+                onClick={() =>
+                  onPaymentMethodChange(option.method, option.provider)
+                }
+                className={`flex min-h-17 items-center gap-3 rounded-sm px-3 py-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
                   selected
-                    ? "bg-primary text-primary-foreground"
-                    : "bg-background text-transparent ring-1 ring-inset ring-muted-foreground/30"
+                    ? "bg-primary/[0.07] ring-1 ring-inset ring-primary/40"
+                    : "bg-muted/40 hover:bg-muted/70"
                 }`}
               >
-                <Check className="size-3" strokeWidth={3} />
-              </span>
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-sm bg-background p-2">
+                  {option.logo ? (
+                    <Image
+                      src={option.logo}
+                      alt={option.title}
+                      width={88}
+                      height={32}
+                      className="h-auto max-h-7 w-auto object-contain"
+                    />
+                  ) : (
+                    <Wallet className="size-5 text-muted-foreground" />
+                  )}
+                </span>
 
-              {/* Icon */}
-              <div
-                className={`mb-5 flex size-10 items-center justify-center rounded-sm transition-colors ${
-                  selected
-                    ? "bg-primary text-primary-foreground"
-                    : "bg-background text-muted-foreground group-hover:text-foreground"
-                }`}
-              >
-                <Icon className="size-5" />
-              </div>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm font-medium">
+                    {option.title}
+                  </span>
+                  <span className="mt-0.5 block text-xs text-muted-foreground">
+                    {option.description}
+                  </span>
+                </span>
 
-              {/* Content */}
-              <div className="space-y-1">
-                <p className="text-sm font-semibold leading-5">
-                  {option.title}
-                </p>
-
-                <p className="text-xs leading-5 text-muted-foreground">
-                  {option.description}
-                </p>
-              </div>
-
-              {/* Security information */}
-              {option.value === "CARD" && (
-                <div className="mt-3 flex items-center gap-1.5 text-xs text-muted-foreground">
-                  <ShieldCheck className="size-3.5 shrink-0" />
-                  <span>Secured by Stripe</span>
-                </div>
-              )}
-            </button>
-          )
+                <span
+                  aria-hidden="true"
+                  className={`flex size-5 shrink-0 items-center justify-center rounded-full ${
+                    selected
+                      ? "bg-primary text-primary-foreground"
+                      : "bg-background text-transparent ring-1 ring-inset ring-muted-foreground/30"
+                  }`}
+                >
+                  <Check className="size-3" strokeWidth={3} />
+                </span>
+              </button>
+            )
         })}
+        {isLoading && (
+          <div className="h-17 animate-pulse rounded-sm bg-muted/50" />
+        )}
       </div>
     </section>
   )

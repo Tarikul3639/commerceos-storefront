@@ -5,7 +5,7 @@ import { ShoppingCart } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import type { ProductCardActionsProps } from "./product-card.types"
-import { ProductVariantDialog } from "./product-variant-dialog"
+import { AddToCartDialog } from "./add-to-cart-dialog"
 
 export function ProductCardActions({
   product,
@@ -55,7 +55,7 @@ export function ProductCardActions({
         )}
       </div>
 
-      <ProductVariantDialog
+      <AddToCartDialog
         open={open}
         onOpenChange={setOpen}
         product={product}

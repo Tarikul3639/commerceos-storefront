@@ -6,7 +6,7 @@ import Link from "next/link"
 import { HeartOff, ShoppingCart } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
-import { ProductVariantDialog } from "@/features/product/components/product-card/product-variant-dialog"
+import { AddToCartDialog } from "@/features/product/components/product-card/add-to-cart-dialog"
 import type { WishlistItem as WishlistItemType } from "../hooks/use-wishlist-items"
 
 interface WishlistItemProps {
@@ -85,7 +85,7 @@ export function WishlistItem({
         </div>
       </article>
 
-      <ProductVariantDialog
+      <AddToCartDialog
         open={variantDialogOpen}
         onOpenChange={setVariantDialogOpen}
         product={{ id: item.id, name: item.name, stock: 0 }}

@@ -250,7 +250,9 @@ export function ProductDetailsPage({
               size="lg"
               variant="outline"
               disabled={isAdding || isOutOfStock || remainingStock < 1}
-              onClick={() => void handleAddToCart()}
+              onClick={(event) =>
+                void handleAddToCart(false, event.currentTarget)
+              }
               className="gap-2"
             >
               <ShoppingCart className="size-4" />
@@ -260,7 +262,9 @@ export function ProductDetailsPage({
               type="button"
               size="lg"
               disabled={isAdding || isOutOfStock || remainingStock < 1}
-              onClick={() => void handleAddToCart(true)}
+              onClick={(event) =>
+                void handleAddToCart(true, event.currentTarget)
+              }
               className="gap-2"
             >
               Buy now

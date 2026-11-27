@@ -9,6 +9,11 @@ import type {
   StoreProductVariant,
 } from "@/features/product/types"
 import { getApiErrorMessage } from "@/lib/utils/api-error"
+import { animateProductToCart } from "@/features/cart/utils/cart-animation"
+import {
+  finishCartBadgeDelay,
+  startCartBadgeDelay,
+} from "@/features/cart/utils/cart-badge-events"
 
 interface UseProductPurchaseOptions {
   productId: string
@@ -43,11 +48,17 @@ export function useProductPurchase({
     Math.max(remainingStock, 1)
   )
 
-  const handleAddToCart = async (buyNow = false) => {
+  const handleAddToCart = async (buyNow = false, trigger?: HTMLElement) => {
+    const origin = trigger?.getBoundingClientRect()
+
     if (!data || isOutOfStock || remainingStock < 1) {
       toast.error("This selected variant is currently out of stock.")
       return
     }
+
+    const shouldDeferBadge = !buyNow && Boolean(origin)
+    if (shouldDeferBadge) startCartBadgeDelay()
+    let badgeUpdatePending = shouldDeferBadge
 
     try {
       const addedQuantity = await addItem({
@@ -68,6 +79,14 @@ export function useProductPurchase({
         imageUrl: data.images[0]?.imageUrl ?? null,
       })
 
+      if (addedQuantity > 0 && shouldDeferBadge && origin) {
+        void animateProductToCart({
+          imageUrl: data.images[0]?.imageUrl ?? null,
+          origin,
+        }).finally(finishCartBadgeDelay)
+        badgeUpdatePending = false
+      }
+
       toast.success(
         addedQuantity < safeQuantity
           ? `Added ${addedQuantity} item(s). Maximum available stock reached.`
@@ -77,6 +96,8 @@ export function useProductPurchase({
       if (buyNow && addedQuantity > 0) router.push("/checkout")
     } catch (error) {
       toast.error(getApiErrorMessage(error, "Failed to add product to cart."))
+    } finally {
+      if (badgeUpdatePending) finishCartBadgeDelay()
     }
   }
 

@@ -11,6 +11,11 @@ import type {
 } from "@/features/product/types"
 import { baseApi } from "@/lib/api/base-api"
 import { getApiErrorMessage } from "@/lib/utils/api-error"
+import { animateProductToCart } from "@/features/cart/utils/cart-animation"
+import {
+  finishCartBadgeDelay,
+  startCartBadgeDelay,
+} from "@/features/cart/utils/cart-badge-events"
 import {
   getVariantStockMessage,
   matchesVariantSelection,
@@ -135,23 +140,29 @@ export function useProductVariantDialog({
     setQuantity(safeQuantity + 1)
   }
 
-  const handleAddToCart = async () => {
+  const handleAddToCart = async (trigger?: HTMLElement) => {
+    const origin = trigger?.getBoundingClientRect()
+
     if (remainingStock < 1) {
       setShowStockAlert(true)
       return
     }
     setShowStockAlert(false)
+    const shouldDeferBadge = !buyNow && Boolean(origin)
+    if (shouldDeferBadge) startCartBadgeDelay()
+    let badgeUpdatePending = shouldDeferBadge
+
     try {
       const addedQuantity = await addItem({
         productId: product.id,
         variantId: selectedVariant?.id ?? null,
         variant: selectedVariant
           ? {
-            id: selectedVariant.id,
-            sku: selectedVariant.sku,
-            stock: selectedVariant.stock,
-            options: selectedVariant.options,
-          }
+              id: selectedVariant.id,
+              sku: selectedVariant.sku,
+              stock: selectedVariant.stock,
+              options: selectedVariant.options,
+            }
           : null,
         quantity: safeQuantity,
         stock: availableStock,
@@ -159,6 +170,13 @@ export function useProductVariantDialog({
         price: currentPrice,
         imageUrl: currentImage,
       })
+      if (addedQuantity > 0 && shouldDeferBadge && origin) {
+        void animateProductToCart({
+          imageUrl: currentImage,
+          origin,
+        }).finally(finishCartBadgeDelay)
+        badgeUpdatePending = false
+      }
       onOpenChange(false)
       if (buyNow) router.push("/checkout")
       else
@@ -169,6 +187,8 @@ export function useProductVariantDialog({
         )
     } catch (error) {
       toast.error(getApiErrorMessage(error, "Failed to add product to cart."))
+    } finally {
+      if (badgeUpdatePending) finishCartBadgeDelay()
     }
   }
 

@@ -25,7 +25,7 @@ import { cn } from "@/lib/utils"
 import { useProductVariantDialog } from "@/features/product/hooks/use-product-variant-dialog"
 import { isVariantValueAvailable } from "@/features/product/utils/product-variant-dialog.utils"
 
-interface ProductVariantDialogProps {
+interface AddToCartDialogProps {
   open: boolean
   onOpenChange: (open: boolean) => void
   product: {
@@ -38,14 +38,14 @@ interface ProductVariantDialogProps {
   buyNow?: boolean
 }
 
-export function ProductVariantDialog({
+export function AddToCartDialog({
   open,
   onOpenChange,
   product,
   image,
   sellingPrice,
   buyNow = false,
-}: ProductVariantDialogProps) {
+}: AddToCartDialogProps) {
   const {
     data,
     isLoading,
@@ -183,10 +183,10 @@ export function ProductVariantDialog({
                                 "relative",
                                 isColor
                                   ? [
-                                      "hover:border-primary!",
-                                      active &&
-                                        "border-2! border-primary! p-0.5",
-                                    ]
+                                    "hover:border-primary!",
+                                    active &&
+                                    "border-2! border-primary! p-0.5",
+                                  ]
                                   : "min-w-8 overflow-hidden",
                                 !available && "opacity-50"
                               )}
@@ -279,7 +279,7 @@ export function ProductVariantDialog({
           </div>
         )}
 
-        <DialogFooter>
+        <DialogFooter className="flex flex-row justify-between">
           <DialogClose asChild>
             <Button type="button" variant="outline">
               Cancel
@@ -290,7 +290,7 @@ export function ProductVariantDialog({
             disabled={
               !data || isError || !canAdd || isVariantOutOfStock || isAdding
             }
-            onClick={handleAddToCart}
+            onClick={(event) => handleAddToCart(event.currentTarget)}
           >
             <ShoppingCart className="size-4" />
             {isAdding
