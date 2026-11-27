@@ -1,4 +1,4 @@
-import { TrackOrderSearchPage } from "@/features/account/orders/components/track-order-search-page"
+import { TrackOrderSearchPage } from "@/features/orders-track/components/track-order-search-page"
 
 export default function TrackOrderRoute() {
   return <TrackOrderSearchPage />

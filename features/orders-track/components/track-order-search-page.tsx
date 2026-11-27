@@ -8,7 +8,7 @@ import { zodResolver } from "@/features/auth/utils/zod-resolver"
 import {
   trackOrderSchema,
   type TrackOrderFormValues,
-} from "../schema/track-order.schema"
+} from "@/features/orders-track/schema/track-order.schema"
 import { Button } from "@/components/ui/button"
 import {
   Card,

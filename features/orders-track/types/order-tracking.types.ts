@@ -1,4 +1,4 @@
-import type { OrderStatus, PaymentStatus } from "./order.types"
+import type { OrderStatus, PaymentStatus } from "@/features/account/orders/types/order.types"
 
 export interface PublicOrderTracking {
   orderNumber: string
