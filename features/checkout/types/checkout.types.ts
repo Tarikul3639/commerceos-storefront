@@ -1,16 +1,3 @@
-export type CustomerAddress = {
-  id: string
-  label: "HOME" | "WORK" | "OTHER"
-  recipientName: string
-  phone: string
-  addressLine: string
-  area: string | null
-  districtCity: string
-  postalCode: string | null
-  country: string
-  isDefault: boolean
-}
-
 export type PromoPreview = {
   valid: boolean
   code: string
@@ -32,23 +19,14 @@ export type CreatedPayment = {
   status: string
 }
 
-export type PaymentMethod =
-  | "CASH"
-  | "CARD"
-  | "BKASH"
-  | "NAGAD"
-  | "ROCKET"
+export type PaymentMethod = "CASH" | "CARD" | "BKASH" | "NAGAD" | "ROCKET"
 
 export type PaymentProvider =
-  | "MANUAL"
-  | "STRIPE"
-  | "SSL_COMMERZ"
-  | "BKASH"
-  | "NAGAD"
-  | "ROCKET"
+  "MANUAL" | "STRIPE" | "SSL_COMMERZ" | "BKASH" | "NAGAD" | "ROCKET"
 
 export type PaymentGateway = {
   id: string
-  provider: Exclude<PaymentProvider, "MANUAL">
+  provider: PaymentProvider
   displayName: string
+  isAvailable: boolean
 }

@@ -6,6 +6,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useForm } from "react-hook-form"
 import { Loader2, LockKeyhole } from "lucide-react"
 import { toast } from "sonner"
+import { getApiErrorMessage } from "@/lib/utils/api-error"
 
 import { zodResolver } from "@/features/auth/utils/zod-resolver"
 import {
@@ -47,7 +48,7 @@ export function ChangePasswordPage() {
       router.replace("/login")
     },
     onError: (error) =>
-      toast.error(error.message || "Could not change your password."),
+      toast.error(getApiErrorMessage(error, "Could not change your password.")),
   })
 
   function handleSubmit(values: ChangePasswordFormValues) {

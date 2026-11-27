@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import { useForm, useWatch } from "react-hook-form"
 import { Loader2 } from "lucide-react"
 import { toast } from "sonner"
+import { getApiErrorMessage } from "@/lib/utils/api-error"
 
 import { zodResolver } from "@/features/auth/utils/zod-resolver"
 import { profileSchema, type ProfileFormValues } from "../schema/profile.schema"
@@ -46,7 +47,7 @@ export function ProfilePage() {
       toast.success("Your profile has been updated.")
     },
     onError: (error) =>
-      toast.error(error.message || "Could not update your profile."),
+      toast.error(getApiErrorMessage(error, "Could not update your profile.")),
   })
 
   const phoneValue = useWatch({ control: form.control, name: "phone" })
@@ -97,9 +98,7 @@ export function ProfilePage() {
       toast.success("Profile picture uploaded. Save changes to apply it.")
     } catch (error) {
       toast.error(
-        error instanceof Error
-          ? error.message
-          : "Failed to upload profile picture."
+        getApiErrorMessage(error, "Failed to upload profile picture.")
       )
     } finally {
       setIsUploading(false)

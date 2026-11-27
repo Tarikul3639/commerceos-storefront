@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { toast } from "sonner"
+import { getApiErrorMessage } from "@/lib/utils/api-error"
 
 import {
   createCustomerAddress,
@@ -12,10 +13,11 @@ import {
 
 export const customerAddressQueryKey = ["customer", "addresses"] as const
 
-export function useCustomerAddressesQuery() {
+export function useCustomerAddressesQuery(enabled = true) {
   return useQuery({
     queryKey: customerAddressQueryKey,
     queryFn: getCustomerAddresses,
+    enabled,
   })
 }
 
@@ -30,7 +32,7 @@ export function useCustomerAddressMutations() {
       await invalidate()
       toast.success("Address added successfully.")
     },
-    onError: (error) => toast.error(error.message || "Could not add address."),
+    onError: (error) => toast.error(getApiErrorMessage(error, "Could not add address.")),
   })
   const update = useMutation({
     mutationFn: ({ id, body }: { id: string; body: CustomerAddressInput }) =>
@@ -40,7 +42,7 @@ export function useCustomerAddressMutations() {
       toast.success("Address updated successfully.")
     },
     onError: (error) =>
-      toast.error(error.message || "Could not update address."),
+      toast.error(getApiErrorMessage(error, "Could not update address.")),
   })
   const remove = useMutation({
     mutationFn: deleteCustomerAddress,
@@ -49,7 +51,7 @@ export function useCustomerAddressMutations() {
       toast.success("Address removed.")
     },
     onError: (error) =>
-      toast.error(error.message || "Could not remove address."),
+      toast.error(getApiErrorMessage(error, "Could not remove address.")),
   })
   const setDefault = useMutation({
     mutationFn: setDefaultCustomerAddress,
@@ -58,7 +60,7 @@ export function useCustomerAddressMutations() {
       toast.success("Default address updated.")
     },
     onError: (error) =>
-      toast.error(error.message || "Could not update default address."),
+      toast.error(getApiErrorMessage(error, "Could not update default address.")),
   })
 
   return { create, update, remove, setDefault }

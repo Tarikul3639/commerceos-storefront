@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { baseApi } from "@/lib/api/base-api"
+import { getApiErrorMessage } from "@/lib/utils/api-error"
 import { useCart } from "@/features/cart/hooks/use-cart"
 
 import { formatCheckoutMoney } from "../utils/checkout.utils"
@@ -81,10 +82,7 @@ export function OrderSummary({
         onDiscountChange(response)
         setError("")
       } catch (cause) {
-        const message =
-          cause instanceof Error
-            ? cause.message
-            : "Could not validate promo code"
+        const message = getApiErrorMessage(cause, "Could not validate promo code")
 
         setResult(null)
         setAppliedCode("")

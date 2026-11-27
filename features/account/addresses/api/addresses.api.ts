@@ -29,14 +29,12 @@ export interface CustomerAddressInput {
   isDefault: boolean
 }
 
-type AddressListResponse = { data: CustomerAddress[] }
 type AddressResponse = { message: string; data: CustomerAddress }
 
 const endpoint = "/auth/customer/addresses"
 
-export async function getCustomerAddresses(): Promise<CustomerAddress[]> {
-  const response = await baseApi.get<AddressListResponse>(endpoint)
-  return response.data
+export function getCustomerAddresses(): Promise<CustomerAddress[]> {
+  return baseApi.get<CustomerAddress[]>(endpoint)
 }
 
 export async function createCustomerAddress(body: CustomerAddressInput) {

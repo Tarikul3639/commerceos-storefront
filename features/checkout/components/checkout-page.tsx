@@ -1,8 +1,10 @@
 "use client"
 
+import { useState } from "react"
 import Link from "next/link"
 import { ArrowLeft, ShoppingBag } from "lucide-react"
 
+import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { useCheckout } from "../hooks/use-checkout"
 import { CheckoutLoading } from "./checkout-loading"
@@ -12,15 +14,21 @@ import { CheckoutItemsSection } from "./checkout-items-section"
 import { OrderSummary } from "./order-summary"
 
 import { toast } from "sonner"
+import { getApiErrorMessage } from "@/lib/utils/api-error"
 
 export function CheckoutPage() {
   const checkout = useCheckout()
+  const [cartActionError, setCartActionError] = useState("")
 
   const update = async (action: () => Promise<void>) => {
+    setCartActionError("")
     try {
       await action()
-    } catch {
-      toast.error("Could not update your cart. Please try again.")
+    } catch (error) {
+      const message =
+        getApiErrorMessage(error, "Could not update your cart. Please try again.")
+      setCartActionError(message)
+      toast.error(message)
     }
   }
 
@@ -62,6 +70,14 @@ export function CheckoutPage() {
           </p>
         </div>
 
+        {(checkout.orderError || cartActionError) && (
+          <Alert variant="destructive" className="mb-5">
+            <AlertDescription>
+              {checkout.orderError || cartActionError}
+            </AlertDescription>
+          </Alert>
+        )}
+
         {!checkout.items.length ? (
           <div className="flex min-h-72 flex-col items-center justify-center gap-3 rounded-sm bg-card px-6 text-center shadow-sm ring-1 ring-foreground/5">
             <ShoppingBag className="size-10 text-muted-foreground" />
@@ -77,6 +93,9 @@ export function CheckoutPage() {
                 addresses={checkout.addresses}
                 activeAddressId={checkout.activeAddressId}
                 addressesLoading={checkout.addressesLoading}
+                addressError={checkout.addressError}
+                addressesFailed={checkout.addressesFailed}
+                addressLoadError={checkout.addressesQueryError ? getApiErrorMessage(checkout.addressesQueryError, "Could not load your delivery addresses.") : ""}
                 onAddressSelect={checkout.setAddressId}
               />
 
@@ -85,6 +104,9 @@ export function CheckoutPage() {
                 paymentProvider={checkout.paymentProvider}
                 gateways={checkout.paymentGateways}
                 isLoading={checkout.paymentGatewaysLoading}
+                paymentError={checkout.paymentError}
+                paymentLoadError={checkout.paymentGatewaysFailed ? getApiErrorMessage(checkout.paymentGatewaysQueryError, "Could not load payment methods.") : ""}
+                hasSelectedPayment={checkout.hasSelectedPayment}
                 onPaymentMethodChange={checkout.onPaymentMethodChange}
               />
 
@@ -107,9 +129,7 @@ export function CheckoutPage() {
               payable={checkout.payable}
               promo={checkout.promo}
               placingOrder={checkout.placingOrder}
-              canPlaceOrder={
-                Boolean(checkout.activeAddressId) && !checkout.addressesLoading
-              }
+              canPlaceOrder={!checkout.addressesLoading && !checkout.paymentGatewaysLoading}
               paymentMethod={checkout.paymentMethod}
               onDiscountChange={checkout.onPromoChange}
               onPlaceOrder={() => void checkout.placeOrder()}

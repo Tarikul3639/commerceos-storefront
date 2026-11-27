@@ -1,17 +1,21 @@
 import Link from "next/link"
 import { CheckCircle2, MapPin } from "lucide-react"
 
+import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Skeleton } from "@/components/ui/skeleton"
 
-import type { CustomerAddress } from "../types/checkout.types"
+import type { CustomerAddress } from "@/features/account/addresses/api/addresses.api"
 
 interface DeliveryAddressSectionProps {
   addresses: CustomerAddress[]
   activeAddressId: string
   addressesLoading: boolean
+  addressError: string
+  addressesFailed: boolean
+  addressLoadError: string
   onAddressSelect: (addressId: string) => void
 }
 
@@ -35,6 +39,9 @@ export function DeliveryAddressSection({
   addresses,
   activeAddressId,
   addressesLoading,
+  addressError,
+  addressesFailed,
+  addressLoadError,
   onAddressSelect,
 }: DeliveryAddressSectionProps) {
   return (
@@ -50,6 +57,14 @@ export function DeliveryAddressSection({
           </p>
         </div>
       </div>
+
+      {(addressError || addressesFailed) && (
+        <Alert variant="destructive">
+          <AlertDescription>
+            {addressError || addressLoadError || "Could not load your delivery addresses. Please try again."}
+          </AlertDescription>
+        </Alert>
+      )}
 
       {addressesLoading ? (
         <div
@@ -74,12 +89,12 @@ export function DeliveryAddressSection({
               <Label
                 key={address.id}
                 htmlFor={radioId}
-                className="cursor-pointer"
+                className="h-full w-full cursor-pointer"
               >
                 <div
-                  className={`h-full rounded-sm p-4 transition-colors ${
+                  className={`h-full w-full rounded-sm p-4 transition-colors ${
                     selected
-                      ? "bg-primary/[0.07] ring-1 ring-inset ring-primary/40"
+                      ? "bg-primary/[0.07] ring-1 ring-primary/40 ring-inset"
                       : "bg-muted/40 hover:bg-muted/70"
                   }`}
                 >
@@ -108,9 +123,7 @@ export function DeliveryAddressSection({
                           {address.addressLine}
                           {address.area ? `, ${address.area}` : ""},{" "}
                           {address.districtCity}
-                          {address.postalCode
-                            ? ` - ${address.postalCode}`
-                            : ""}
+                          {address.postalCode ? ` - ${address.postalCode}` : ""}
                           , {address.country}
                         </p>
                       </div>

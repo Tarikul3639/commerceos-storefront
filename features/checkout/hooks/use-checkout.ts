@@ -6,14 +6,15 @@ import { useQuery } from "@tanstack/react-query"
 import { toast } from "sonner"
 
 import { useCurrentCustomerQuery } from "@/features/auth/auth.api"
+import { useCustomerAddressesQuery } from "@/features/account/addresses/hooks/use-customer-addresses"
 import { useCart } from "@/features/cart/hooks/use-cart"
 import { useCartStore } from "@/features/cart/store/cart-store"
 import { baseApi } from "@/lib/api/base-api"
+import { getApiErrorMessage } from "@/lib/utils/api-error"
 
 import type {
   CreatedOrder,
   CreatedPayment,
-  CustomerAddress,
   PaymentGateway,
   PaymentMethod,
   PaymentProvider,
@@ -32,27 +33,32 @@ export function useCheckout() {
     useState<PaymentProvider>("MANUAL")
   const [promo, setPromo] = useState<PromoPreview | null>(null)
   const [placingOrder, setPlacingOrder] = useState(false)
+  const [orderError, setOrderError] = useState("")
+  const [addressError, setAddressError] = useState("")
+  const [paymentError, setPaymentError] = useState("")
+  const [hasSelectedPayment, setHasSelectedPayment] = useState(false)
 
-  const { data: addressResponse, isLoading: addressesLoading } = useQuery({
-    queryKey: ["customer", "addresses"],
-    queryFn: () =>
-      baseApi.get<{ data: CustomerAddress[] }>("/auth/customer/addresses"),
-    enabled: Boolean(customer),
-    retry: false,
-  })
-
-  const addresses = addressResponse?.data ?? []
+  const {
+    data: addresses = [],
+    isLoading: addressesLoading,
+    isError: addressesFailed,
+    error: addressesQueryError,
+  } = useCustomerAddressesQuery(Boolean(customer))
 
   const {
     data: gatewayResponse,
     isLoading: paymentGatewaysLoading,
-  } = useQuery({
-    queryKey: ["storefront", "payment-gateways"],
-    queryFn: () =>
-      baseApi.get<PaymentGateway[]>("/storefront/payment-gateways"),
-    staleTime: 60_000,
-    retry: 1,
-  })
+    isError: paymentGatewaysFailed,
+    error: paymentGatewaysQueryError,
+  } = useQuery(
+    {
+      queryKey: ["storefront", "payment-gateways"],
+      queryFn: () =>
+        baseApi.get<PaymentGateway[]>("/storefront/payment-gateways"),
+      staleTime: 60_000,
+      retry: 1,
+    }
+  )
 
   const paymentGateways = gatewayResponse ?? []
   const selectedAddress = addresses.find((address) => address.id === addressId)
@@ -74,6 +80,8 @@ export function useCheckout() {
     (method: PaymentMethod, provider: PaymentProvider) => {
       setPaymentMethod(method)
       setPaymentProvider(provider)
+      setHasSelectedPayment(true)
+      setPaymentError("")
     },
     []
   )
@@ -89,23 +97,52 @@ export function useCheckout() {
   )
 
   const placeOrder = async () => {
+    setOrderError("")
     if (!customer) {
       router.push("/login?callbackUrl=%2Fcheckout")
       return
     }
     if (!items.length) {
-      toast.error("Your cart is empty")
+      const message = "Your cart is empty. Add a product before placing your order."
+      setOrderError(message)
+      toast.error(message)
+      return
+    }
+    if (addressesFailed) {
+      const message = getApiErrorMessage(addressesQueryError, "Could not load your delivery addresses. Please try again.")
+      setAddressError(message)
+      toast.error(message)
       return
     }
     if (!activeAddressId) {
-      toast.error("Please add and select a delivery address")
+      const message = "Please add and select a delivery address before placing your order."
+      setAddressError(message)
+      toast.error(message)
       return
     }
-    if (
-      paymentProvider !== "MANUAL" &&
-      !paymentGateways.some((gateway) => gateway.provider === paymentProvider)
-    ) {
-      toast.error("This payment method is no longer available")
+    setAddressError("")
+    if (paymentGatewaysFailed) {
+      const message = getApiErrorMessage(paymentGatewaysQueryError, "Could not load payment methods. Please try again.")
+      setPaymentError(message)
+      toast.error(message)
+      return
+    }
+    if (!hasSelectedPayment) {
+      const message = "Please select a payment method to continue."
+      setPaymentError(message)
+      toast.error(message)
+      return
+    }
+    setPaymentError("")
+    const selectedGateway = paymentGateways.find(
+      (gateway) => gateway.provider === paymentProvider
+    )
+    if (!selectedGateway?.isAvailable) {
+      const message = selectedGateway
+        ? "This payment option is coming soon"
+        : "This payment method is no longer available"
+      setPaymentError(message)
+      toast.error(message)
       return
     }
 
@@ -144,9 +181,10 @@ export function useCheckout() {
         `/checkout/success?order=${encodeURIComponent(order.orderNumber)}&total=${encodeURIComponent(order.total)}&payment=cash`
       )
     } catch (error) {
-      toast.error(
-        error instanceof Error ? error.message : "Could not place your order"
-      )
+      const message =
+        getApiErrorMessage(error, "Could not place your order")
+      setOrderError(message)
+      toast.error(message)
     } finally {
       setPlacingOrder(false)
     }
@@ -164,19 +202,30 @@ export function useCheckout() {
     addresses,
     addressesLoading,
     addressId,
-    setAddressId,
+    setAddressId: (id: string) => {
+      setAddressId(id)
+      setAddressError("")
+    },
+    addressError,
+    addressesFailed,
+    addressesQueryError,
+    paymentError,
+    paymentGatewaysFailed,
+    paymentGatewaysQueryError,
     activeAddressId,
     paymentMethod,
     paymentProvider,
     paymentGateways,
     paymentGatewaysLoading,
     onPaymentMethodChange,
+    hasSelectedPayment,
     promo,
     onPromoChange,
     effectiveSubtotal,
     promoDiscount,
     payable,
     placingOrder,
+    orderError,
     placeOrder,
   }
 }
