@@ -1,7 +1,7 @@
 export type OrderStatus =
-  "PENDING" | "CONFIRMED" | "PROCESSING" | "SHIPPED" | "DELIVERED" | "CANCELLED"
+  | "PENDING" | "CONFIRMED" | "PROCESSING" | "SHIPPED" | "DELIVERED" | "CANCELLED"
 export type PaymentStatus =
-  "PENDING" | "PAID" | "FAILED" | "REFUNDED" | "CANCELLED"
+  | "PENDING" | "PAID" | "FAILED" | "REFUNDED" | "CANCELLED"
 
 export interface CustomerOrderItem {
   id: string
@@ -29,6 +29,7 @@ export interface CustomerOrder {
   total: string
   paymentStatus: PaymentStatus
   status: OrderStatus
+  cancellationReason: string | null
   items: CustomerOrderItem[]
   createdAt: string
   updatedAt: string

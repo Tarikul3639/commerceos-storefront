@@ -88,11 +88,12 @@ export function useProductPurchase({
         badgeUpdatePending = false
       }
 
-      toast.success(
-        addedQuantity < safeQuantity
-          ? `Added ${addedQuantity} item(s). Maximum available stock reached.`
-          : "Added to cart"
-      )
+      // Success toast is intentionally disabled; cart badge/animation already confirms the action.
+      // toast.success(
+      //   addedQuantity < safeQuantity
+      //     ? `Added ${addedQuantity} item(s). Maximum available stock reached.`
+      //     : "Added to cart"
+      // )
 
       if (buyNow && addedQuantity > 0) router.push("/checkout")
     } catch (error) {

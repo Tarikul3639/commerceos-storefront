@@ -1,6 +1,7 @@
 "use client"
 import Link from "next/link"
 import { ArrowLeft, CalendarDays } from "lucide-react"
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import {
@@ -87,6 +88,14 @@ export function OrderDetailsPage({ orderId }: { orderId: string }) {
           <PaymentStatusBadge status={order.paymentStatus} />
         </div>
       </div>
+      {order.status === "CANCELLED" && order.cancellationReason && (
+        <Alert variant="destructive">
+          <AlertTitle>Why was this order cancelled?</AlertTitle>
+          <AlertDescription className="whitespace-pre-wrap">
+            {order.cancellationReason}
+          </AlertDescription>
+        </Alert>
+      )}
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
         <Card className="gap-0 rounded-none py-0 shadow-none">
           <CardHeader className="border-b px-4 py-4 sm:px-5">

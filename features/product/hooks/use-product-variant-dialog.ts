@@ -83,7 +83,8 @@ export function useProductVariantDialog({ open, product, image, sellingPrice, on
       }
       onOpenChange(false)
       if (buyNow) router.push("/checkout")
-      else toast.success(addedQuantity < safeQuantity ? `Added ${addedQuantity} item(s). Maximum available stock reached.` : "Added to cart")
+      // Success toast is intentionally disabled; cart badge/animation already confirms the action.
+      // else toast.success(addedQuantity < safeQuantity ? `Added ${addedQuantity} item(s). Maximum available stock reached.` : "Added to cart")
     } catch (error) {
       toast.error(getApiErrorMessage(error, "Failed to add product to cart."))
     } finally {

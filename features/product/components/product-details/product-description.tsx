@@ -34,12 +34,14 @@ export function ProductDescription({
     : "Not available"
 
   return (
-    <Card className="min-w-0">
-      <CardHeader className="border-b">
-        <CardTitle className="text-lg">Product Description</CardTitle>
+    <Card className="min-w-0 gap-0 overflow-hidden ">
+      <CardHeader className="border-b px-4 py-4 sm:px-5">
+        <CardTitle className="text-base font-semibold">
+          Product Description
+        </CardTitle>
       </CardHeader>
 
-      <CardContent className="space-y-6">
+      <CardContent className="space-y-7 px-4 py-5 sm:px-5">
         {/* Description */}
         <div className="min-h-20 min-w-0">
           {cleanDescription ? (
@@ -57,33 +59,32 @@ export function ProductDescription({
         </div>
 
         {/* Product Information */}
-        <div className="space-y-3">
+        <section className="space-y-3">
           <h3 className="text-sm font-semibold">Product Information</h3>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {/* Brand Name */}
-            <div className="space-y-1 rounded-sm border p-3">
-              <p className="text-xs text-muted-foreground">Brand Name</p>
-              <p className="text-sm font-medium">
+          <dl className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
+            <div className="flex items-start justify-between gap-4 border-t py-3">
+              <dt className="text-xs text-muted-foreground">Brand Name</dt>
+              <dd className="text-right text-sm font-medium">
                 {brandName || "Not specified"}
-              </p>
+              </dd>
             </div>
 
-            {/* Category */}
-            <div className="space-y-1 rounded-sm border p-3">
-              <p className="text-xs text-muted-foreground">Category</p>
-              <p className="text-sm font-medium">
+            <div className="flex items-start justify-between gap-4 border-t py-3">
+              <dt className="text-xs text-muted-foreground">Category</dt>
+              <dd className="text-right text-sm font-medium">
                 {categoryName || "Not specified"}
-              </p>
+              </dd>
             </div>
 
-            {/* Created At */}
-            <div className="space-y-1 rounded-sm border p-3 sm:col-span-2">
-              <p className="text-xs text-muted-foreground">Created At</p>
-              <p className="text-sm font-medium">{formattedCreatedAt}</p>
+            <div className="flex items-start justify-between gap-4 border-t py-3 sm:col-span-2">
+              <dt className="text-xs text-muted-foreground">Created At</dt>
+              <dd className="text-right text-sm font-medium">
+                {formattedCreatedAt}
+              </dd>
             </div>
-          </div>
-        </div>
+          </dl>
+        </section>
       </CardContent>
     </Card>
   )

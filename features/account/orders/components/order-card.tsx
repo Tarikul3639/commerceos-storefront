@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { ArrowRight, CalendarDays } from "lucide-react"
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card"
 import { CartItem } from "@/features/cart/components/cart-item"
@@ -30,6 +31,12 @@ export function OrderCard({ order }: { order: CustomerOrder }) {
         </div>
       </CardHeader>
       <CardContent className="space-y-4 px-4 py-4 sm:px-5">
+        {order.status === "CANCELLED" && order.cancellationReason && (
+          <Alert variant="destructive">
+            <AlertTitle>Cancellation reason</AlertTitle>
+            <AlertDescription>{order.cancellationReason}</AlertDescription>
+          </Alert>
+        )}
         <p className="text-xs font-medium text-muted-foreground">
           {order.items.length}{" "}
           {order.items.length === 1 ? "product" : "products"}
