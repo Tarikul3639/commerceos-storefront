@@ -56,6 +56,7 @@ export function CheckoutSuccessStatus({
   const currency = query.data?.currency ?? "BDT"
   const failed =
     query.data?.status === "EXPIRED" || query.data?.status === "CANCELLED"
+  const orderId = completed ? query.data?.orderId : undefined
 
   return (
     <main className="mx-auto flex min-h-[65vh] max-w-xl flex-col items-center justify-center px-4 py-16 text-center">
@@ -82,12 +83,10 @@ export function CheckoutSuccessStatus({
             ? "We could not find this checkout"
             : "We are confirming your payment"}
       </h1>
-      {query.data?.orderId && (
+      {orderId && (
         <p className="mt-3 text-sm text-muted-foreground">
-          Order reference:{" "}
-          <span className="font-semibold text-foreground">
-            {query.data.orderId}
-          </span>
+          Order ID:{" "}
+          <span className="font-semibold text-foreground">{orderId}</span>
         </p>
       )}
       {displayedTotal && (
@@ -117,9 +116,9 @@ export function CheckoutSuccessStatus({
       </p>
       <div className="mt-7 flex flex-wrap justify-center gap-3">
         <Button asChild className="rounded-sm">
-          <Link href="/account/orders">
+          <Link href={orderId ? `/account/orders/${orderId}` : "/account/orders"}>
             <PackageCheck className="mr-2 size-4" />
-            View my orders
+            {orderId ? "View order details" : "View my orders"}
           </Link>
         </Button>
         <Button asChild variant="outline" className="rounded-sm">
