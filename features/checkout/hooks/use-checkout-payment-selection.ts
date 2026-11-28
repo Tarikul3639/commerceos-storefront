@@ -2,29 +2,34 @@
 
 import { useState } from "react"
 
-import type { PaymentMethod, PaymentProvider } from "../types/checkout.types"
+import type {
+  PaymentMethod,
+  PaymentProvider,
+} from "../types/checkout.types"
 
+type PaymentSelection = {
+  method: PaymentMethod
+  provider: PaymentProvider
+}
+
+/** Tracks an explicit customer choice; checkout never preselects a payment gateway. */
 export function useCheckoutPaymentSelection() {
-  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("CASH")
-  const [paymentProvider, setPaymentProvider] =
-    useState<PaymentProvider>("MANUAL")
-  const [hasSelectedPayment, setHasSelectedPayment] = useState(false)
+  const [selection, setSelection] = useState<PaymentSelection | null>(null)
   const [paymentError, setPaymentError] = useState("")
+
 
   const onPaymentMethodChange = (
     method: PaymentMethod,
     provider: PaymentProvider
   ) => {
-    setPaymentMethod(method)
-    setPaymentProvider(provider)
-    setHasSelectedPayment(true)
+    setSelection({ method, provider })
     setPaymentError("")
   }
 
   return {
-    paymentMethod,
-    paymentProvider,
-    hasSelectedPayment,
+    paymentMethod: selection?.method ?? "CASH",
+    paymentProvider: selection?.provider ?? "MANUAL",
+    hasSelectedPayment: Boolean(selection),
     paymentError,
     setPaymentError,
     onPaymentMethodChange,
