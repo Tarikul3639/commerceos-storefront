@@ -9,25 +9,15 @@ import { baseApi } from "@/lib/api/base-api"
 import { getApiErrorMessage } from "@/lib/utils/api-error"
 
 import type {
-  CheckoutReservation,
-  CreatedOrder,
-  CreatedPayment,
   PaymentGateway,
   PaymentMethod,
   PaymentProvider,
   PromoPreview,
 } from "../types/checkout.types"
 
-type CheckoutOrderLine = {
-  productId: string
-  variantId?: string
-  quantity: number
-}
-
 type UsePlaceCheckoutOrderOptions = {
   customer: { id: string } | null | undefined
   items: unknown[]
-  orderLines: CheckoutOrderLine[]
   activeAddressId: string
   addressesFailed: boolean
   addressesQueryError: unknown
@@ -37,13 +27,10 @@ type UsePlaceCheckoutOrderOptions = {
   paymentMethod: PaymentMethod
   paymentProvider: PaymentProvider
   hasSelectedPayment: boolean
-  reservation: CheckoutReservation | null
-  reservationSeconds: number
-  reservationLoading: boolean
-  reservationError: string
   promo: PromoPreview | null
 }
 
+/** Starts the server-owned Checkout lifecycle; Orders are created only by COD or verified payment settlement. */
 export function usePlaceCheckoutOrder(options: UsePlaceCheckoutOrderOptions) {
   const router = useRouter()
   const [placingOrder, setPlacingOrder] = useState(false)
@@ -86,17 +73,17 @@ export function usePlaceCheckoutOrder(options: UsePlaceCheckoutOrderOptions) {
     setAddressError("")
 
     if (options.paymentGatewaysFailed) {
-      const message = getApiErrorMessage(
-        options.paymentGatewaysQueryError,
-        "Could not load payment methods. Please try again."
+      toast.error(
+        getApiErrorMessage(
+          options.paymentGatewaysQueryError,
+          "Could not load payment methods. Please try again."
+        )
       )
-      toast.error(message)
       return
     }
 
     if (!options.hasSelectedPayment) {
-      const message = "Please select a payment method to continue."
-      toast.error(message)
+      toast.error("Please select a payment method to continue.")
       return
     }
 
@@ -104,80 +91,53 @@ export function usePlaceCheckoutOrder(options: UsePlaceCheckoutOrderOptions) {
       (gateway) => gateway.provider === options.paymentProvider
     )
     if (!selectedGateway?.isAvailable) {
-      const message = selectedGateway
-        ? "This payment option is coming soon"
-        : "This payment method is no longer available"
-      toast.error(message)
+      toast.error(
+        selectedGateway
+          ? "This payment option is coming soon"
+          : "This payment method is no longer available"
+      )
       return
     }
 
-    const activeReservation = options.reservation
+    // The checkout API currently supports only COD and Stripe hosted checkout.
     if (
-      !activeReservation ||
-      options.reservationSeconds <= 0 ||
-      options.reservationLoading
+      options.paymentMethod !== "CASH" &&
+      options.paymentProvider !== "STRIPE"
     ) {
-      const message =
-        options.reservationError ||
-        "Your items are not reserved yet. Please wait and try again."
-      setOrderError(message)
-      toast.error(message)
+      toast.error("This online payment provider is not available yet.")
       return
     }
 
     setPlacingOrder(true)
-    let orderCreated = false
-
     try {
-      const order = await baseApi.post<CreatedOrder>("/auth/customer/orders", {
-        customerId: options.customer.id,
-        items: options.orderLines,
-        reservationId: activeReservation.id,
+      const checkout = await baseApi.post<{
+        id: string
+        status: string
+        total: string
+        currency: string
+        checkoutUrl?: string
+        orderId?: string
+      }>("/auth/customer/checkouts", {
         shippingAddressId: options.activeAddressId,
-        ...(options.promo?.code ? { promoCode: options.promo.code } : {}),
-      })
-      orderCreated = true
-
-      const payment = await baseApi.post<CreatedPayment>("/payments", {
-        orderId: order.id,
-        reservationId: activeReservation.id,
-        method: options.paymentMethod,
-        ...(options.paymentProvider !== "MANUAL"
-          ? { provider: options.paymentProvider }
-          : {}),
-        amount: order.total,
-        idempotencyKey: `checkout-${order.id}`,
+        paymentMethod: options.paymentMethod === "CASH" ? "CASH" : "CARD",
+        ...(options.promo?.code ? { discountCode: options.promo.code } : {}),
       })
 
-      if (options.paymentProvider !== "MANUAL") {
-        if (!payment.checkoutUrl) {
+      if (options.paymentMethod !== "CASH") {
+        if (!checkout.checkoutUrl) {
           throw new Error("The payment gateway did not return a checkout URL.")
         }
-        window.location.assign(payment.checkoutUrl)
+        window.location.assign(checkout.checkoutUrl)
         return
       }
 
-      try {
-        await baseApi.delete("/cart")
-      } finally {
-        useCartStore.getState().clear()
-      }
-
+      // The backend commits the COD Order and clears the server cart atomically.
+      useCartStore.getState().clear()
       router.push(
-        `/checkout/success?order=${encodeURIComponent(order.orderNumber)}&total=${encodeURIComponent(order.total)}&payment=cash`
+        `/checkout/success?checkout_id=${encodeURIComponent(checkout.id)}&payment=cash&total=${encodeURIComponent(checkout.total)}`
       )
     } catch (error) {
-      if (!orderCreated) {
-        try {
-          await baseApi.post("/auth/customer/stock-reservations/release", {
-            reservationId: activeReservation.id,
-          })
-        } catch {
-          // The scheduled expiry worker remains the fallback release path.
-        }
-      }
-
-      const message = getApiErrorMessage(error, "Could not place your order")
+      const message = getApiErrorMessage(error, "Could not start checkout")
       setOrderError(message)
       toast.error(message)
     } finally {
@@ -185,10 +145,5 @@ export function usePlaceCheckoutOrder(options: UsePlaceCheckoutOrderOptions) {
     }
   }
 
-  return {
-    placingOrder,
-    orderError,
-    addressError,
-    placeOrder,
-  }
+  return { placingOrder, orderError, addressError, placeOrder }
 }

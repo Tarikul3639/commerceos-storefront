@@ -1,8 +1,7 @@
 "use client"
 
-import { useCallback, useMemo, useState } from "react"
+import { useCallback, useState } from "react"
 import Link from "next/link"
-import { useRouter } from "next/navigation"
 import { ArrowLeft, ShoppingBag } from "lucide-react"
 import { toast } from "sonner"
 
@@ -16,7 +15,6 @@ import type { PromoPreview } from "../types/checkout.types"
 import { useCheckoutAddress } from "../hooks/use-checkout-address"
 import { useCheckoutPaymentGateways } from "../hooks/use-checkout-payment-gateways"
 import { useCheckoutPaymentSelection } from "../hooks/use-checkout-payment-selection"
-import { useCheckoutReservation } from "../hooks/use-checkout-reservation"
 import { usePlaceCheckoutOrder } from "../hooks/use-place-checkout-order"
 import { CheckoutLoading } from "./checkout-loading"
 import { DeliveryAddressSection } from "./delivery-address-section"
@@ -24,20 +22,14 @@ import { PaymentMethodSection } from "./payment-method-section"
 import { CheckoutItemsSection } from "./checkout-items-section"
 import { OrderSummary } from "./order-summary"
 
+/** Coordinates address, payment and cart sections while delegating checkout creation to the server API. */
 export function CheckoutPage() {
-  const router = useRouter()
   const [cartActionError, setCartActionError] = useState("")
   const [promo, setPromo] = useState<PromoPreview | null>(null)
 
   // Cart data and mutations
-  const {
-    items,
-    subtotal,
-    totalItems,
-    hydrated,
-    removeItem,
-    updateQuantity,
-  } = useCart()
+  const { items, subtotal, totalItems, hydrated, removeItem, updateQuantity } =
+    useCart()
 
   // Customer session
   const { data: customer, isLoading: customerLoading } =
@@ -48,25 +40,9 @@ export function CheckoutPage() {
   const gateways = useCheckoutPaymentGateways()
   const payment = useCheckoutPaymentSelection()
 
-  const orderLines = useMemo(
-    () =>
-      items.map((item) => ({
-        productId: item.productId,
-        ...(item.variantId ? { variantId: item.variantId } : {}),
-        quantity: item.quantity,
-      })),
-    [items]
-  )
-
-  const reservation = useCheckoutReservation({
-    enabled: hydrated && !customerLoading && Boolean(customer),
-    items: orderLines,
-  })
-
   const order = usePlaceCheckoutOrder({
     customer,
     items,
-    orderLines,
     activeAddressId: address.activeAddressId,
     addressesFailed: address.addressesFailed,
     addressesQueryError: address.addressesQueryError,
@@ -76,10 +52,6 @@ export function CheckoutPage() {
     paymentMethod: payment.paymentMethod,
     paymentProvider: payment.paymentProvider,
     hasSelectedPayment: payment.hasSelectedPayment,
-    reservation: reservation.reservation,
-    reservationSeconds: reservation.reservationSeconds,
-    reservationLoading: reservation.reservationLoading,
-    reservationError: reservation.reservationError,
     promo,
   })
 
@@ -98,19 +70,6 @@ export function CheckoutPage() {
       )
       setCartActionError(message)
       toast.error(message)
-    }
-  }
-
-  const handleBackToCart = async (event: React.MouseEvent<HTMLAnchorElement>) => {
-    if (!reservation.reservation) return
-    event.preventDefault()
-
-    try {
-      await reservation.releaseCheckoutReservation()
-    } catch {
-      // The reservation expiry worker remains the fallback.
-    } finally {
-      router.push("/cart")
     }
   }
 
@@ -145,7 +104,6 @@ export function CheckoutPage() {
         <div className="mb-7">
           <Link
             href="/cart"
-            onClick={(event) => void handleBackToCart(event)}
             className="mb-3 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
             <ArrowLeft className="size-4" />
@@ -155,42 +113,6 @@ export function CheckoutPage() {
           <p className="mt-1 text-sm text-muted-foreground">
             Complete your delivery details and choose how you want to pay.
           </p>
-
-          {reservation.reservationLoading ? (
-            <p className="mt-3 text-sm text-muted-foreground">
-              Reserving your items…
-            </p>
-          ) : reservation.reservation && reservation.reservationSeconds > 0 ? (
-            <Alert className="mt-4">
-              <AlertDescription className="flex flex-wrap items-center justify-between gap-2">
-                <span>
-                  Your items are reserved for{" "}
-                  <strong className="tabular-nums text-primary">
-                    {String(
-                      Math.floor(reservation.reservationSeconds / 60)
-                    ).padStart(2, "0")}
-                    :{String(reservation.reservationSeconds % 60).padStart(2, "0")}
-                  </strong>
-                  . Complete checkout before the timer expires.
-                </span>
-              </AlertDescription>
-            </Alert>
-          ) : reservation.reservationError ? (
-            <Alert variant="destructive" className="mt-4">
-              <AlertDescription className="flex flex-wrap items-center justify-between gap-3">
-                <span>{reservation.reservationError}</span>
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="outline"
-                  disabled={reservation.reservationLoading}
-                  onClick={reservation.renewReservation}
-                >
-                  Reserve again
-                </Button>
-              </AlertDescription>
-            </Alert>
-          ) : null}
         </div>
 
         {(order.orderError || cartActionError) && (
@@ -250,9 +172,7 @@ export function CheckoutPage() {
               <CheckoutItemsSection
                 items={items}
                 totalItems={totalItems}
-                onRemove={(cartItem) =>
-                  void update(() => removeItem(cartItem))
-                }
+                onRemove={(cartItem) => void update(() => removeItem(cartItem))}
                 onQuantityChange={(cartItem, quantity) =>
                   void update(() => updateQuantity(cartItem, quantity))
                 }
@@ -267,11 +187,7 @@ export function CheckoutPage() {
               promo={promo}
               placingOrder={order.placingOrder}
               canPlaceOrder={
-                !address.addressesLoading &&
-                !gateways.paymentGatewaysLoading &&
-                !reservation.reservationLoading &&
-                Boolean(reservation.reservation) &&
-                reservation.reservationSeconds > 0
+                !address.addressesLoading && !gateways.paymentGatewaysLoading
               }
               paymentMethod={payment.paymentMethod}
               onDiscountChange={onPromoChange}
