@@ -4,7 +4,6 @@ const CUSTOMER_ACCESS_TOKEN_COOKIE = "customer_access_token"
 const CUSTOMER_REFRESH_TOKEN_COOKIE = "customer_refresh_token"
 
 const PROTECTED_PATHS = ["/account"]
-const GUEST_ONLY_PATHS = ["/login", "/register"]
 
 function isPathMatch(pathname: string, paths: string[]) {
   return paths.some(
@@ -27,9 +26,10 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(loginUrl)
   }
 
-  if (isPathMatch(pathname, GUEST_ONLY_PATHS) && isAuthenticated) {
-    return NextResponse.redirect(new URL("/account", request.url))
-  }
+  // Do not redirect /login or /register based only on cookie presence.
+  // Expired access/refresh cookies can remain in the browser, while the
+  // customer /me request correctly identifies the visitor as unauthenticated.
+  // Allowing auth routes through ensures the navbar actions open their forms.
 
   return NextResponse.next()
 }

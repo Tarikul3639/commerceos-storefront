@@ -39,6 +39,7 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
+  SheetFooter,
 } from "@/components/ui/sheet"
 import { Button } from "@/components/ui/button"
 import { CustomerProfileMenu } from "@/features/account/components/customer-profile-menu"
@@ -123,7 +124,7 @@ export function AccountSidebar() {
           link
         )
       })}
-      <Separator className="my-2" />
+      <Separator className="my-2 hidden md:block" />
       <button
         type="button"
         onClick={() => {
@@ -131,7 +132,7 @@ export function AccountSidebar() {
           setLogoutConfirmOpen(true)
         }}
         disabled={logoutMutation.isPending}
-        className="flex w-full items-center gap-3 px-3 py-2.5 text-left text-sm text-destructive transition-colors hover:bg-destructive/10 disabled:opacity-50"
+        className="hidden w-full items-center gap-3 px-3 py-2.5 text-left text-sm text-destructive transition-colors hover:bg-destructive/10 disabled:opacity-50 md:flex"
       >
         <LogOut className="size-4 shrink-0" />
         Logout
@@ -141,7 +142,7 @@ export function AccountSidebar() {
 
   return (
     <>
-      <div className="sticky top-24 z-40 bg-background md:hidden">
+      <div className="sticky top-18 z-40 bg-background md:hidden">
         <Sheet open={mobileSheetOpen} onOpenChange={setMobileSheetOpen}>
           <div className="flex items-center justify-between border bg-card px-3 py-2 shadow-sm">
             <div className="min-w-0">
@@ -158,26 +159,25 @@ export function AccountSidebar() {
               </Button>
             </SheetTrigger>
           </div>
-          <SheetContent
-            side="left"
-            className="w-[min(88vw,340px)] overflow-y-auto"
-          >
+          <SheetContent side="left">
             <SheetHeader className="border-b pr-10 text-left">
               <SheetTitle>My account</SheetTitle>
               <SheetDescription>
                 Manage your account and preferences.
               </SheetDescription>
             </SheetHeader>
-            <div className="space-y-4 px-4 pt-3 pb-6">
-              <CustomerProfileMenu showDropdown={false} />
+
+            <div className="space-y-4 px-3 pt-3 pb-6">{navigation(true)}</div>
+
+            <SheetFooter>
               <Separator />
-              {navigation(true)}
-            </div>
+              <CustomerProfileMenu />
+            </SheetFooter>
           </SheetContent>
         </Sheet>
       </div>
 
-      <aside className="sticky top-24 hidden h-fit space-y-4 self-start border bg-card p-4 md:block">
+      <aside className="hidden md:block md:sticky md:top-24 md:-mt-32 md:ml-5 z-10 h-fit space-y-4 self-start border bg-card p-4">
         <CustomerProfileMenu showDropdown={false} />
         <Separator />
         {navigation()}
