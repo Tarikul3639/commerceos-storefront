@@ -61,7 +61,7 @@ export function ProductImageGallery({
           <CarouselContent>
             {images.map((image) => (
               <CarouselItem key={image.id} className="min-w-0 basis-full">
-                <div className="relative aspect-square w-full overflow-hidden rounded-xl border bg-muted">
+                <div className="relative aspect-square w-full overflow-hidden rounded-sm sm:rounded-md lg:rounded-lg border bg-muted">
                   <Image
                     src={image.imageUrl}
                     alt={name}
