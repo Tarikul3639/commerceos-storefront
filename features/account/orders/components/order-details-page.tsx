@@ -1,4 +1,5 @@
 "use client"
+
 import Link from "next/link"
 import { ArrowLeft, CalendarDays } from "lucide-react"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
@@ -12,7 +13,9 @@ import { toReadOnlyCartItem } from "@/features/cart/utils/to-read-only-cart-item
 import { useCustomerOrderQuery } from "../hooks/use-customer-orders"
 import { formatOrderCurrency, formatOrderDate } from "../utils/order-formatters"
 import { OrderStatusBadge, PaymentStatusBadge } from "./order-status-badge"
+import { OrderDocuments } from "./order-documents"
 
+// Shows the customer's order snapshot and only documents the customer may access.
 export function OrderDetailsPage({ orderId }: { orderId: string }) {
   const {
     data: order,
@@ -20,6 +23,7 @@ export function OrderDetailsPage({ orderId }: { orderId: string }) {
     isError,
     refetch,
   } = useCustomerOrderQuery(orderId)
+
   if (isLoading)
     return (
       <section className="mx-auto w-full max-w-5xl space-y-6">
@@ -65,6 +69,7 @@ export function OrderDetailsPage({ orderId }: { orderId: string }) {
         </div>
       </section>
     )
+
   return (
     <section className="mx-auto w-full max-w-5xl space-y-6">
       <Button asChild variant="ghost" size="sm" className="-ml-3">
@@ -96,6 +101,7 @@ export function OrderDetailsPage({ orderId }: { orderId: string }) {
           </AlertDescription>
         </Alert>
       )}
+      <OrderDocuments orderId={order.id} />
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
         <Card className="gap-0 rounded-none py-0 shadow-none">
           <CardHeader className="border-b px-4 py-4 sm:px-5">
@@ -146,7 +152,7 @@ export function OrderDetailsPage({ orderId }: { orderId: string }) {
                 <span className="text-muted-foreground">
                   Promo {order.discountCode ? `(${order.discountCode})` : ""}
                 </span>
-                <span>−{formatOrderCurrency(order.promoDiscount ?? "0")}</span>
+                <span>{formatOrderCurrency(order.promoDiscount ?? "0")}</span>
               </div>
             )}
             <div className="flex justify-between gap-3 text-sm">
