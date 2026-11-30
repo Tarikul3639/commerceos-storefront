@@ -58,8 +58,6 @@ export function OrderTrackingProgress({
   const currentStep = TRACKING_STEPS.findIndex(
     ({ status }) => status === currentStatus
   )
-  const progress = (currentStep / (TRACKING_STEPS.length - 1)) * 100
-
   return (
     <div>
       <ol
