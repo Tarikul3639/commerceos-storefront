@@ -2,10 +2,7 @@
 
 import { useState } from "react"
 
-import type {
-  PaymentMethod,
-  PaymentProvider,
-} from "../types/checkout.types"
+import type { PaymentMethod, PaymentProvider } from "../types/checkout.types"
 
 type PaymentSelection = {
   method: PaymentMethod
@@ -16,7 +13,6 @@ type PaymentSelection = {
 export function useCheckoutPaymentSelection() {
   const [selection, setSelection] = useState<PaymentSelection | null>(null)
   const [paymentError, setPaymentError] = useState("")
-
 
   const onPaymentMethodChange = (
     method: PaymentMethod,

@@ -33,11 +33,15 @@ function buildQueryString(query: CustomerOrderQuery = {}) {
 }
 
 export async function getCustomerOrders(query: CustomerOrderQuery = {}) {
-  return baseApi.get<CustomerOrdersResponse>(`${endpoint}${buildQueryString(query)}`)
+  return baseApi.get<CustomerOrdersResponse>(
+    `${endpoint}${buildQueryString(query)}`
+  )
 }
 
 export async function getCustomerOrder(orderId: string) {
-  return baseApi.get<CustomerOrder>(`${endpoint}/${encodeURIComponent(orderId)}`)
+  return baseApi.get<CustomerOrder>(
+    `${endpoint}/${encodeURIComponent(orderId)}`
+  )
 }
 
 export async function getCustomerOrderDocuments(orderId: string) {
@@ -47,7 +51,10 @@ export async function getCustomerOrderDocuments(orderId: string) {
 }
 
 /** Downloads through the authenticated API transport instead of a bare browser link. */
-export async function downloadCustomerOrderDocument(orderId: string, documentId: string) {
+export async function downloadCustomerOrderDocument(
+  orderId: string,
+  documentId: string
+) {
   if (!API_BASE_URL) throw new Error("API base URL is not configured.")
 
   const url = `${API_BASE_URL.replace(/\/+$/, "")}/auth/customer/orders/${encodeURIComponent(orderId)}/documents/${encodeURIComponent(documentId)}/download`

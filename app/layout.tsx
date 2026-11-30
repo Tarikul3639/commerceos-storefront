@@ -5,6 +5,7 @@ import { ScrollToTop } from "@/components/layout/scroll-to-top"
 import { QueryProvider } from "@/providers/query-provider"
 import { ThemeProvider } from "@/providers/theme-provider"
 import { Toaster } from "@/components/ui/sonner"
+import { MediaViewerProvider } from "@/components/media/media-viewer"
 import { cn } from "@/lib/utils"
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" })
@@ -34,9 +35,11 @@ export default function RootLayout({
       <body>
         <QueryProvider>
           <ThemeProvider>
-            {children}
-            <ScrollToTop />
-            <Toaster position="top-right" />
+            <MediaViewerProvider>
+              {children}
+              <ScrollToTop />
+              <Toaster position="top-right" />
+            </MediaViewerProvider>
           </ThemeProvider>
         </QueryProvider>
       </body>

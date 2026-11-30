@@ -40,15 +40,8 @@ export function OrderSummary({
   onDiscountChange,
   onPlaceOrder,
 }: OrderSummaryProps) {
-  const {
-    code,
-    setCode,
-    result,
-    error,
-    loading,
-    applyPromo,
-    removePromo,
-  } = useCheckoutPromo({ onDiscountChange })
+  const { code, setCode, result, error, loading, applyPromo, removePromo } =
+    useCheckoutPromo({ onDiscountChange })
 
   return (
     <Card className="gap-4 rounded-sm p-4! sm:p-5! lg:sticky lg:top-24">

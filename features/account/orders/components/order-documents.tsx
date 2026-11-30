@@ -5,12 +5,8 @@ import { Download, FileText, Loader2 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import {
-  downloadCustomerOrderDocument,
-} from "../api/orders.api"
-import {
-  useCustomerOrderDocumentsQuery,
-} from "../hooks/use-customer-orders"
+import { downloadCustomerOrderDocument } from "../api/orders.api"
+import { useCustomerOrderDocumentsQuery } from "../hooks/use-customer-orders"
 
 const CUSTOMER_DOCUMENT_LABELS = {
   INVOICE: "Invoice",
@@ -19,8 +15,11 @@ const CUSTOMER_DOCUMENT_LABELS = {
 } as const
 
 export function OrderDocuments({ orderId }: { orderId: string }) {
-  const { data: documents = [], isLoading, isError } =
-    useCustomerOrderDocumentsQuery(orderId)
+  const {
+    data: documents = [],
+    isLoading,
+    isError,
+  } = useCustomerOrderDocumentsQuery(orderId)
   const [downloadingId, setDownloadingId] = useState<string | null>(null)
   const [downloadError, setDownloadError] = useState<string | null>(null)
 
@@ -73,7 +72,9 @@ export function OrderDocuments({ orderId }: { orderId: string }) {
     return (
       <Card className="gap-0 rounded-none py-0 shadow-none">
         <CardHeader className="border-b px-4 py-4 sm:px-5">
-          <CardTitle className="text-base font-medium">Order documents</CardTitle>
+          <CardTitle className="text-base font-medium">
+            Order documents
+          </CardTitle>
         </CardHeader>
         <CardContent className="px-4 py-4 text-sm text-destructive sm:px-5">
           Documents could not be loaded. Please refresh the page and try again.

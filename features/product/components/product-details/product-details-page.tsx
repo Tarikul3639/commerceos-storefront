@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
 import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
-import { ProductImageGallery } from "./product-image-gallery"
+import { ProductMediaGallery } from "./product-media-gallery"
 import { ProductOptions } from "./product-options"
 import { ProductBenefits } from "./product-benefits"
 import { Banner } from "@/features/banner/components/banner"
@@ -112,7 +112,7 @@ export function ProductDetailsPage({
     <main className="mx-auto space-y-8 py-8">
       <div className="grid min-w-0 gap-8 md:grid-cols-2">
         <div className="min-w-0 md:flex md:justify-center">
-          <ProductImageGallery name={data.name} images={data.images} />
+          <ProductMediaGallery name={data.name} images={data.images} />
         </div>
 
         <div className="flex min-w-0 flex-col justify-center gap-4">

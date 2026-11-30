@@ -34,7 +34,7 @@ export function ProductDescription({
     : "Not available"
 
   return (
-    <Card className="min-w-0 gap-0 overflow-hidden ">
+    <Card className="min-w-0 gap-0 overflow-hidden">
       <CardHeader className="border-b px-4 py-4 sm:px-5">
         <CardTitle className="text-base font-semibold">
           Product Description

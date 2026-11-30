@@ -116,7 +116,9 @@ export function CheckoutSuccessStatus({
       </p>
       <div className="mt-7 flex flex-wrap justify-center gap-3">
         <Button asChild className="rounded-sm">
-          <Link href={orderId ? `/account/orders/${orderId}` : "/account/orders"}>
+          <Link
+            href={orderId ? `/account/orders/${orderId}` : "/account/orders"}
+          >
             <PackageCheck className="mr-2 size-4" />
             {orderId ? "View order details" : "View my orders"}
           </Link>

@@ -177,7 +177,7 @@ export function AccountSidebar() {
         </Sheet>
       </div>
 
-      <aside className="hidden md:block md:sticky md:top-24 md:-mt-32 md:ml-5 z-10 h-fit space-y-4 self-start border bg-card p-4">
+      <aside className="z-10 hidden h-fit space-y-4 self-start border bg-card p-4 md:sticky md:top-24 md:-mt-32 md:ml-5 md:block">
         <CustomerProfileMenu showDropdown={false} />
         <Separator />
         {navigation()}

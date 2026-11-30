@@ -13,18 +13,18 @@ export type BannerPlacement =
   | "WISHLIST_TOP"
   | "SEARCH_TOP"
 
-/** Public banner fields returned for one storefront placement. */
 export type BannerSlideData = {
   id: string
-  imageUrl: string
+  mediaType: "IMAGE" | "VIDEO"
+  imageUrl: string | null
   mobileImageUrl: string | null
+  videoUrl: string | null
   position: BannerPlacement
   link: string | null
   openInNewTab: boolean
   sortOrder: number
 }
 
-/** A position groups its ordered banner slides for storefront rendering. */
 export type BannerPositionData = {
   position: BannerPlacement
   banners: BannerSlideData[]
