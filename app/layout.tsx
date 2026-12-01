@@ -6,6 +6,7 @@ import { QueryProvider } from "@/providers/query-provider"
 import { ThemeProvider } from "@/providers/theme-provider"
 import { Toaster } from "@/components/ui/sonner"
 import { MediaViewerProvider } from "@/components/media/media-viewer"
+import { StorefrontAIAssistant } from "@/features/ai-assistant/components/storefront-ai-assistant"
 import { cn } from "@/lib/utils"
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" })
@@ -37,6 +38,7 @@ export default function RootLayout({
           <ThemeProvider>
             <MediaViewerProvider>
               {children}
+              <StorefrontAIAssistant />
               <ScrollToTop />
               <Toaster position="top-right" />
             </MediaViewerProvider>

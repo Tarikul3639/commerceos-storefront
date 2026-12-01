@@ -3,6 +3,7 @@
 @import "shadcn/tailwind.css";
 @import "./rich-text.css";
 @import "./custom.css";
+@import "./ai-assistant.css";
 
 @custom-variant dark (&:is(.dark *));
 
