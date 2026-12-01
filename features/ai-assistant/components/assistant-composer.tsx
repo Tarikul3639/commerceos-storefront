@@ -35,7 +35,7 @@ export function AssistantComposer({ isBusy, onSend, onStop }: AssistantComposerP
   }
 
   return (
-    <form onSubmit={handleSubmit} className="shrink-0 space-y-2">
+    <form onSubmit={handleSubmit} className="shrink-0 space-y-2 pb-2">
       <InputGroup>
         <InputGroupTextarea
           value={input}
