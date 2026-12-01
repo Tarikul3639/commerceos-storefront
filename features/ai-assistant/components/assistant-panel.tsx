@@ -12,6 +12,7 @@ interface AssistantPanelProps {
   customerAvatarUrl?: string | null
   isBusy: boolean
   hasError: boolean
+  errorMessage: string | null
   onSend: (text: string) => void
   onStop: () => void
   onClose: () => void
@@ -22,6 +23,7 @@ export function AssistantPanel({
   customerAvatarUrl,
   isBusy,
   hasError,
+  errorMessage,
   onSend,
   onStop,
   onClose,
@@ -54,6 +56,7 @@ export function AssistantPanel({
           userAvatar={customerAvatarUrl}
           isBusy={isBusy}
           hasError={hasError}
+          errorMessage={errorMessage}
           onSend={onSend}
         />
       </main>

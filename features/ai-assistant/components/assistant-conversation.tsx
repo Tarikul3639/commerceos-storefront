@@ -23,6 +23,7 @@ interface AssistantConversationProps {
   userAvatar?: string | null
   isBusy: boolean
   hasError: boolean
+  errorMessage: string | null
   onSend: (text: string) => void
 }
 
@@ -31,6 +32,7 @@ export function AssistantConversation({
   userAvatar,
   isBusy,
   hasError,
+  errorMessage,
   onSend,
 }: AssistantConversationProps) {
   return (
@@ -111,7 +113,9 @@ export function AssistantConversation({
               <Message>
                 <MessageContent>
                   <Alert variant="destructive">
-                    <AlertDescription>Something went wrong. Please try again.</AlertDescription>
+                    <AlertDescription>
+                      {errorMessage ?? "We couldn't send your message right now. Please try again."}
+                    </AlertDescription>
                   </Alert>
                 </MessageContent>
               </Message>

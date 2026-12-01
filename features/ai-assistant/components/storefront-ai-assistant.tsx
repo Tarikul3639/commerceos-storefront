@@ -106,6 +106,7 @@ export function StorefrontAIAssistant() {
           customerAvatarUrl={customer?.avatarUrl}
           isBusy={isBusy}
           hasError={chat.hasError}
+          errorMessage={chat.errorMessage}
           onSend={chat.send}
           onStop={chat.stop}
           onClose={() => setOpen(false)}
