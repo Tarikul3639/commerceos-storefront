@@ -3,11 +3,9 @@ import type { ApiRequestMethod, ApiRequestOptions } from "./api.types"
 
 const DEFAULT_TIMEOUT_MS = 10_000
 
-const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL?.trim() ||
-  (process.env.NODE_ENV === "development"
-    ? "http://localhost:5000/api/v1"
-    : "")
+// Browser requests use the same-origin Next.js proxy so auth cookies
+// belong to the storefront domain. Server-side requests use server-api.ts.
+const API_BASE_URL = "/api/v1"
 
 export function createBaseApi(
   baseUrl: string,
