@@ -6,6 +6,8 @@ import { StoreHeader } from "@/components/layout/store-header"
 import { StoreBreadcrumbs } from "@/components/layout/store-breadcrumbs"
 import { getNavigationCategories } from "@/features/navigation/api/navigation.api"
 
+export const dynamic = "force-dynamic"
+
 /**
  * Wraps public storefront pages with the store announcement, shared masthead and footer.
  */

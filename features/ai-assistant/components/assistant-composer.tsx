@@ -28,7 +28,9 @@ export function AssistantComposer({
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const prompt = input.trim()
+
     if (!prompt || isBusy) return
+
     onSend(prompt)
     setInput("")
   }
@@ -48,7 +50,7 @@ export function AssistantComposer({
         (isFullscreen ? "max-w-4xl pt-3 sm:pt-4 sm:pb-5" : "max-w-none pb-2")
       }
     >
-      <InputGroup className="rounded-2xl">
+      <InputGroup className="rounded-sm">
         <InputGroupTextarea
           value={input}
           onChange={(event) => setInput(event.target.value)}
@@ -58,15 +60,14 @@ export function AssistantComposer({
           maxLength={20_000}
           disabled={isBusy}
           aria-label="Message the AI assistant"
-          className={
-            "field-sizing-content max-h-36! min-h-8! overflow-y-auto rounded-2xl! px-3 py-1.5 pr-11 text-sm " +
-            (isFullscreen ? "sm:min-h-11! sm:px-4 sm:py-2 sm:text-sm" : "")
-          }
+          className="field-sizing-content max-h-45! min-h-12! overflow-y-auto rounded-2xl! px-3 py-2.5 text-sm"
         />
-        <InputGroupAddon
-          align="inline-end"
-          className={`absolute right-2 z-10 p-0 ${isFullscreen ? "bottom-2 pr-1" : "bottom-0.5"}`}
-        >
+
+        <InputGroupAddon align="block-end" className="justify-between">
+          <span className="text-[11px] text-muted-foreground">
+            Enter to send · Shift + Enter for a new line
+          </span>
+
           {isBusy ? (
             <InputGroupButton
               type="button"
@@ -82,7 +83,6 @@ export function AssistantComposer({
               type="submit"
               variant="default"
               size="icon-sm"
-              className="rounded-full"
               disabled={!input.trim()}
               aria-label="Send message"
             >
@@ -91,6 +91,7 @@ export function AssistantComposer({
           )}
         </InputGroupAddon>
       </InputGroup>
+
       <p className="text-center text-[10px] text-muted-foreground">
         AI responses can be inaccurate. Review important information.
       </p>

@@ -9,6 +9,8 @@ import { getBannerSlides } from "@/features/banner/api/banner.api"
 import { getNavigationCategories } from "@/features/navigation/api/navigation.api"
 import { AccountSidebar } from "@/features/account/components/account-sidebar"
 
+export const dynamic = "force-dynamic"
+
 export default async function AccountLayout({
   children,
 }: Readonly<{ children: ReactNode }>) {

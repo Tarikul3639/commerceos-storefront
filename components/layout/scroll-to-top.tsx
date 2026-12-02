@@ -29,7 +29,7 @@ export function ScrollToTop() {
         y: isVisible ? 0 : 12,
       }}
       transition={{ duration: 0.2, ease: "easeOut" }}
-      className="pointer-events-none fixed right-4 bottom-4 z-50 sm:right-6 sm:bottom-6"
+      className="pointer-events-none fixed right-5.5 bottom-2 z-50 sm:right-7.5 sm:bottom-2"
       aria-hidden={!isVisible}
     >
       <div className="relative flex size-9 items-center justify-center">
