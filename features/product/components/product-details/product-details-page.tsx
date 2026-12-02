@@ -129,7 +129,9 @@ export function ProductDetailsPage({
             ) : (
               <span
                 className={`text-xs font-medium uppercase ${
-                  data.stock > 0 ? "text-green-600 dark:text-green-500" : "text-destructive"
+                  data.stock > 0
+                    ? "text-green-600 dark:text-green-500"
+                    : "text-destructive"
                 }`}
               >
                 {data.stock > 0 ? `In Stock: ${data.stock}` : "Out of Stock"}

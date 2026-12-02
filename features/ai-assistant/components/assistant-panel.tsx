@@ -39,7 +39,7 @@ export function AssistantPanel({
         "fixed z-70 flex flex-col overflow-hidden border bg-background shadow-2xl ring-1 shadow-primary/20 ring-black/5 transition-[inset,width,height,border-radius] duration-200 " +
         (isFullscreen
           ? "inset-0 h-dvh w-screen"
-          : "inset-0 h-dvh w-screen rounded-none sm:inset-auto sm:bottom-5 sm:right-5 sm:h-[min(680px,calc(100dvh-2.5rem))] sm:w-[min(420px,calc(100vw-2.5rem))] sm:rounded-xl")
+          : "inset-0 h-dvh w-screen rounded-none sm:inset-auto sm:right-5 sm:bottom-5 sm:h-[min(680px,calc(100dvh-2.5rem))] sm:w-[min(420px,calc(100vw-2.5rem))] sm:rounded-xl")
       }
     >
       <header className="sticky top-0 z-20 shrink-0 border-b bg-background">

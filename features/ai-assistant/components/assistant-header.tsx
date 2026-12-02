@@ -1,4 +1,3 @@
-
 "use client"
 
 import Image from "next/image"
@@ -35,9 +34,7 @@ export function AssistantHeader({
           )}
         </div>
 
-        <h2 className="truncate text-sm font-semibold">
-          {storeConfig.name}
-        </h2>
+        <h2 className="truncate text-sm font-semibold">{storeConfig.name}</h2>
       </div>
 
       <div className="flex shrink-0 items-center gap-1">
@@ -47,7 +44,9 @@ export function AssistantHeader({
           size="icon-sm"
           className="hidden text-muted-foreground hover:bg-muted hover:text-foreground sm:inline-flex"
           onClick={onToggleFullscreen}
-          aria-label={isFullscreen ? "Restore assistant window" : "Expand assistant"}
+          aria-label={
+            isFullscreen ? "Restore assistant window" : "Expand assistant"
+          }
           title={isFullscreen ? "Restore window" : "Expand to full screen"}
         >
           {isFullscreen ? (

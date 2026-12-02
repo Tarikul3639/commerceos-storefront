@@ -12,8 +12,7 @@ export function useIsMobile() {
   }, [])
 
   const getSnapshot = React.useCallback(
-    () =>
-      window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`).matches,
+    () => window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`).matches,
     []
   )
 

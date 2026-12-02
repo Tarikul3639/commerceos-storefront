@@ -6,7 +6,12 @@ import { Bot, LoaderCircle } from "lucide-react"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
-import { Message, MessageAvatar, MessageContent, MessageHeader } from "@/components/ui/message"
+import {
+  Message,
+  MessageAvatar,
+  MessageContent,
+  MessageHeader,
+} from "@/components/ui/message"
 import { Bubble, BubbleContent } from "@/components/ui/bubble"
 import {
   MessageScroller,
@@ -51,24 +56,31 @@ export function AssistantConversation({
                     </Avatar>
                   </MessageAvatar>
                   <MessageContent className="min-w-0 gap-2">
-                    <MessageHeader className="px-0">CommerceOS Assistant</MessageHeader>
+                    <MessageHeader className="px-0">
+                      CommerceOS Assistant
+                    </MessageHeader>
                     <Bubble variant="ghost">
                       <BubbleContent className="px-0 py-1">
                         <p>
-                          Hello! I’m your CommerceOS shopping assistant. I can help you discover products,
-                          compare options, track orders, and answer questions about shipping and returns.
-                          What can I help you with today?
+                          Hello! I’m your CommerceOS shopping assistant. I can
+                          help you discover products, compare options, track
+                          orders, and answer questions about shipping and
+                          returns. What can I help you with today?
                         </p>
                       </BubbleContent>
                     </Bubble>
                     <div className="flex flex-wrap gap-2 pt-1">
-                      {["Find a product", "Show popular products", "Shipping and return policy"].map((prompt) => (
+                      {[
+                        "Find a product",
+                        "Show popular products",
+                        "Shipping and return policy",
+                      ].map((prompt) => (
                         <Button
                           key={prompt}
                           type="button"
                           variant="outline"
                           size="sm"
-                          className="h-auto min-h-8 whitespace-normal rounded-full px-3 py-1.5 text-xs"
+                          className="h-auto min-h-8 rounded-full px-3 py-1.5 text-xs whitespace-normal"
                           onClick={() => onSend(prompt)}
                         >
                           {prompt}
@@ -94,11 +106,15 @@ export function AssistantConversation({
               <Message>
                 <MessageAvatar>
                   <Avatar size="sm">
-                    <AvatarFallback><Bot className="size-3.5" /></AvatarFallback>
+                    <AvatarFallback>
+                      <Bot className="size-3.5" />
+                    </AvatarFallback>
                   </Avatar>
                 </MessageAvatar>
                 <MessageContent className="gap-1">
-                  <MessageHeader className="px-0">CommerceOS Assistant</MessageHeader>
+                  <MessageHeader className="px-0">
+                    CommerceOS Assistant
+                  </MessageHeader>
                   <Bubble variant="ghost">
                     <BubbleContent className="flex items-center gap-2 px-0 py-0 text-muted-foreground">
                       <LoaderCircle className="size-3.5 animate-spin" />
@@ -114,7 +130,8 @@ export function AssistantConversation({
                 <MessageContent>
                   <Alert variant="destructive">
                     <AlertDescription>
-                      {errorMessage ?? "We couldn't send your message right now. Please try again."}
+                      {errorMessage ??
+                        "We couldn't send your message right now. Please try again."}
                     </AlertDescription>
                   </Alert>
                 </MessageContent>
