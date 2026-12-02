@@ -4,8 +4,10 @@ import type { ApiRequestMethod, ApiRequestOptions } from "./api.types"
 const DEFAULT_TIMEOUT_MS = 10_000
 
 const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL ??
-  (process.env.NODE_ENV === "development" ? "http://localhost:5000/api/v1" : "")
+  process.env.NEXT_PUBLIC_API_URL?.trim() ||
+  (process.env.NODE_ENV === "development"
+    ? "http://localhost:5000/api/v1"
+    : "")
 
 export function createBaseApi(
   baseUrl: string,
@@ -17,7 +19,9 @@ export function createBaseApi(
     options: ApiRequestOptions = {}
   ): Promise<T> {
     if (!baseUrl) {
-      throw new Error("[API] API base URL is not configured.")
+      throw new Error(
+        "[API] NEXT_PUBLIC_API_URL is not configured. Add NEXT_PUBLIC_API_URL=http://localhost:5000/api/v1 to the storefront environment and restart the app."
+      )
     }
 
     const {

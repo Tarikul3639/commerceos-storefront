@@ -65,26 +65,21 @@ export function useProductVariantDialog({
   }, [data])
   const selection = userSelection ?? defaultSelection
   const selectedVariant = useMemo<StoreProductVariant | null>(() => {
-    if (
-      !data?.options.length ||
-      Object.keys(selection).length !== data.options.length
-    )
-      return null
+    if (!data?.variants.length) return null
+    if (!data.options.length) return data.variants[0] ?? null
+    if (Object.keys(selection).length !== data.options.length) return null
     return (
       data.variants.find((variant) =>
         matchesVariantSelection(variant, selection)
       ) ?? null
     )
   }, [data, selection])
-  const variantStock =
-    data?.variants.reduce((total, variant) => total + variant.stock, 0) ?? 0
-  const availableStock = hasOptions
+  const hasVariants = Boolean(data?.variants.length)
+  const availableStock = hasVariants
     ? (selectedVariant?.stock ?? 0)
-    : data?.variants.length
-      ? variantStock
-      : (data?.stock ?? product.stock)
-  const isVariantOutOfStock = hasOptions
-    ? Boolean(selectedVariant && !selectedVariant.isAvailable)
+    : (data?.stock ?? product.stock)
+  const isVariantOutOfStock = hasVariants
+    ? !selectedVariant || !selectedVariant.isAvailable || availableStock <= 0
     : availableStock <= 0
   const quantityInCart = cartItems
     .filter(
@@ -178,7 +173,7 @@ export function useProductVariantDialog({
     hasOptions,
     selection,
     selectedVariant,
-    canAdd: !hasOptions || Boolean(selectedVariant),
+    canAdd: !hasVariants || Boolean(selectedVariant),
     isVariantOutOfStock,
     availableStock,
     quantityInCart,

@@ -14,7 +14,9 @@ export function ProductCard({
   badgeLabel = "Best Selling",
 }: ProductCardProps) {
   const [image] = product.images
-  const isOutOfStock = product.stock <= 0
+  const isOutOfStock = product.hasVariants
+    ? !product.isAvailable
+    : product.stock <= 0
   const sellingPrice = Number(product.sellingPrice)
   const originalPrice = Number(product.originalPrice)
 

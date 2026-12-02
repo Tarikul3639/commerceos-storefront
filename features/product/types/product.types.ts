@@ -75,6 +75,8 @@ export interface ProductCardData {
   originalPrice?: string | number | null
   discountPercentage?: string | number | null
   stock: number
+  hasVariants?: boolean
+  isAvailable?: boolean
   images: string[]
   createdAt?: string
 }

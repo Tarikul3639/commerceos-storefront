@@ -34,6 +34,7 @@ export function ProductDetailsPage({
     isError,
     selection,
     hasOptions,
+    hasVariants,
     selectedVariant,
     availableStock,
     isOutOfStock,
@@ -117,17 +118,21 @@ export function ProductDetailsPage({
 
         <div className="flex min-w-0 flex-col justify-center gap-4">
           <div className="flex flex-col gap-2">
-            {hasOptions && totalStock > 0 ? (
+            {hasVariants && totalStock > 0 ? (
               <span className="text-xs font-medium text-green-600 uppercase dark:text-green-500">
                 In Stock: {totalStock}
               </span>
-            ) : hasOptions ? (
+            ) : hasVariants ? (
               <span className="text-xs font-medium text-destructive uppercase">
                 Out of Stock
               </span>
             ) : (
-              <span className="text-xs font-medium text-muted-foreground uppercase">
-                No variant inventory
+              <span
+                className={`text-xs font-medium uppercase ${
+                  data.stock > 0 ? "text-green-600 dark:text-green-500" : "text-destructive"
+                }`}
+              >
+                {data.stock > 0 ? `In Stock: ${data.stock}` : "Out of Stock"}
               </span>
             )}
 

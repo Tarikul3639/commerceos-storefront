@@ -50,33 +50,33 @@ export function useProductDetails({
   const selection = userProductSelection ?? defaultProductSelection
   const hasOptions = Boolean(data?.options.length)
   const selectedVariant = useMemo(() => {
-    if (
-      !data?.options.length ||
-      Object.keys(selection).length !== data.options.length
-    )
-      return null
+    if (!data?.variants.length) return null
+    if (!data.options.length) return initialVariant
+    if (Object.keys(selection).length !== data.options.length) return null
     return (
       data.variants.find((variant) =>
         matchesProductVariantSelection(variant, selection)
       ) ?? null
     )
-  }, [data, selection])
+  }, [data, selection, initialVariant])
 
+  const hasVariants = Boolean(data?.variants.length)
   const variantStock =
-    data?.variants.reduce((total, variant) => total + variant.stock, 0) ?? 0
-  const availableStock = hasOptions
+    data?.variants.reduce(
+      (total, variant) => total + (variant.isAvailable ? variant.stock : 0),
+      0
+    ) ?? 0
+  const availableStock = hasVariants
     ? (selectedVariant?.stock ?? 0)
-    : data?.variants.length
-      ? variantStock
-      : (data?.stock ?? 0)
-  const isOutOfStock = hasOptions
+    : (data?.stock ?? 0)
+  const isOutOfStock = hasVariants
     ? !selectedVariant ||
       !selectedVariant.isAvailable ||
       selectedVariant.stock < 1
     : availableStock < 1
 
   const sizeGuide = getProductSizeGuide(data?.sizeGuide ?? null)
-  const totalStock = data?.variants.length ? variantStock : (data?.stock ?? 0)
+  const totalStock = hasVariants ? variantStock : (data?.stock ?? 0)
 
   const handleProductSelection = (nextSelection: ProductSelection) => {
     setUserProductSelection(nextSelection)
@@ -98,6 +98,7 @@ export function useProductDetails({
     isError,
     selection,
     hasOptions,
+    hasVariants,
     selectedVariant,
     availableStock,
     isOutOfStock,

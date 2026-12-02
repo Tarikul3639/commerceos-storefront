@@ -6,6 +6,8 @@ export interface StoreProductSearchResult {
   originalPrice: string | null
   discountPercentage: string | null
   stock: number
+  hasVariants: boolean
+  isAvailable: boolean
   images: string[]
   categoryName: string
   brandName: string | null

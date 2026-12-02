@@ -115,7 +115,7 @@ export function SearchResults({
                     ৳{Number(product.originalPrice).toLocaleString("en-BD")}
                   </span>
                 ) : null}
-                {product.stock < 1 ? (
+                {!product.isAvailable ? (
                   <Badge variant="secondary" className="text-[10px]">
                     Out of stock
                   </Badge>

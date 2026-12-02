@@ -36,10 +36,10 @@ export function AssistantPanel({
       aria-modal="true"
       aria-label="CommerceOS shopping assistant"
       className={
-        "fixed z-70 flex flex-col overflow-hidden border bg-background shadow-2xl shadow-black/20 ring-1 ring-black/5 transition-[inset,width,height,border-radius] duration-200 " +
+        "fixed z-70 flex flex-col overflow-hidden border bg-background shadow-2xl ring-1 shadow-primary/20 ring-black/5 transition-[inset,width,height,border-radius] duration-200 " +
         (isFullscreen
-          ? "inset-0 h-dvh w-screen rounded-none"
-          : "inset-0 h-dvh w-screen rounded-none sm:inset-auto sm:bottom-5 sm:left-5 sm:h-[min(680px,calc(100dvh-2.5rem))] sm:w-[min(420px,calc(100vw-2.5rem))] sm:rounded-sm")
+          ? "inset-0 h-dvh w-screen"
+          : "inset-0 h-dvh w-screen rounded-none sm:inset-auto sm:bottom-5 sm:left-5 sm:h-[min(680px,calc(100dvh-2.5rem))] sm:w-[min(420px,calc(100vw-2.5rem))] sm:rounded-xl")
       }
     >
       <header className="sticky top-0 z-20 shrink-0 border-b bg-background">
@@ -61,8 +61,13 @@ export function AssistantPanel({
         />
       </main>
 
-      <footer className="sticky bottom-0 z-20 shrink-0 border-t bg-background">
-        <AssistantComposer isBusy={isBusy} onSend={onSend} onStop={onStop} />
+      <footer className="sticky bottom-0 z-20 shrink-0 bg-background">
+        <AssistantComposer
+          isFullscreen={isFullscreen}
+          isBusy={isBusy}
+          onSend={onSend}
+          onStop={onStop}
+        />
       </footer>
     </section>
   )
