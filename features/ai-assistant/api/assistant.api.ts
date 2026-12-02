@@ -17,14 +17,10 @@ export function getAssistantAccess(actor: AssistantActor) {
 export function createAssistantTransport(actor: AssistantActor) {
   const endpoint =
     actor.type === "customer" ? "/ai/customer/chat" : "/ai/public/chat"
-  const apiUrl =
-    process.env.NEXT_PUBLIC_API_URL ??
-    (process.env.NODE_ENV === "development"
-      ? "http://localhost:5000/api/v1"
-      : "")
-
   return new TextStreamChatTransport({
-    api: apiUrl ? apiUrl.replace(/\/+$/, "") + endpoint : endpoint,
+    // Use the same-origin Next.js proxy so assistant requests include the
+    // storefront auth cookie just like the other browser API requests.
+    api: `/api/v1${endpoint}`,
     credentials: "include",
     prepareSendMessagesRequest: ({ messages, body }) => ({
       body: {
